@@ -133,6 +133,51 @@ def render_metrics(experiment, name):
             })
     st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch')
 
+    # Biểu đồ cột trực quan cho kết quả đang xem (tách thang đo ~[-1,1] và thang lớn CH/PBM)
+    rep = experiment.reports[name]
+    bounded_items = [
+        ('Silhouette (↑)', rep['geometric']['silhouette'].value, 'Hình học'),
+        ('Davies–Bouldin (↓)', rep['geometric']['db'].value, 'Hình học'),
+        ('Dunn gốc (↑)', rep['geometric']['dunn'].value, 'Hình học'),
+    ]
+    if experiment.reference is not None:
+        bounded_items.extend([
+            ('ARI toàn bộ (↑)', rep['all']['ari'].value, 'Ngoại tại — Toàn bộ'),
+            ('Jaccard toàn bộ (↑)', rep['all']['jaccard'].value, 'Ngoại tại — Toàn bộ'),
+            ('ARI chưa GS (↑)', rep['unsupervised']['ari'].value, 'Ngoại tại — Bị che'),
+            ('Jaccard chưa GS (↑)', rep['unsupervised']['jaccard'].value, 'Ngoại tại — Bị che'),
+        ])
+    bounded_rows = [
+        {'Chỉ số': label, 'Giá trị': val, 'Nhóm': grp}
+        for label, val, grp in bounded_items
+        if val is not None
+    ]
+    if bounded_rows:
+        left_m, right_m = st.columns([2.2, 1.0])
+        with left_m:
+            fig_m = px.bar(
+                pd.DataFrame(bounded_rows),
+                x='Chỉ số',
+                y='Giá trị',
+                color='Nhóm',
+                text_auto='.3f',
+                title='Biểu đồ chỉ số đánh giá (thang chuẩn)',
+                color_discrete_map={
+                    'Hình học': '#2563eb',
+                    'Ngoại tại — Toàn bộ': '#0891b2',
+                    'Ngoại tại — Bị che': '#16a34a',
+                },
+            )
+            fig_m.update_traces(textposition='outside')
+            fig_m.update_layout(height=320, margin=dict(l=10, r=10, t=40, b=10), legend_title_text='')
+            st.plotly_chart(fig_m, width='stretch', key=f'metrics_bar_{name}')
+        with right_m:
+            ch_val = rep['geometric']['ch'].value
+            pbm_val = rep['geometric']['pbm'].value
+            st.markdown('**Chỉ số thang lớn (hình học)**')
+            st.metric('Calinski–Harabasz (↑)', f'{ch_val:.2f}' if ch_val is not None else 'N/A')
+            st.metric('PBM (↑)', f'{pbm_val:.2f}' if pbm_val is not None else 'N/A')
+
 
 def render_comparison(experiment, names):
     st.subheader('So sánh cùng điều kiện')
@@ -160,6 +205,60 @@ def render_comparison(experiment, names):
         'unsupervised.jaccard': 'Jaccard chưa giám sát',
     })
     st.dataframe(table, hide_index=True, width='stretch')
+
+    # Biểu đồ cột nhóm so sánh trực quan 5 thuật toán
+    c1, c2 = st.columns(2)
+    with c1:
+        geo_cols = ['Silhouette', 'Davies–Bouldin', 'Dunn gốc']
+        geo_melt = table.melt(id_vars='Thuật toán', value_vars=geo_cols, var_name='Chỉ số', value_name='Giá trị').dropna()
+        if not geo_melt.empty:
+            fig_geo = px.bar(
+                geo_melt,
+                x='Thuật toán',
+                y='Giá trị',
+                color='Chỉ số',
+                barmode='group',
+                text_auto='.3f',
+                title='So sánh Hình học nội tại (Silhouette ↑, DB ↓, Dunn ↑)',
+                color_discrete_sequence=['#2563eb', '#ea580c', '#16a34a'],
+            )
+            fig_geo.update_traces(textposition='outside')
+            fig_geo.update_layout(height=360, margin=dict(l=10, r=10, t=42, b=10), legend_title_text='')
+            st.plotly_chart(fig_geo, width='stretch', key='compare_geo_chart')
+    with c2:
+        ext_cols = ['ARI tất cả', 'Jaccard tất cả', 'ARI chưa giám sát', 'Jaccard chưa giám sát']
+        ext_melt = table.melt(id_vars='Thuật toán', value_vars=ext_cols, var_name='Chỉ số', value_name='Giá trị').dropna()
+        if not ext_melt.empty:
+            fig_ext = px.bar(
+                ext_melt,
+                x='Thuật toán',
+                y='Giá trị',
+                color='Chỉ số',
+                barmode='group',
+                text_auto='.3f',
+                title='So sánh Ngoại tại: Toàn bộ vs Tập bị che nhãn (↑)',
+                color_discrete_sequence=['#0891b2', '#6366f1', '#16a34a', '#ca8a04'],
+            )
+            fig_ext.update_traces(textposition='outside')
+            fig_ext.update_layout(height=360, margin=dict(l=10, r=10, t=42, b=10), legend_title_text='')
+            st.plotly_chart(fig_ext, width='stretch', key='compare_ext_chart')
+        else:
+            big_cols = ['Calinski–Harabasz', 'PBM']
+            big_melt = table.melt(id_vars='Thuật toán', value_vars=big_cols, var_name='Chỉ số', value_name='Giá trị').dropna()
+            if not big_melt.empty:
+                fig_big = px.bar(
+                    big_melt,
+                    x='Thuật toán',
+                    y='Giá trị',
+                    color='Chỉ số',
+                    barmode='group',
+                    text_auto='.1f',
+                    title='So sánh CH (↑) & PBM (↑)',
+                    color_discrete_sequence=['#0891b2', '#9333ea'],
+                )
+                fig_big.update_traces(textposition='outside')
+                fig_big.update_layout(height=360, margin=dict(l=10, r=10, t=42, b=10), legend_title_text='')
+                st.plotly_chart(fig_big, width='stretch', key='compare_big_chart')
 
 
 def render_truth_comparison(

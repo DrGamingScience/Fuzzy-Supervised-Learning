@@ -485,6 +485,13 @@ Sau khi thuật toán kết thúc, hệ thống mới mở cột nhãn thật đ
 \label{fig:ui_truth}
 \end{figure}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{assets/app_06_metrics_charts.png}
+\caption{Bảng so sánh 5 thuật toán đi kèm hai biểu đồ cột nhóm trực quan hóa đồng thời các chỉ số hình học nội tại (trái) và chỉ số ngoại tại ARI/Jaccard trên toàn bộ vs tập bị che nhãn (phải).}
+\label{fig:ui_metrics_charts}
+\end{figure}
+
 \subsection{Thực nghiệm Che nhãn trên hai bộ dữ liệu đầy đặn Iris và Wine}
 Để minh chứng giá trị của các chỉ số ngoại tại (ARI, Jaccard) trong kịch bản thực tế có che nhãn, Bảng~\ref{tab:iris_wine} tổng hợp kết quả chạy cả 5 thuật toán trên \textbf{Iris} (150 điểm, 4 chiều, 3 lớp; tiết lộ $15\% = 24$ điểm, che $126$ điểm) và \textbf{Wine} (178 điểm, 13 chiều, 3 lớp, chuẩn hóa Z-score; tiết lộ $15\% = 27$ điểm, che $151$ điểm), dùng cùng tâm khởi tạo theo \texttt{seed=42}, $B=0.6$, $M'=8.0$.
 
