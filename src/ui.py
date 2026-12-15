@@ -19,7 +19,8 @@ SCOPES={'geometric':'Hình học — toàn bộ','all':'Nhãn — toàn bộ','u
 def request_signature(X,configs,initial_centers,B,targets,reference):
     data=dict(X=X.tolist(),configs=[asdict(c) for c in configs],
               initial_centers=None if initial_centers is None else initial_centers.tolist(),
-              B=B.tolist(),targets=targets.tolist(),reference=reference.tolist())
+              B=B.tolist(),targets=targets.tolist(),
+              reference=None if reference is None else reference.tolist())
     return hashlib.sha256(json.dumps(data,sort_keys=True,allow_nan=False).encode()).hexdigest()
 
 

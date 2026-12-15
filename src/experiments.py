@@ -6,6 +6,7 @@ import zipfile
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import linear_sum_assignment
 
 from src.algorithms import Config, Result, fit, validate_inputs
 from src.metrics import metric_report, supervision_mask
@@ -43,6 +44,112 @@ def supervision_from_rows(rows, n, c, use_membership=True):
                 raise ValueError(f'B của điểm {i+1} phải hữu hạn trong [0,1].')
             B[i,k]=float(b)
     return B,targets
+
+
+def matrix_frame_from_supervision(B, targets=None, point_ids=None):
+    """Tạo DataFrame ma trận N × C (ID từ 1) để chỉnh sửa trực tiếp các ô độ thuộc B."""
+    B = np.asarray(B, dtype=float)
+    n, c = B.shape
+    ids = np.arange(1, n + 1) if point_ids is None else np.asarray(point_ids, dtype=int)
+    idx = ids - 1
+    data = {'ID điểm': ids}
+    for k in range(c):
+        data[f'B{k + 1}'] = np.round(B[idx, k], 6)
+    if targets is not None:
+        t = np.asarray(targets, dtype=int)
+        data['Cụm đích'] = pd.array([None if int(t[i]) < 0 else int(t[i]) + 1 for i in idx], dtype='Int64')
+    return pd.DataFrame(data)
+
+
+def supervision_from_matrix(frame, n, c, use_membership=True):
+    """Đọc ma trận độ thuộc B (N × C hoặc tập con có cột ID điểm) để giám sát trực tiếp.
+
+    Cho phép điền nhiều ô trên cùng một hàng miễn mỗi ô trong [0, 1] và tổng hàng <= 1.
+    """
+    if not isinstance(frame, pd.DataFrame):
+        raise ValueError('Bảng ma trận giám sát phải là DataFrame.')
+    B = np.zeros((n, c), dtype=float)
+    targets = np.full(n, -1, dtype=int)
+    b_cols = [f'B{k + 1}' for k in range(c)]
+    if use_membership:
+        missing = [col for col in b_cols if col not in frame.columns]
+        if missing:
+            raise ValueError(f'Ma trận giám sát thiếu cột: {", ".join(missing)}.')
+
+    has_id = 'ID điểm' in frame.columns
+    has_target = 'Cụm đích' in frame.columns
+    seen = set()
+    for pos, (_, row) in enumerate(frame.iterrows()):
+        i = _id(row['ID điểm'], 'ID điểm', n) if has_id else pos
+        if i >= n:
+            raise ValueError(f'ID điểm vượt quá số điểm {n}.')
+        if i in seen:
+            raise ValueError(f'ID điểm {i + 1} bị lặp trong ma trận giám sát.')
+        seen.add(i)
+
+        row_vals = np.zeros(c, dtype=float)
+        if use_membership:
+            for k, col in enumerate(b_cols):
+                raw = row[col]
+                if pd.isna(raw):
+                    val = 0.0
+                else:
+                    if isinstance(raw, (bool, np.bool_)) or not isinstance(raw, (int, float, np.number)):
+                        raise ValueError(f'Giá trị {col} của điểm {i + 1} phải là số trong [0, 1].')
+                    val = float(raw)
+                if not np.isfinite(val) or not 0.0 <= val <= 1.0:
+                    raise ValueError(f'Giá trị {col} của điểm {i + 1} phải hữu hạn trong [0, 1].')
+                row_vals[k] = val
+            row_sum = float(row_vals.sum())
+            if row_sum > 1.0 + 1e-12:
+                raise ValueError(
+                    f'Tổng độ thuộc B hàng ID {i + 1} bằng {row_sum:.4f} > 1.0. Hãy giảm để tổng hàng <= 1.'
+                )
+            if row_sum > 1.0:
+                row_vals = row_vals / row_sum
+            B[i] = row_vals
+
+        if has_target and not pd.isna(row['Cụm đích']):
+            targets[i] = _id(row['Cụm đích'], f'Cụm đích của điểm {i + 1}', c)
+        elif use_membership and row_vals.max() > 0.0:
+            targets[i] = int(np.argmax(row_vals))
+    return B, targets
+
+
+def parse_centers_table(frame, c, d, feature_cols=None):
+    """Đọc bảng tâm khởi tạo C × D từ giao diện, trả về mảng float64 hữu hạn."""
+    if not isinstance(frame, pd.DataFrame):
+        raise ValueError('Bảng tâm khởi tạo phải là DataFrame.')
+    cols = list(feature_cols) if feature_cols is not None else [col for col in frame.columns if col != 'Cụm']
+    if len(cols) != d:
+        raise ValueError(f'Bảng tâm khởi tạo phải có đúng {d} cột đặc trưng.')
+    if len(frame) != c:
+        raise ValueError(f'Bảng tâm khởi tạo phải có đúng {c} hàng (tương ứng {c} cụm).')
+    numeric = frame[cols].apply(pd.to_numeric, errors='coerce')
+    if numeric.isna().any().any():
+        raise ValueError('Bảng tâm khởi tạo chứa giá trị rỗng hoặc không phải số.')
+    V = numeric.to_numpy(dtype=np.float64, copy=True)
+    if not np.isfinite(V).all():
+        raise ValueError('Bảng tâm khởi tạo chứa giá trị vô cực (Inf).')
+    return V
+
+
+def align_predicted_labels(reference, predicted):
+    """Gióng nhãn cụm dự đoán với nhãn thật bằng thuật toán Hungarian (chỉ phục vụ trực quan hậu kiểm)."""
+    ref = np.asarray(reference)
+    pred = np.asarray(predicted)
+    if ref.shape != pred.shape or ref.ndim != 1 or len(ref) == 0:
+        raise ValueError('Nhãn thật và nhãn dự đoán phải là vector 1D cùng độ dài.')
+    ref_vals, ref_idx = np.unique(ref, return_inverse=True)
+    pred_vals, pred_idx = np.unique(pred, return_inverse=True)
+    cost = np.zeros((len(pred_vals), len(ref_vals)), dtype=np.int64)
+    for p, r in zip(pred_idx, ref_idx):
+        cost[p, r] += 1
+    row_ind, col_ind = linear_sum_assignment(-cost)
+    mapping = {int(pred_vals[r]): int(ref_vals[c]) for r, c in zip(row_ind, col_ind)}
+    aligned = np.array([mapping.get(int(v), -1) for v in pred], dtype=np.int64)
+    accuracy = float(np.mean(aligned == ref))
+    return aligned, mapping, accuracy
 
 
 @dataclass
