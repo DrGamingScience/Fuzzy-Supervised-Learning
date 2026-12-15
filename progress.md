@@ -2,14 +2,30 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
-- Repo: `D:\Downloads\Semi-supervised-learning`; branch `alternate-version`; implementation checkpoint `cb4fda6c6b64026b542b45c99cfeeb6c84d0e034` (DOC-002).
-- Khởi động: `python -m streamlit run app.py`; kiểm tra: `python -m pytest -q`.
-- Đã verified tuần tự đến `DOC-002`; không có task đang mở. Phạm vi được giao đến DOC-002, dừng trước LATER-001.
-- Check: python -m pytest -o addopts=" -q PASS: 139 tests trong 10.07s. README Python example PASS U9=[0.60449124,0.39550876], links local tồn tại; python tmp/check_records.py PASS (29 features,31 phiên,AGENTS87 dòng,history/dependency/commit); JSON/diff check PASS. README có setup/demo/công thức/giới hạn/sai khác/metrics/export; diff review trong scope.
-- Blocker: không có; task kế tiếp: LATER-001 (deferred, không triển khai). Không có thay đổi người dùng có sẵn; metadata hậu commit được commit trước chuyển task/handoff.
-- Đồng bộ GitHub: task `SYNC-001` đã xác minh branch `alternate-version` tại `https://github.com/DrGamingScience/Fuzzy-Supervised-Learning`, checkpoint `d41aede40094f64f4bd3ffa14a0e0689a41e1686`; không mở feature later. Commit hồ sơ bàn giao tiếp theo được push cùng branch.
+- Repo: `D:\Project1\Fuzzy-Supervised-Learning`; branch `feat/interactive-clustering-app` (tách từ `main` tại `af8f4e3`).
+- Khởi động: bấm đúp `run_app.bat` hoặc `.\.venv\Scripts\python.exe -m streamlit run app.py` (`http://127.0.0.1:8501`).
+- Checkpoints đã commit tuần tự (WIP = 1):
+  - `APP-001` (`dab50ed`): nạp đa định dạng CSV/Excel/TSV/JSON, bộ mẫu có nhãn (20 điểm, Iris, Wine, Tổng hợp), tiền xử lý (Gốc/Z-score/Min-Max), che nhãn (Label Masking/Blur) — `tests/test_datasets.py` PASS.
+  - `APP-002` (`a06f5e3`): ma trận giám sát `N × C` (`supervision_from_matrix`), bảng tâm tùy chỉnh, gióng nhãn Hungarian hậu kiểm, an toàn `reference=None` — `tests/test_supervision_matrix.py` PASS.
+  - `APP-003` (`54bc253`): ứng dụng người dùng cuối `app.py` + `src/ui.py` (PCA 2D cho `D > 2`, che nhãn Blur, điền trực tiếp ma trận `U/B`, hậu kiểm nhãn thật, `run_app.bat`) — 152/152 tests PASS.
+  - `APP-004` (`b733b20`): sửa cảnh báo widget `n_clusters` và chụp kiểm chứng 5 ảnh giao diện thật (`reports/assets/app_01..05*.png`) bằng Chrome CDP.
+  - `DOC-003` (phiên hiện tại): cập nhật báo cáo sản phẩm phần mềm XeLaTeX + PDF kèm 5 ảnh giao diện, hướng dẫn 4 bước, bảng thực nghiệm che nhãn Iris & Wine, và cập nhật `README.md`.
+- Kiểm thử: 152/152 tests PASS (`tests/test_algorithms.py` .. `tests/test_interactive_app.py`; giữ nguyên 100% kiểm thử cũ). Không tự push.
 
 ## Nhật ký Phiên
+
+### Phiên 033
+
+- Ngày: 2026-12-15T21:18:00+07:00 (Asia/Saigon).
+- Mục tiêu: Nâng cấp dự án thành sản phẩm phần mềm phân cụm mờ bán giám sát hoàn chỉnh cho người dùng cuối (không cần sửa code) trên nhánh `feat/interactive-clustering-app`, WIP = 1, commit checkpoint từng phase kèm kiểm thử và cập nhật báo cáo sản phẩm phần mềm kèm ảnh chụp giao diện thực tế.
+- Đã hoàn thành 5 phase tuần tự:
+  - Phase 1 (`APP-001`, `dab50ed`): `src/datasets.py`, `tests/test_datasets.py`, `requirements.txt` (`openpyxl==3.1.5`) — 23/23 tests PASS.
+  - Phase 2 (`APP-002`, `a06f5e3`): `src/experiments.py`, `src/ui.py`, `tests/test_supervision_matrix.py` — 19/19 tests PASS.
+  - Phase 3 (`APP-003`, `54bc253`): `app.py`, `src/ui.py`, `run_app.bat`, `tests/test_interactive_app.py` — 17/17 UI tests + 135/135 core tests = 152/152 PASS.
+  - Phase 4 (`APP-004`, `b733b20`): sửa cảnh báo `n_clusters` ở `app.py`, chụp và kiểm tra trực quan 5 ảnh giao diện thật (`reports/assets/app_01_data_blur.png` .. `app_05_upload_mode.png`) — 17/17 UI tests PASS.
+  - Phase 5 (`DOC-003`): cập nhật `reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex` thành báo cáo sản phẩm phần mềm đầy đủ (hướng dẫn 4 bước, 5 ảnh giao diện, bảng thực nghiệm che nhãn Iris/Wine), biên dịch PDF bằng `xelatex`, cập nhật `README.md` và `progress.md`.
+- Lưu ý môi trường: `tests/test_server.py` trên Windows với `.venv` launcher có thể để tiến trình con Streamlit sống thêm vài giây sau `terminate()`; kiểm thử server thực tế đã xác nhận qua Chrome CDP chạy thật trên `http://127.0.0.1:8521`.
+- Bước tiếp theo: Mở sẵn UI tại `http://127.0.0.1:8501` theo yêu cầu người dùng; chờ phản hồi thêm nếu cần tinh chỉnh.
 
 ### Phiên 032
 

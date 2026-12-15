@@ -1,24 +1,19 @@
 # Phân cụm mờ bán giám sát
 
-Demo đồ án tiếng Việt chạy local bằng Streamlit: tái hiện bộ **20 điểm, 2 cụm**
-của hai bài thuật toán; xem độ thuộc U, tâm cụm, từng vòng lặp, metrics và tải
-kết quả để kiểm tra lại. Chạy offline sau khi cài đủ dependencies.
+Ứng dụng đồ án tiếng Việt chạy local/offline bằng Streamlit + Plotly: vừa tái hiện chuẩn bộ **20 điểm, 2 cụm** của hai bài báo thuật toán, vừa là **ứng dụng hoàn chỉnh cho người dùng cuối** (nạp file CSV/Excel `.xlsx`/TSV/JSON, bộ mẫu có nhãn **Iris**, **Wine**, **Tổng hợp**, cơ chế **Che nhãn / Blur**, **điền trực tiếp ma trận độ thuộc $N \times C$**, chiếu **PCA 2D**, xem từng vòng lặp, hậu kiểm nhãn thật, so sánh 5 thuật toán và tải ZIP tái lập).
 
 ## Cài đặt và chạy trên Windows
 
-Để lấy phiên bản này trên laptop, mở PowerShell và chạy (cần Git và Python):
-
-```powershell
-git clone --branch alternate-version --single-branch https://github.com/DrGamingScience/Fuzzy-Supervised-Learning.git
-cd Fuzzy-Supervised-Learning
-```
-
-Mở PowerShell tại thư mục gốc repo. Môi trường đã có đủ dependencies thì dùng
-ngay Python đó; không cần cài lại mỗi phiên. Môi trường riêng mới:
+Mở PowerShell tại thư mục gốc repo (cài một lần):
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+```
+
+**Chạy nhanh 1-click (không cần gõ lệnh):** bấm đúp file **`run_app.bat`** ở thư mục gốc, hoặc chạy:
+
+```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
