@@ -267,14 +267,15 @@ if st.session_state.get('active_dataset_identity') != dataset_identity:
         _sync_supervision_state(np.zeros((n_samples, default_c), dtype=float), np.full(n_samples, -1, dtype=int))
 
 with st.sidebar:
-    n_clusters = int(st.number_input(
-        'Số cụm C',
+    nc_kwargs = dict(
         min_value=2,
         max_value=max(2, min(20, n_samples)),
-        value=int(st.session_state.get('n_clusters', default_c)),
         step=1,
         key='n_clusters',
-    ))
+    )
+    if 'n_clusters' not in st.session_state:
+        nc_kwargs['value'] = int(default_c)
+    n_clusters = int(st.number_input('Số cụm C', **nc_kwargs))
 
     m = 2.0
     mp = 4.0
