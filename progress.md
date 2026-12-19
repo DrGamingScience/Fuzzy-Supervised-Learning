@@ -19,6 +19,12 @@
 
 ## Nhật ký Phiên
 
+### Phiên 039
+
+- APP-007 INIT, 2026-12-20, feat/interactive-clustering-app, 3ee6a0b sạch. Python 3.13.9, Streamlit 1.51, baseline test_navigation và test_interactive_app 5/5.
+- Yêu cầu hướng dẫn nhập giám sát thủ công. app.py, docs/HUONG_DAN_SU_DUNG_VA_DEMO.md và tests/test_navigation.py. Giữ nguyên thuật toán và trình nhập. Nghiệm thu bằng python -m pytest -q, kiểm tra ID 9 với B=0.75, hướng dẫn ma trận và M′, git diff --check.
+
+
 ### Phiên 038
 
 - 2026-12-20T00:06:03+07:00 · feat/interactive-clustering-app · c639e67 sạch → 657dc25 sạch.

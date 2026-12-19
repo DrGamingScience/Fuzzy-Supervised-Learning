@@ -295,7 +295,7 @@ with st.sidebar:
                 index=levels.index(prior_lv) if prior_lv in levels else 1,
                 key='level',
             )
-            st.caption('B là cận dưới độ thuộc; B = 0 nghĩa là không có chỉ dẫn ở ô đó.')
+            st.caption('Muốn nhập mức B khác? Mở Giám sát và sửa từng ô B sau khi chọn preset.')
         if compare or algorithm == 'esfcm':
             lam = st.number_input('lambda', min_value=0.000001, value=1.0, step=0.1, key='lambda')
         if compare or algorithm == 'ssmc':
@@ -385,6 +385,34 @@ data_tab, supervision_tab, results_tab, compare_tab, guide_tab = host.tabs(
     default='Kết quả' if opening_results else 'Dữ liệu',
 )
 with guide_tab:
+    st.markdown('''### Tự đặt mức giám sát cho từng điểm
+
+**Ví dụ mẫu — đặt điểm 9 vào cụm 1 với B = 0.75**
+
+1. Ở thanh bên, chọn **Bộ 20 điểm bài báo → Chạy một thuật toán → sSFCM (m > 1)**. Giữ tâm demo. Chọn preset trước nếu cần, vì đổi preset sẽ thay các dòng đã sửa.
+2. Mở **Giám sát → Bảng danh sách gọn**. Tìm dòng ID 9 có sẵn. Nhấp đúp vào ô **B (độ thuộc)**, gõ `0.75` rồi nhấn **Enter**. Bỏ dấu **Bật** ở ID 10 nếu chỉ muốn giám sát điểm 9.
+
+| Bật | ID điểm | Cụm đích | B (độ thuộc) |
+| :--- | ---: | ---: | ---: |
+| Có | 9 | 1 | 0.75 |
+| Không | 10 | 1 | 0.30 |
+
+3. Muốn thêm điểm khác, điền dòng trống cuối bảng, nhập ID và cụm từ 1, điền B rồi bật dòng. Mỗi ID chỉ xuất hiện một lần trong các dòng bật.
+4. Bấm **Chạy thuật toán** ở thanh bên. Mở **Kết quả**, xem cột **U1** của ID 9 ở vòng cuối. Giá trị phải **từ 0.75 trở lên** vì B là mức tối thiểu, còn U là kết quả tính được.
+
+#### Một điểm có chỉ dẫn cho nhiều cụm
+
+Chọn **Giám sát → Ma trận độ thuộc N × C**. Chọn **Hiện toàn bộ N điểm** hoặc thêm ID cần sửa trong bộ lọc trước khi nhập. Ví dụ, tại ID 9, đặt **B1 = 0.60** và **B2 = 0.25**, các ô B khác bằng 0. Tổng bằng 0.85, thuật toán phân bổ 0.15 còn lại. Nếu tổng vượt 1, giảm một ô rồi nhấn Enter.
+
+#### Chọn đúng loại chỉ dẫn
+
+- **sSFCM và eSFCM** dùng B từ 0 đến 1. Đặt mọi ô B của một điểm về 0 để bỏ cận dưới.
+- **sSMC-FCM** dùng **Cụm đích**. Mở **Thiết lập nâng cao → M′ nhập tay**, chẳng hạn M = 2 và M′ = 8. M′ áp dụng chung cho các điểm có cụm đích. Khi chạy riêng, thuật toán bỏ qua B.
+- **So sánh cả năm** dùng cả B và cụm đích. Trong ma trận, nếu bỏ trống cụm đích và có B dương, ứng dụng chọn cụm có B lớn nhất. Xóa cả cụm đích và đưa các ô B về 0 để bỏ toàn bộ chỉ dẫn cho một điểm.
+- **FCM** bỏ qua chỉ dẫn. Chọn thuật toán bán giám sát trước khi nhập tay.
+
+**Tránh mất thay đổi.** Chọn kiểu nhập và áp dụng che nhãn tự động trước khi sửa tay. Giữ nguyên kiểu nhập cho đến khi chạy. Đổi kiểu nhập, khôi phục preset hoặc áp dụng lại che nhãn có thể thay các giá trị vừa nhập.''')
+    st.divider()
     st.subheader('Thử phân cụm 20 điểm')
     st.write('Demo thay thiết lập hiện tại bằng sSFCM (m = 2), B = 0.6 cho điểm 9 và 10 vào cụm 1. '
              'Tải ZIP trước nếu muốn giữ kết quả cũ.')
@@ -476,12 +504,20 @@ with data_tab:
 
 with supervision_tab:
     if not compare and algorithm == 'fcm':
-        st.info('FCM bỏ qua chỉ dẫn. Bạn có thể chuẩn bị nhãn cho lần so sánh hoặc chạy ngay.')
+        st.info('FCM bỏ qua chỉ dẫn. Để tự nhập B, chọn sSFCM (m > 1) ở thanh bên. Để nhập cụm đích và M′, chọn sSMC-FCM.')
     elif not compare and algorithm == 'ssmc':
         st.info('Chọn cụm đích cho mỗi điểm. sSMC-FCM dùng M′ và bỏ qua giá trị B.')
     else:
         st.caption('Nhập cận dưới B, tổng mỗi hàng ≤ 1. U là kết quả sau khi chạy. '
-                   'Cụm đích chỉ dùng cho sSMC-FCM.')
+                   'Trong danh sách gọn, Cụm đích cho biết B áp dụng vào cụm nào.')
+    if compare or algorithm != 'fcm':
+        st.markdown('**Tự nhập chỉ dẫn cho từng điểm**')
+        if algorithm == 'ssmc' and not compare:
+            st.caption('Nhấp đúp vào Cụm đích, nhập số cụm rồi nhấn Enter. '
+                       'Đổi M′ ở thanh bên → Thiết lập nâng cao → M′ nhập tay.')
+        else:
+            st.info('Chọn Bảng danh sách gọn bên dưới. Nhấp đúp ô B (độ thuộc), gõ 0.75 rồi nhấn Enter. '
+                    'Bạn có thể nhập mức khác preset. Muốn đặt nhiều cận dưới cho một điểm, chọn Ma trận độ thuộc.')
     # Công cụ tự động Che nhãn (Blur) & Tiết lộ một phần nhãn thật
     if reference is not None and data_source != 'paper_20':
         with st.container(border=True):
@@ -546,6 +582,8 @@ with supervision_tab:
         targets = np.full(n_samples, -1, dtype=int)
 
         if supervision_mode == 'Bảng danh sách gọn':
+            st.caption('Sửa dòng có sẵn hoặc thêm ID mới ở dòng trống cuối bảng. '
+                       'Bỏ dấu Bật để bỏ qua dòng. Đổi preset hoặc áp dụng lại che nhãn có thể thay các giá trị đã sửa.')
             if 'supervision_rows' not in st.session_state:
                 st.session_state['supervision_rows'] = _default_supervision_rows(data_source, level)
                 st.session_state['editor_revision'] = st.session_state.get('editor_revision', 0) + 1
@@ -576,7 +614,10 @@ with supervision_tab:
                     st.error(supervision_error)
         else:
             st.caption(
-                'Điền trực tiếp các ô membership grade B1..BC trước khi chạy (có thể điền nhiều cụm trên cùng 1 hàng miễn tổng hàng ≤ 1).'
+                'Chọn ID trong bộ lọc, rồi điền Cụm đích (sSMC).'
+                if algorithm == 'ssmc' and not compare else
+                'Chọn ID trong bộ lọc trước khi sửa. Ví dụ B1 = 0.60, B2 = 0.25, các ô B khác bằng 0. '
+                'Tổng mỗi hàng tối đa 1. Nhấn Enter sau khi nhập từng ô.'
             )
             fcol1, fcol2 = st.columns([1.4, 2.0])
             matrix_filter = fcol1.selectbox(
@@ -673,6 +714,10 @@ signature = None if any_input_error else request_signature(X, configs, initial_c
 with st.sidebar:
     run_clicked = st.button('Chạy thuật toán', type='primary', key='run',
                             disabled=any_input_error, width='stretch')
+    if not compare and algorithm == 'fcm':
+        st.caption('Muốn tự đặt mức giám sát? Chọn sSFCM (m > 1), rồi mở tab Giám sát.')
+    else:
+        st.caption('Mở tab Giám sát để sửa từng điểm. Xem ví dụ trong Hướng dẫn.')
     if any_input_error:
         st.error('Kiểm tra lại bảng giám sát hoặc tâm khởi tạo.')
     elif compare:

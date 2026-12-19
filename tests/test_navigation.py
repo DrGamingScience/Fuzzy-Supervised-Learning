@@ -17,3 +17,19 @@ def test_demo_and_results():
     assert not app.exception
     assert len(app.session_state['experiment'].results) == 5
     assert any('FCM tính' in c.value for c in app.tabs[3].caption)
+
+
+def test_custom_guidance_example():
+    app = AppTest.from_file('app.py', default_timeout=30).run()
+    assert any('B1 = 0.60' in m.value and 'M′ nhập tay' in m.value for m in app.tabs[4].markdown)
+    app.selectbox(key='algorithm').select('ssfcm').run()
+    assert any('0.75' in info.value for info in app.tabs[1].info)
+    key = f"supervision_editor_{app.session_state['editor_revision']}"
+    app.session_state[key] = {
+        'edited_rows': {0: {'membership': .75}, 1: {'enabled': False}},
+        'added_rows': [], 'deleted_rows': [],
+    }
+    app.button(key='run').click().run()
+    exp = app.session_state['experiment']
+    assert exp.B[8, 0] == .75 and exp.B.sum() == .75
+    assert exp.results['ssfcm'].membership[8, 0] >= .75

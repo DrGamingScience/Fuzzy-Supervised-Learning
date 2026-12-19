@@ -47,6 +47,34 @@ Tài liệu này hướng dẫn nhanh cách khởi chạy, thao tác toàn bộ 
 5. **So sánh** hiển thị bảng và biểu đồ khi chạy cả năm. Với FCM, tập chưa giám sát là toàn bộ dữ liệu. Đối chiếu phạm vi trước khi so sánh ARI và Jaccard.
 6. **Hướng dẫn** có nút **Chạy demo 20 điểm**. Lưu ZIP trước vì demo thay cấu hình hiện tại. Kiểm tra U1 của ID 9 và 10 ở vòng cuối xấp xỉ 0.6938, ARI toàn bộ bằng 1.
 
+### Tự đặt mức giám sát cho từng điểm
+
+**Ví dụ mẫu — đặt điểm 9 vào cụm 1 với B = 0.75**
+
+1. Ở thanh bên, chọn **Bộ 20 điểm bài báo → Chạy một thuật toán → sSFCM (m > 1)**. Giữ tâm demo. Chọn preset trước nếu cần, vì đổi preset sẽ thay các dòng đã sửa.
+2. Mở **Giám sát → Bảng danh sách gọn**. Tìm dòng ID 9 có sẵn. Nhấp đúp vào ô **B (độ thuộc)**, gõ `0.75` rồi nhấn **Enter**. Bỏ dấu **Bật** ở ID 10 nếu chỉ muốn giám sát điểm 9.
+
+| Bật | ID điểm | Cụm đích | B (độ thuộc) |
+| :--- | ---: | ---: | ---: |
+| Có | 9 | 1 | 0.75 |
+| Không | 10 | 1 | 0.30 |
+
+3. Muốn thêm điểm khác, điền dòng trống cuối bảng, nhập ID và cụm từ 1, điền B rồi bật dòng. Mỗi ID chỉ xuất hiện một lần trong các dòng bật.
+4. Bấm **Chạy thuật toán** ở thanh bên. Mở **Kết quả**, xem cột **U1** của ID 9 ở vòng cuối. Giá trị phải **từ 0.75 trở lên** vì B là mức tối thiểu, còn U là kết quả tính được.
+
+#### Một điểm có chỉ dẫn cho nhiều cụm
+
+Chọn **Giám sát → Ma trận độ thuộc N × C**. Chọn **Hiện toàn bộ N điểm** hoặc thêm ID cần sửa trong bộ lọc trước khi nhập. Ví dụ, tại ID 9, đặt **B1 = 0.60** và **B2 = 0.25**, các ô B khác bằng 0. Tổng bằng 0.85, thuật toán phân bổ 0.15 còn lại. Nếu tổng vượt 1, giảm một ô rồi nhấn Enter.
+
+#### Chọn đúng loại chỉ dẫn
+
+- **sSFCM và eSFCM** dùng B từ 0 đến 1. Đặt mọi ô B của một điểm về 0 để bỏ cận dưới.
+- **sSMC-FCM** dùng **Cụm đích**. Mở **Thiết lập nâng cao → M′ nhập tay**, chẳng hạn M = 2 và M′ = 8. M′ áp dụng chung cho các điểm có cụm đích. Khi chạy riêng, thuật toán bỏ qua B.
+- **So sánh cả năm** dùng cả B và cụm đích. Trong ma trận, nếu bỏ trống cụm đích và có B dương, ứng dụng chọn cụm có B lớn nhất. Xóa cả cụm đích và đưa các ô B về 0 để bỏ toàn bộ chỉ dẫn cho một điểm.
+- **FCM** bỏ qua chỉ dẫn. Chọn thuật toán bán giám sát trước khi nhập tay.
+
+**Tránh mất thay đổi.** Chọn kiểu nhập và áp dụng che nhãn tự động trước khi sửa tay. Giữ nguyên kiểu nhập cho đến khi chạy. Đổi kiểu nhập, khôi phục preset hoặc áp dụng lại che nhãn có thể thay các giá trị vừa nhập.
+
 ### Xử lý lỗi thường gặp
 
 - Nếu Windows không nhận lệnh python, kiểm tra cài đặt Python và PATH. Dự án đã chạy với Python 3.13.9.
