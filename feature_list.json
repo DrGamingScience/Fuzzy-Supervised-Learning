@@ -938,6 +938,32 @@
       "completion_commit": "df3e7142a9b87135e9727ec2565f79a04c32ac3e",
       "completed_at": "2026-12-20T00:12:47+07:00",
       "sequence": 31
+    },
+    {
+      "id": "REL-001",
+      "phase": "Project 1",
+      "title": "Tích hợp giao diện và dọn main",
+      "status": "verified",
+      "passes": true,
+      "depends_on": [
+        "APP-007"
+      ],
+      "files": [
+        "README.md",
+        "app.py",
+        "src/experiments.py",
+        "src/ui.py",
+        "docs/superpowers/plans/2026-12-19-ui.md"
+      ],
+      "acceptance_criteria": [
+        "main chứa 784d29a, gỡ kế hoạch đã hoàn tất và nội dung cũ, regression đạt"
+      ],
+      "evidence": [
+        "git merge-base --is-ancestor 784d29a HEAD, pytest 155/155, AppTest tổng hợp 140 điểm"
+      ],
+      "completion_commit": "12bdaaa44b2966041819cd6e6277cff9986774a6",
+      "completed_at": "2026-12-20T00:17:29+07:00",
+      "sequence": 32
     }
   ],
   "phases": [
@@ -980,7 +1006,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_APP-007",
+  "workflow_state": "verified_through_REL-001",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -1019,6 +1045,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "Project 1 APP-007, WIP = 1"
+    "authorized_scope": "REL-001 merge, dọn và push main"
   }
 }

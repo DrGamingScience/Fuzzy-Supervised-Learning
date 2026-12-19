@@ -2,7 +2,7 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
-- Repo: `D:\Downloads\Semi-supervised-learning`; branch `feat/interactive-clustering-app` (tách từ `main` tại `af8f4e3`).
+- Repo: `D:\Downloads\Semi-supervised-learning`; branch `main`.
 - Khởi động: bấm đúp `run_app.bat` hoặc `.\.venv\Scripts\python.exe -m streamlit run app.py` (`http://127.0.0.1:8501`).
 - Checkpoints đã commit tuần tự (WIP = 1):
   - `APP-001` (`dab50ed`): nạp đa định dạng CSV/Excel/TSV/JSON, bộ mẫu có nhãn (20 điểm, Iris, Wine, Tổng hợp), tiền xử lý (Gốc/Z-score/Min-Max), che nhãn (Label Masking/Blur) — `tests/test_datasets.py` PASS.
@@ -19,9 +19,13 @@
 
 - APP-007 (df3e714) — hướng dẫn nhập B và M′, 155 tests đạt. Đã đóng task, không push.
 
+- REL-001 (12bdaaa) — main đã tích hợp 784d29a và dọn nội dung thừa. 155/155 tests đạt.
+
 ## Nhật ký Phiên
 
 ### Phiên 040
+
+- EXE và COMMIT 12bdaaa sạch. Fast-forward 16 commit, bỏ kế hoạch UI đã xong, sửa README, bỏ import và giá trị thừa. python -m pytest -p no:cacheprovider -o addopts= -q với basetemp riêng đạt 155/155. AppTest 140 điểm đạt. Tiếp theo push main và xác nhận remote.
 
 - REL-001 INIT ngày 20/12/2026. Merge và dọn main, WIP = 1. main af8f4e3 và feat/interactive-clustering-app 784d29a sạch, chênh 0/16, Python 3.13.9 và Streamlit 1.51.0, JSON hợp lệ.
 - Phạm vi README.md, kế hoạch UI hoàn tất, app.py, src/ui.py, src/experiments.py. Giữ nguyên thuật toán, tài liệu nguồn, ảnh TeX và lịch sử. Nghiệm thu bằng git merge-base --is-ancestor, python -m pytest -q, git diff --check và git ls-remote origin main.
