@@ -166,7 +166,7 @@ Mã số sinh viên & 202416203 \\
 \midrule
 Nền tảng triển khai & Python 3.11+ $\bullet$ NumPy / SciPy / scikit-learn $\bullet$ Streamlit \& Plotly (Offline) \\
 \midrule
-Kiểm thử tự động & 152 tests PASS (\texttt{pytest} + \texttt{SLSQP} + \texttt{AppTest}) \\
+Kiểm thử tự động & 154 tests PASS (\texttt{pytest} + \texttt{SLSQP} + \texttt{AppTest}) \\
 \bottomrule
 \end{tabular}
 
@@ -181,7 +181,7 @@ Kiểm thử tự động & 152 tests PASS (\texttt{pytest} + \texttt{SLSQP} + \
 % SECTION 1: INTRODUCTION, MOTIVATION & ARCHITECTURE
 % =========================================================================
 \begin{academicsummary}
-\small\textbf{\color{primary}Tổng quan đồ án:} Hệ thống là một sản phẩm phần mềm phân cụm mờ bán giám sát hoàn chỉnh chạy local/offline trên nền Streamlit/Plotly tiếng Việt (khởi chạy 1-click qua \texttt{run\_app.bat}), cho phép người dùng cuối nạp dữ liệu đa định dạng (\texttt{CSV}, \texttt{Excel .xlsx}, \texttt{TSV/TXT}, \texttt{JSON}, nhập tay hoặc các bộ mẫu có nhãn 20 điểm, Iris, Wine, Tổng hợp), tự cấu hình che nhãn (Blur), điền trực tiếp ma trận độ thuộc $N \times C$, chọn tham số và tâm khởi tạo mà không cần chỉnh sửa mã nguồn. Lõi toán học tái hiện và kiểm chứng độc lập 5 thuật toán (FCM, sSFCM $m>1$, sSFCM $m=1$, eSFCM, sSMC-FCM) từ Endo et al. (2009) và Khang et al. (2021), đánh giá bằng 7 nhóm chỉ số từ Vendramin et al. (2010) trên 2 phạm vi, xuất gói ZIP tái lập và đạt 152 kiểm thử tự động PASS.
+\small\textbf{\color{primary}Tổng quan đồ án:} Hệ thống là một sản phẩm phần mềm phân cụm mờ bán giám sát hoàn chỉnh chạy local/offline trên nền Streamlit/Plotly tiếng Việt (khởi chạy 1-click qua \texttt{run\_app.bat}), cho phép người dùng cuối nạp dữ liệu đa định dạng (\texttt{CSV}, \texttt{Excel .xlsx}, \texttt{TSV/TXT}, \texttt{JSON}, nhập tay hoặc các bộ mẫu có nhãn 20 điểm, Iris, Wine, Tổng hợp), tự cấu hình che nhãn (Blur), điền trực tiếp ma trận độ thuộc $N \times C$, chọn tham số và tâm khởi tạo mà không cần chỉnh sửa mã nguồn. Lõi toán học tái hiện và kiểm chứng độc lập 5 thuật toán (FCM, sSFCM $m>1$, sSFCM $m=1$, eSFCM, sSMC-FCM) từ Endo et al. (2009) và Khang et al. (2021), đánh giá bằng 7 nhóm chỉ số từ Vendramin et al. (2010) trên 2 phạm vi, xuất gói ZIP tái lập và đạt 154 kiểm thử tự động PASS.
 \end{academicsummary}
 
 \section{Giới thiệu, Động lực và Kiến trúc hệ thống}
@@ -199,7 +199,7 @@ Trong thực tế khai phá dữ liệu, bài toán phân cụm thường đối
 
 \begin{table}[H]
 \centering
-\caption{Kiến trúc mã nguồn và phạm vi kiểm chứng tự động (152 tests PASS).}
+\caption{Kiến trúc mã nguồn và phạm vi kiểm chứng tự động (154 tests PASS).}
 \label{tab:arch}
 \renewcommand{\arraystretch}{1.15}
 \footnotesize
@@ -540,75 +540,58 @@ sSMC-FCM & \textbf{0.8104} & 0.6208 / 1.0000 & 27.1 & 55.3 & 13 & 1.0000 \\
 % =========================================================================
 % SECTION 6: SOFTWARE PRODUCT, USER GUIDE, SCREENSHOTS & BENCHMARKS
 % =========================================================================
-\section{Sản phẩm Phần mềm, Hướng dẫn Sử dụng và Thực nghiệm Che nhãn}
+\section{Phần mềm và hướng dẫn sử dụng}
 
-Để người dùng cuối (giảng viên, sinh viên hoặc người làm dữ liệu) có thể trực tiếp sử dụng hệ thống trên tập dữ liệu bất kỳ mà không cần chỉnh sửa mã nguồn, ứng dụng được xây dựng hoàn chỉnh trên nền Streamlit/Plotly chạy offline với luồng thao tác 4 bước rõ ràng.
+\subsection{Cài đặt trên Windows}
 
-\subsection{Cài đặt và Khởi chạy nhanh (1-click trên Windows)}
-\begin{enumerate}
-  \item \textbf{Cài đặt môi trường một lần:} Chạy \texttt{python -m venv .venv} và \texttt{.\textbackslash.venv\textbackslash Scripts\textbackslash python.exe -m pip install -r requirements-dev.txt}.
-  \item \textbf{Mở ứng dụng không cần gõ lệnh:} Bấm đúp file \texttt{run\_app.bat} ở thư mục gốc dự án (hoặc chạy \texttt{streamlit run app.py}). Trình duyệt tự động mở tại địa chỉ \texttt{http://127.0.0.1:8501}; nhấn \texttt{Ctrl+C} trong cửa sổ dòng lệnh để dừng.
-\end{enumerate}
+Cài Python (đã thử với 3.13.9). Giải nén dự án, mở thư mục chứa app.py rồi gõ powershell vào thanh địa chỉ của File Explorer và nhấn Enter. Kết nối Internet cho lần cài đầu và chạy lần lượt hai lệnh sau.
 
-\subsection{Hướng dẫn sử dụng 4 bước kèm ảnh chụp giao diện thực tế}
 
-\textbf{Bước 1 --- Chọn hoặc tải dữ liệu đầu vào \& Tiền xử lý:}
-Tại thanh thiết lập bên trái, người dùng chọn một trong 6 nguồn dữ liệu: \emph{Bộ 20 điểm bài báo}, \emph{Iris chuẩn (150$\times$4, 3 lớp)}, \emph{Wine chuẩn (178$\times$13, 3 lớp)}, \emph{Dữ liệu tổng hợp} (tùy chỉnh $N, D, C$, độ chồng lấn), \emph{Nhập trực tiếp bảng dữ liệu}, hoặc \emph{Tải file từ máy tính} (\texttt{CSV}, \texttt{Excel .xlsx}, \texttt{TSV/TXT}, \texttt{JSON}). Khi chọn chế độ tải file (Hình~\ref{fig:ui_upload}), ứng dụng cung cấp sẵn nút tải file mẫu CSV/Excel, cho phép chọn các cột đặc trưng $X$, chọn cột nhãn thật (tùy chọn --- cấm chọn trùng với $X$ để tránh rò nhãn) và bật chuẩn hóa \emph{Z-score} hoặc \emph{Min-Max}.
+\begin{Verbatim}
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+\end{Verbatim}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.90\textwidth]{assets/app_05_upload_mode.png}
-\caption{Màn hình nạp file dữ liệu đa định dạng (CSV, Excel \texttt{.xlsx}, TSV/TXT, JSON) kèm file mẫu tải về.}
-\label{fig:ui_upload}
-\end{figure}
+Bấm đúp run\_app.bat và giữ cửa sổ lệnh mở. Truy cập http://127.0.0.1:8501 bằng trình duyệt. Sau khi cài, ứng dụng chạy offline. Nhấn Ctrl+C trong cửa sổ lệnh để dừng. Nếu thiếu Streamlit, chạy lại lệnh cài thư viện ở trên.
 
-\textbf{Bước 2 --- Che nhãn (Blur) và Điền trước Membership Grade trên Ma trận $N \times C$:}
-Với các bộ dữ liệu có nhãn thật (như Iris, Wine hoặc file tải lên có cột nhãn), hệ thống tách hoàn toàn cột nhãn khỏi $X$ và hỗ trợ chế độ \emph{Che nhãn (Blur)} trên biểu đồ đầu vào (Hình~\ref{fig:ui_blur}), thể hiện rõ góc nhìn của thuật toán: phần lớn điểm bị ẩn nhãn để thuật toán tự dự đoán. Tại Phần 2 (Hình~\ref{fig:ui_matrix}), người dùng có thể:
-\begin{itemize}
-  \item Dùng công cụ \emph{Che nhãn tự động (Label Masking)}: chọn tỷ lệ tiết lộ (ví dụ $15\%$), chiến lược phân tầng đều theo lớp (\texttt{stratified}) hoặc ngẫu nhiên, và mức độ thuộc $B$ (ví dụ $0.60$).
-  \item Chuyển sang chế độ \emph{Ma trận độ thuộc $N \times C$ (điền trực tiếp $U/B$)}: điền trực tiếp giá trị membership grade $b_{ik} \in [0, 1]$ vào bất kỳ ô nào trước khi chạy (cho phép điền nhiều cụm trên cùng một hàng miễn tổng hàng $\le 1$, tự động kiểm tra và báo lỗi theo từng hàng), kết hợp lọc theo ID điểm và chọn tâm khởi tạo (theo Seed hoặc tự nhập bảng tâm $C \times D$).
-\end{itemize}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.90\textwidth]{assets/app_01_data_blur.png}
-\caption{Giao diện Phần 1 trên bộ dữ liệu Iris (150 điểm, 4 chiều, 3 lớp): chiếu PCA 2D (\texttt{PC1 92.5\%}, \texttt{PC2 5.3\%}), tách riêng nhãn tham chiếu và bảng tọa độ đầy đủ.}
-\label{fig:ui_blur}
-\end{figure}
+\subsection{Chạy thử và sử dụng dữ liệu riêng}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.90\textwidth]{assets/app_02_matrix_editor.png}
-\caption{Giao diện Phần 2: công cụ Che nhãn tự động (Label Masking / Blur) và bảng Ma trận độ thuộc $N \times C$ cho phép người dùng điền trực tiếp từng ô $B_1, B_2, B_3$ và cụm đích \texttt{sSMC} trước khi chạy.}
-\label{fig:ui_matrix}
-\end{figure}
+Mở Hướng dẫn và chọn Chạy demo 20 điểm. Trong Kết quả, kiểm tra U1 của điểm 9 và 10 ở vòng cuối, xấp xỉ 0.6938 với sSFCM (m = 2, B = 0.6). Chọn FCM ở thanh bên và bấm Chạy thuật toán. U1 giảm còn khoảng 0.1887. Demo thay cấu hình hiện tại, nên lưu ZIP trước khi thử.
 
-\textbf{Bước 3 --- Chạy thuật toán, Trực quan hóa PCA 2D và Xem từng vòng lặp:}
-Sau khi bấm \emph{Chạy thuật toán} (chế độ đơn hoặc so sánh cả năm), Phần 3 hiển thị trực quan phân hoạch cụm (Hình~\ref{fig:ui_results}). Với dữ liệu nhiều chiều ($D > 2$), người dùng có thể chuyển đổi linh hoạt giữa chiếu PCA 2D và chọn 2 đặc trưng bất kỳ. Thanh trượt \emph{Vòng lặp} cho phép xem lại vị trí tâm cụm ($\times$), các điểm có giám sát ($\diamond$), ma trận độ thuộc $U$ và đường hội tụ $J$ tại mọi vòng từ $0$ đến cuối mà không phải chạy lại thuật toán.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.90\textwidth]{assets/app_03_results_snapshot.png}
-\caption{Giao diện Phần 3 trên bộ Iris (\texttt{sSFCM m>1}, vòng 38/38): biểu đồ PCA 2D hiển thị 3 cụm, tâm cụm ($\times$), các điểm giám sát ($\diamond$), thanh trượt chọn vòng lặp và bảng độ thuộc $U_1, U_2, U_3$.}
-\label{fig:ui_results}
-\end{figure}
+Bước 1. Chọn nguồn dữ liệu ở thanh bên. Với CSV có tiêu đề x1,x2,label và dòng mẫu 1.2,2.3,A, chọn x1 và x2 làm đặc trưng, label làm nhãn tùy chọn. Dùng nhiều dòng dữ liệu và chọn Z-score nếu các cột khác đơn vị. Có thể tải file mẫu ngay trong ứng dụng.
 
-\textbf{Bước 4 --- Mở nhãn thật đối chiếu (Hậu kiểm), So sánh 5 thuật toán và Xuất ZIP:}
-Sau khi thuật toán kết thúc, hệ thống mới mở cột nhãn thật để đối chiếu hậu kiểm (Hình~\ref{fig:ui_truth}): hiển thị độ tương đồng hậu kiểm trên tập điểm bị che nhãn, vẽ bản đồ điểm \emph{Đoán đúng / Đoán nhầm}, hiển thị bảng so sánh 5 thuật toán trên cùng điều kiện (bao gồm \texttt{ARI chưa giám sát} và \texttt{Jaccard chưa giám sát}, trực quan hóa kèm biểu đồ cột nhóm ở Hình~\ref{fig:ui_metrics_charts}), và cung cấp nút tải ZIP chứa đầy đủ \texttt{result.json} strict cùng toàn bộ CSV UTF-8 BOM. Lưu ý rằng Accuracy được tính sau khi gióng nhãn bằng thuật toán Hungarian trên toàn bộ tập dữ liệu; chỉ số này phản ánh mức độ tương đồng hậu kiểm giữa phân hoạch và nhãn tham chiếu, còn ARI và Jaccard được ưu tiên để đánh giá chất lượng phân cụm nhờ tính bất biến đối với hoán vị nhãn.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.90\textwidth]{assets/app_04_truth_comparison.png}
-\caption{Màn hình Hậu kiểm mở nhãn thật trên Iris (độ tương đồng hậu kiểm đạt 90.5\% trên 126/150 điểm bị che nhãn sau gióng nhãn Hungarian) và Bảng so sánh 5 thuật toán cùng điều kiện.}
-\label{fig:ui_truth}
-\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_05_upload_mode.png}\caption{Chọn nguồn tải file để lấy mẫu CSV hoặc Excel và mở dữ liệu trên máy.}\end{figure}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.90\textwidth]{assets/app_06_metrics_charts.png}
-\caption{Bảng so sánh 5 thuật toán đi kèm hai biểu đồ cột nhóm trực quan hóa đồng thời các chỉ số hình học nội tại (trái) và chỉ số ngoại tại ARI/Jaccard trên toàn bộ vs tập bị che nhãn (phải).}
-\label{fig:ui_metrics_charts}
-\end{figure}
+Bước 2. Chọn Iris và chế độ So sánh cả năm. Trong Giám sát, đặt tỷ lệ tiết lộ 15\%, chọn phân tầng đều theo lớp, đặt B = 0.6 rồi bấm Áp dụng che nhãn. Kiểm tra lại biểu đồ ở Dữ liệu với tùy chọn che nhãn được bật.
+
+
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_01_data_blur.png}\caption{Tab Dữ liệu hiển thị hình chiếu PCA của Iris và bảng đặc trưng.}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_02_matrix_editor.png}\caption{Tab Giám sát cho phép sửa B và cụm đích theo từng ID.}\end{figure}
+
+Bước 3. Với sSFCM và eSFCM, nhập các cận dưới B từ 0 đến 1, tổng mỗi hàng $\leq$ 1. Nếu nút chạy bị khóa, kiểm tra hàng báo lỗi và bảng tâm. sSMC-FCM dùng cụm đích và M′. FCM bỏ qua chỉ dẫn. Mở Thiết lập nâng cao để đổi tham số, tâm khởi tạo hoặc giới hạn vòng.
+
+
+Bấm Chạy thuật toán ở thanh bên. Trong Kết quả, chọn thuật toán cần xem. Kéo thanh Vòng lặp để xem lại tâm và ma trận độ thuộc U. Các chỉ số tổng hợp vẫn phản ánh vòng cuối. Với dữ liệu nhiều chiều, có thể đổi giữa PCA và hai đặc trưng tự chọn.
+
+
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_03_results_snapshot.png}\caption{Kết quả sSFCM trên Iris, các chỉ số cuối và thanh chọn vòng lặp.}\end{figure}
+
+Bước 4. Xem hậu kiểm ở cuối Kết quả, sau đó tải ZIP để lưu cấu hình JSON và các bảng CSV. Nếu đã thay đổi thiết lập, hãy chạy lại trước khi tải. Khi thiếu nhãn thật, ứng dụng vẫn tính các chỉ số hình học nhưng không có ARI và Jaccard.
+
+
+Accuracy được tính sau khi gióng nhãn bằng thuật toán Hungarian trên toàn bộ dữ liệu, kể cả các điểm bị che. Đây là độ tương đồng hậu kiểm. ARI và Jaccard không phụ thuộc cách đánh số cụm.
+
+
+Tab So sánh hiển thị cả năm thuật toán sau khi chạy chế độ tương ứng. Chỉ so sánh trực tiếp các chỉ số trên cùng tập điểm. Trong giao diện, FCM tính trên mọi điểm, còn các thuật toán khác loại điểm có chỉ dẫn tương ứng ở cột chưa giám sát. Bảng 6 dùng chung tập điểm bị che cho cả năm thuật toán.
+
+
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_04_truth_comparison.png}\caption{Hậu kiểm Iris và nút tải ZIP ở cuối tab Kết quả.}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_06_metrics_charts.png}\caption{Tab So sánh hiển thị bảng chỉ số và biểu đồ theo nhóm.}\end{figure}
 
 \subsection{Thực nghiệm Che nhãn 30 seed công bằng trên Iris và Wine}
 Để đánh giá khách quan tác động của thông tin bán giám sát trên dữ liệu nhiều chiều, thực nghiệm chạy lặp trên 30 seed độc lập (\texttt{seed = 0..29}) với Iris (150 điểm, 4 chiều, 3 lớp; tiết lộ phân tầng $15\% = 24$ điểm, che $126$ điểm) và Wine (178 điểm, 13 chiều, 3 lớp, chuẩn hóa Z-score; tiết lộ phân tầng $15\% = 27$ điểm, che $151$ điểm), thiết lập $B=0.6$, $M'=8.0$, $\lambda = 1.0$ (Iris) và $\lambda = 0.2$ (Wine).
@@ -685,7 +668,7 @@ Wine (Z) & FCM ($m=2$) & $0.2849 \pm 0.0000$ & $\mathbf{0.8953 \pm 0.0146}$ & $\
 \section{Kết luận}
 
 \begin{academicsummary}
-\small\textbf{\color{primary}Kết luận:} Đồ án đã hoàn thiện cả hai trụ cột: (1) lõi khoa học tái hiện và kiểm chứng độc lập 5 thuật toán phân cụm mờ/mờ bán giám sát (Endo et al., 2009; Khang et al., 2021) cùng 7 nhóm chỉ số đánh giá (Vendramin et al., 2010), khớp sát các bảng công bố (đồng thời ghi nhận minh bạch sai khác thang đo $\lambda$ ở eSFCM Table IV--V và hai sai khác làm tròn nhỏ ở Mục~4, không ép khớp số liệu), và (2) sản phẩm phần mềm hoàn chỉnh cho người dùng cuối chạy offline 1-click, hỗ trợ nạp đa định dạng file (CSV/Excel/TSV/JSON), dữ liệu mẫu có nhãn (Iris, Wine, Tổng hợp), cơ chế che nhãn (Blur), điền trực tiếp ma trận độ thuộc $N \times C$, chiếu PCA 2D, hậu kiểm nhãn thật và xuất ZIP tái lập. Thực nghiệm 30 seed khẳng định học mờ bán giám sát đặc biệt hữu ích khi cấu trúc hình học mâu thuẫn với ngữ nghĩa và đòi hỏi căn chỉnh tâm khởi tạo theo tập giám sát để tránh Label Switching. Toàn bộ 152 kiểm thử tự động PASS xuyên suốt từ công thức lõi đến giao diện tương tác.
+\small\textbf{\color{primary}Kết luận:} Đồ án đã hoàn thiện cả hai trụ cột: (1) lõi khoa học tái hiện và kiểm chứng độc lập 5 thuật toán phân cụm mờ/mờ bán giám sát (Endo et al., 2009; Khang et al., 2021) cùng 7 nhóm chỉ số đánh giá (Vendramin et al., 2010), khớp sát các bảng công bố (đồng thời ghi nhận minh bạch sai khác thang đo $\lambda$ ở eSFCM Table IV--V và hai sai khác làm tròn nhỏ ở Mục~4, không ép khớp số liệu), và (2) sản phẩm phần mềm hoàn chỉnh cho người dùng cuối chạy offline 1-click, hỗ trợ nạp đa định dạng file (CSV/Excel/TSV/JSON), dữ liệu mẫu có nhãn (Iris, Wine, Tổng hợp), cơ chế che nhãn (Blur), điền trực tiếp ma trận độ thuộc $N \times C$, chiếu PCA 2D, hậu kiểm nhãn thật và xuất ZIP tái lập. Thực nghiệm 30 seed khẳng định học mờ bán giám sát đặc biệt hữu ích khi cấu trúc hình học mâu thuẫn với ngữ nghĩa và đòi hỏi căn chỉnh tâm khởi tạo theo tập giám sát để tránh Label Switching. Toàn bộ 154 kiểm thử tự động PASS xuyên suốt từ công thức lõi đến giao diện tương tác.
 \end{academicsummary}
 
 \section{Tài liệu tham khảo}

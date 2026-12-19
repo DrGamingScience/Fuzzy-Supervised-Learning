@@ -24,9 +24,15 @@ Phiên bản đã kiểm tra: Python 3.13.9; dependencies được pin trong
 [requirements.txt](requirements.txt) và [requirements-dev.txt](requirements-dev.txt).
 Chi tiết môi trường: [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md).
 
+## Thử nhanh
+
+Mở **Hướng dẫn → Chạy demo 20 điểm**. Ở **Kết quả**, kiểm tra ARI toàn bộ bằng 1 và U1 của điểm 9 xấp xỉ 0.6938. Nút chạy ở thanh bên. Mở **Thiết lập nâng cao** để chỉnh tham số và tâm. Chọn **So sánh cả năm**, chạy lại rồi mở **So sánh**. Tải ZIP ở cuối **Kết quả** trước khi thay kết quả bằng demo.
+
+Xem [hướng dẫn sử dụng và xử lý lỗi](docs/HUONG_DAN_SU_DUNG_VA_DEMO.md).
+
 ## Kịch bản demo
 
-1. Mở phần **Dữ liệu và nhóm tham chiếu** để xem 20 điểm. Nhóm tham chiếu chỉ
+1. Mở tab **Dữ liệu** để xem 20 điểm. Nhóm tham chiếu chỉ
    dùng đánh giá, không nằm trong hai tọa độ đưa vào fit. ID điểm/cụm từ 1.
 2. Chọn **FCM**, giữ tâm demo `(2.7,5), (9.1,5)` rồi **Chạy thuật toán**.
    U của điểm 9 và 10 vào cụm 1 khoảng **0.188663**: hai điểm thuộc cụm cứng 2.

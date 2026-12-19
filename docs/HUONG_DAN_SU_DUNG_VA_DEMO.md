@@ -13,7 +13,7 @@ Tài liệu này hướng dẫn nhanh cách khởi chạy, thao tác toàn bộ 
    .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
    ```
 2. Bấm đúp file **`run_app.bat`** (hoặc chạy `.\.venv\Scripts\python.exe -m streamlit run app.py`).
-3. Trình duyệt sẽ mở tại **`http://127.0.0.1:8501`** (chạy hoàn toàn local/offline).
+3. Mở trình duyệt và truy cập **`http://127.0.0.1:8501`** (chạy hoàn toàn local/offline).
 4. Khi cần tắt server, quay lại cửa sổ dòng lệnh và nhấn **`Ctrl + C`**.
 
 ### Kiểm tra nhanh toàn bộ kiểm thử trước giờ demo
@@ -24,50 +24,58 @@ Tài liệu này hướng dẫn nhanh cách khởi chạy, thao tác toàn bộ 
 
 ---
 
-## 2. Bản đồ giao diện (4 khu vực chính)
+## 2. Bản đồ giao diện (thanh bên và 5 tab)
 
 1. **Thanh bên trái (`Thiết lập`):**
-   - **Nguồn dữ liệu:** 6 lựa chọn — *Bộ 20 điểm bài báo*, *Iris chuẩn (150×4, 3 lớp)*, *Wine chuẩn (178×13, 3 lớp)*, *Dữ liệu tổng hợp*, *Nhập trực tiếp bảng dữ liệu*, và *Tải file từ máy tính* (`CSV`, `Excel .xlsx`, `TSV/TXT`, `JSON`).
+   - **Nguồn dữ liệu:** 6 lựa chọn — *Bộ 20 điểm bài báo*, *Iris chuẩn (150×4, 3 lớp)*, *Wine chuẩn (178×13, 3 lớp)*, *Dữ liệu tổng hợp*, *Nhập trực tiếp bảng dữ liệu*, và *Tải file dữ liệu* (`CSV`, `Excel .xlsx`, `TSV/TXT`, `JSON`).
    - **Tiền xử lý đặc trưng:** Giữ nguyên tọa độ gốc / Chuẩn hóa Z-score / Chuẩn hóa Min-Max.
    - **Chế độ:** `Chạy một thuật toán` hoặc `So sánh cả năm`.
-   - **Tham số thuật toán:** `Số cụm C`, `m / M`, `Mức B mặc định` (0 / 0.3 / 0.6), `lambda` (eSFCM), `Preset M′` (4 / 8) hoặc `M′ nhập tay`, `epsilon`, `Giới hạn vòng`.
+   - **Thiết lập nâng cao** sau khi chọn số cụm — `Số cụm C`, `m / M`, `Mức B mặc định` (0 / 0.3 / 0.6), `lambda` (eSFCM), `Preset M′` (4 / 8) hoặc `M′ nhập tay`, `epsilon`, `Giới hạn vòng`.
    - **Khởi tạo:** Tâm demo (với bộ 20 điểm), Ngẫu nhiên theo `Seed`, hoặc `Tự nhập bảng tâm` ($C \times D$).
-2. **Phần 1 — Dữ liệu đầu vào:**
+2. **tab Dữ liệu — Dữ liệu đầu vào:**
    - Biểu đồ 2D (tự chiếu **PCA 2D** hoặc chọn 2 đặc trưng bất kỳ khi $D > 2$).
    - Ô tích **Che nhãn (Blur)** để thể hiện góc nhìn của thuật toán (ẩn nhãn thật).
    - Bảng tọa độ tách riêng nhãn tham chiếu khỏi ma trận $X$.
-3. **Phần 2 — Chỉ dẫn giám sát (`B` / Cụm đích):**
+3. **tab Giám sát — Chỉ dẫn giám sát (`B` / Cụm đích):**
    - Hộp **Che nhãn tự động (Label Masking / Blur)** (khi dữ liệu có nhãn thật ngoài bộ 20 điểm): chọn `Tỷ lệ tiết lộ (%)`, `Phân tầng đều theo lớp` / `Ngẫu nhiên`, `Giá trị B tiết lộ`, rồi bấm **`Áp dụng che nhãn`**.
    - Hai kiểu chỉnh sửa: **`Bảng danh sách gọn`** và **`Ma trận độ thuộc N × C (điền trực tiếp U/B)`** (điền thẳng vào các ô `B1..BC`, tự kiểm tra từng ô $\in [0,1]$ và tổng hàng $\le 1$).
-4. **Phần 3 — Kết quả, Hậu kiểm, So sánh và Xuất ZIP:**
+4. **Tab Kết quả và Xuất ZIP:**
    - Thanh trượt **`Vòng lặp`** xem lại $U$, tâm cụm ($\times$), điểm giám sát ($\diamond$) và đường hội tụ $J$ ở mọi vòng mà không chạy lại thuật toán.
    - Mục **Mở nhãn thật để đối chiếu (hậu kiểm)**: hiển thị bản đồ *Đoán đúng / Đoán nhầm* và độ tương đồng hậu kiểm sau gióng nhãn Hungarian.
-   - Bảng **So sánh cùng điều kiện** + **2 biểu đồ cột nhóm** (chỉ số hình học nội tại & ARI/Jaccard ngoại tại).
    - Nút **`Tải ZIP của lần chạy đang hiển thị`** xuất đầy đủ `result.json`, `data.csv`, `supervision.csv`, `comparison.csv` và toàn bộ snapshot các vòng.
 
----
+5. **So sánh** hiển thị bảng và biểu đồ khi chạy cả năm. Với FCM, tập chưa giám sát là toàn bộ dữ liệu. Đối chiếu phạm vi trước khi so sánh ARI và Jaccard.
+6. **Hướng dẫn** có nút **Chạy demo 20 điểm**. Lưu ZIP trước vì demo thay cấu hình hiện tại. Kiểm tra U1 của ID 9 và 10 ở vòng cuối xấp xỉ 0.6938, ARI toàn bộ bằng 1.
+
+### Xử lý lỗi thường gặp
+
+- Nếu Windows không nhận lệnh python, kiểm tra cài đặt Python và PATH. Dự án đã chạy với Python 3.13.9.
+- Nếu thiếu Streamlit, chạy lại bước cài thư viện trong thư mục có app.py.
+- Nếu cổng 8501 đang bận, dừng phiên ứng dụng cũ bằng Ctrl+C.
+- Nếu nút chạy bị khóa, kiểm tra tổng từng hàng B (tối đa 1) và bảng tâm.
+- Nếu thiếu ARI hoặc Jaccard, kiểm tra cột nhãn và thông báo trong bảng chỉ số.
 
 ## 3. Ba kịch bản Demo đề xuất (5–7 phút)
 
 ### Kịch bản 1 — Bộ 20 điểm bài báo (2 phút): Giải thích bản chất thuật toán & Nghịch lý Metrics
-1. Bên trái chọn **Nguồn dữ liệu:** `Bộ 20 điểm bài báo`, **Chế độ:** `So sánh cả năm`, **Mức B mặc định:** `0.6`, **Preset M′:** `8.0`, **Khởi tạo:** `Tâm demo bài báo`.
-2. Chỉ cho thầy Phần 2: chỉ giám sát đúng 2 điểm biên **ID 9 và ID 10** vào Cụm 1.
+1. Bên trái chọn **Nguồn dữ liệu:** `Bộ 20 điểm bài báo`, **Chế độ:** `So sánh cả năm`, **Thiết lập nâng cao → Preset B cho ID 9, 10 → cụm 1** `0.6`, **Preset M′:** `8.0`, **Khởi tạo:** `Tâm demo cố định`.
+2. Chỉ cho thầy tab Giám sát: chỉ giám sát đúng 2 điểm biên **ID 9 và ID 10** vào Cụm 1.
 3. Bấm **`Chạy thuật toán`**.
-4. Tại Phần 3:
+4. Tại tab Kết quả:
    - Kéo thanh trượt **`Vòng lặp`** từ `0` đến vòng cuối ở `sSMC-FCM` (hoặc `sSFCM m > 1`) để thấy tâm cụm và bảng độ thuộc $U$ cập nhật từng bước ($U_{9,1}$ tăng lên `0.6045` với sSMC-FCM và `0.6938` với sSFCM).
-   - Chỉ bảng **So sánh cùng điều kiện**: FCM không giám sát bị nhầm ID 9–10 (`ARI = 0.6208`), các thuật toán bán giám sát đưa `ARI = 1.0000`, nhưng 4/5 chỉ số hình học nội tại suy giảm (Silhouette, CH, PBM giảm; DB tăng) — minh họa trực tiếp **Nghịch lý Hình học vs Ngữ nghĩa**.
+   - Mở tab So sánh và xem bảng **So sánh cùng điều kiện**: FCM không giám sát bị nhầm ID 9–10 (`ARI = 0.6208`), các thuật toán bán giám sát đưa `ARI = 1.0000`, nhưng 4/5 chỉ số hình học nội tại suy giảm (Silhouette, CH, PBM giảm; DB tăng) — minh họa trực tiếp **Nghịch lý Hình học vs Ngữ nghĩa**.
    - Nếu thầy hỏi về `eSFCM`, chỉ dòng cảnh báo trong bảng và có thể thử đổi `lambda` từ `1.0` xuống `0.05` để thấy tâm tiến sát Table V (Endo et al., 2009).
 
 ### Kịch bản 2 — Bộ Iris & Che nhãn (2 phút): Trải nghiệm người dùng cuối & Điền ma trận $N \times C$
 1. Đổi **Nguồn dữ liệu:** `Iris chuẩn (150 điểm, 4 chiều, 3 lớp)`, giữ nguyên `Giữ nguyên tọa độ gốc`, **Chế độ:** `So sánh cả năm`, **Số cụm C:** `3`, **Preset M′:** `8.0`.
-2. Tại Phần 1: bật/tắt ô **Che nhãn (Blur)** trên biểu đồ **PCA 2D** (`PC1 92.5%`, `PC2 5.3%`) để minh họa việc ẩn nhãn thật khỏi thuật toán.
-3. Tại Phần 2:
+2. Tại tab Dữ liệu: bật/tắt ô **Che nhãn (Blur)** trên biểu đồ **PCA 2D** (`PC1 92.5%`, `PC2 5.3%`) để minh họa việc ẩn nhãn thật khỏi thuật toán.
+3. Tại tab Giám sát:
    - Trong hộp **Che nhãn tự động**, chọn `15%`, `Phân tầng đều theo lớp`, `B = 0.6`, bấm **`Áp dụng che nhãn`** (tiết lộ 24/150 điểm, che 126 điểm).
    - Chuyển sang **`Ma trận độ thuộc N × C (điền trực tiếp U/B)`**, sửa thử một ô `B1`/`B2` (hoặc thử nhập tổng hàng $> 1$ để chứng minh hệ thống bắt lỗi và chặn chạy sai).
-4. Bấm **`Chạy thuật toán`** → xem biểu đồ PCA 2D, thanh trượt vòng lặp, màn hình **Mở nhãn thật hậu kiểm**, **2 biểu đồ cột nhóm metrics**, rồi bấm **Tải ZIP**.
+4. Bấm **`Chạy thuật toán`** → xem biểu đồ PCA 2D, thanh trượt vòng lặp, màn hình **Mở nhãn thật hậu kiểm**, mở tab So sánh để xem hai biểu đồ, rồi quay lại cuối Kết quả để tải ZIP.
 
 ### Kịch bản 3 — Nạp dữ liệu ngoài (1 phút): Chứng minh hoạt động trên bộ dữ liệu bất kỳ
-1. Đổi **Nguồn dữ liệu:** `Tải file từ máy tính`.
+1. Đổi **Nguồn dữ liệu:** `Tải file dữ liệu`.
 2. Bấm tải file mẫu **`CSV`** hoặc **`Excel (.xlsx)`** ngay trên giao diện rồi kéo-thả lại file đó vào ô upload (hoặc dùng file dữ liệu riêng của bạn).
 3. Chọn các cột đặc trưng $X$, chọn cột nhãn thật (nếu có — hệ thống tự chặn chọn trùng với $X$), bật **`Chuẩn hóa Z-score`** nếu các cột chênh lệch thang đo (như Wine), rồi chạy tương tự Kịch bản 2.
 
