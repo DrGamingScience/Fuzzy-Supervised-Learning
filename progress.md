@@ -11,11 +11,19 @@
   - `APP-004` (`b733b20`): sửa cảnh báo widget `n_clusters` và chụp kiểm chứng 5 ảnh giao diện thật (`reports/assets/app_01..05*.png`) bằng Chrome CDP.
   - `DOC-003` (`cffba92`) & `APP-005` (`5cca5ea`): cập nhật báo cáo sản phẩm phần mềm XeLaTeX + PDF kèm 6 ảnh giao diện (bao gồm biểu đồ cột nhóm metrics), hướng dẫn 4 bước, bảng thực nghiệm che nhãn Iris & Wine.
   - `DOC-004` (`efe4a92`, `f757d2f`, `8818162`, cập nhật phiên 036): hoàn thiện báo cáo final (15 trang, 0 cảnh báo XeLaTeX) gồm: bổ sung chi tiết tính $U_{ij}$ + Thủ tục 1 từ `src/algorithms.py` (Mục 2.2), Giảng viên hướng dẫn Thầy Trần Đình Khang, theme xanh đá trầm dịu mắt, 4 khối `formulacard` tinh giản (viền mảnh + dải nhấn trái + tiêu đề nền xanh xám nhạt, không thanh tiêu đề đậm), sửa toàn bộ 7 điểm review khoa học và bổ sung `docs/HUONG_DAN_SU_DUNG_VA_DEMO.md`.
-- Kiểm thử: 152/152 tests PASS; XeLaTeX biên dịch sạch 2 pass ra 15 trang PDF, 0 cảnh báo. Không tự push.
+- Trước APP-006 và DOC-005: 152/152 tests PASS; XeLaTeX biên dịch sạch 2 pass ra 15 trang PDF, 0 cảnh báo. Không tự push.
 
 - APP-006 (b6c852d) — Năm tab, demo, cấu hình nâng cao và kết quả. python -m pytest -p no:cacheprovider -o addopts= -q (basetemp riêng) đạt 154 tests. Chrome demo ARI 1, Iris đủ bảng so sánh, tự mở Kết quả. Tiếp theo DOC-005.
 
+- DOC-005 (657dc25) — Đồng bộ hướng dẫn, báo cáo và slide theo năm tab. Chrome chụp 6 ảnh, PyMuPDF xác nhận PDF 15 trang và kiểm tra trực quan trang 10–13, python-pptx đọc 12 slide, ZIP hợp lệ. Không có XeLaTeX, đã sửa PDF trực tiếp và cập nhật TeX riêng. Tiếp theo dừng, không push.
+
 ## Nhật ký Phiên
+
+### Phiên 038
+
+- 2026-12-20T00:06:03+07:00 · feat/interactive-clustering-app · c639e67 sạch → 657dc25 sạch.
+- DOC-005 (657dc25) — Đồng bộ hướng dẫn, báo cáo và slide theo năm tab. Chrome chụp 6 ảnh, PyMuPDF xác nhận PDF 15 trang và kiểm tra trực quan trang 10–13, python-pptx đọc 12 slide, ZIP hợp lệ. Không có XeLaTeX, đã sửa PDF trực tiếp và cập nhật TeX riêng.
+- Tệp reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf, reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex, reports/Slides_Phan_cum_mo_ban_giam_sat.pptx, docs/HUONG_DAN_SU_DUNG_VA_DEMO.md, README.md, reports/assets/app_01_data_blur.png, reports/assets/app_02_matrix_editor.png, reports/assets/app_03_results_snapshot.png, reports/assets/app_04_truth_comparison.png, reports/assets/app_05_upload_mode.png, reports/assets/app_06_metrics_charts.png, docs/superpowers/plans/2026-12-19-ui.md. Tiếp theo dừng, không push.
 
 ### Phiên 037
 

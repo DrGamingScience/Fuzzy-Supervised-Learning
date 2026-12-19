@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "project": "Semi-supervised fuzzy clustering demo",
-  "updated_on": "2026-12-19",
+  "updated_on": "2026-12-20",
   "display_policy": {
     "features": "Giữ thứ tự kế hoạch từ đầu: sequence bắt đầu 0 và tăng dần. Không đổi vị trí khi feature hoàn thành.",
     "completed_at": "Thời điểm hoàn thành thực tế theo ISO 8601; task chưa DONE để null. Không dùng trường này để sắp xếp feature.",
@@ -881,6 +881,39 @@
       "completion_commit": "b6c852dcab8d1b5715ac0d96dc010c7e6f34b6fe",
       "completed_at": "2026-12-19T22:47:14+07:00",
       "sequence": 29
+    },
+    {
+      "id": "DOC-005",
+      "phase": "Project 1",
+      "title": "Đồng bộ hướng dẫn, báo cáo và slide theo năm tab",
+      "status": "verified",
+      "passes": true,
+      "depends_on": [
+        "APP-006"
+      ],
+      "files": [
+        "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf",
+        "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex",
+        "reports/Slides_Phan_cum_mo_ban_giam_sat.pptx",
+        "docs/HUONG_DAN_SU_DUNG_VA_DEMO.md",
+        "README.md",
+        "reports/assets/app_01_data_blur.png",
+        "reports/assets/app_02_matrix_editor.png",
+        "reports/assets/app_03_results_snapshot.png",
+        "reports/assets/app_04_truth_comparison.png",
+        "reports/assets/app_05_upload_mode.png",
+        "reports/assets/app_06_metrics_charts.png",
+        "docs/superpowers/plans/2026-12-19-ui.md"
+      ],
+      "acceptance_criteria": [
+        "Đồng bộ hướng dẫn, báo cáo và slide theo năm tab"
+      ],
+      "evidence": [
+        "Chrome chụp 6 ảnh, PyMuPDF xác nhận PDF 15 trang và kiểm tra trực quan trang 10–13, python-pptx đọc 12 slide, ZIP hợp lệ. Không có XeLaTeX, đã sửa PDF trực tiếp và cập nhật TeX riêng."
+      ],
+      "completion_commit": "657dc256c75d8bc362cd9f41f3f39529423c4f70",
+      "completed_at": "2026-12-20T00:06:03+07:00",
+      "sequence": 30
     }
   ],
   "phases": [
@@ -923,7 +956,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_APP-006",
+  "workflow_state": "verified_through_DOC-005",
   "workflow": {
     "wid_limit": 1,
     "stages": [
