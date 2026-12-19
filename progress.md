@@ -10,10 +10,21 @@
   - `APP-003` (`54bc253`): ứng dụng người dùng cuối `app.py` + `src/ui.py` (PCA 2D cho `D > 2`, che nhãn Blur, điền trực tiếp ma trận `U/B`, hậu kiểm nhãn thật, `run_app.bat`) — 152/152 tests PASS.
   - `APP-004` (`b733b20`): sửa cảnh báo widget `n_clusters` và chụp kiểm chứng 5 ảnh giao diện thật (`reports/assets/app_01..05*.png`) bằng Chrome CDP.
   - `DOC-003` (`cffba92`) & `APP-005` (`5cca5ea`): cập nhật báo cáo sản phẩm phần mềm XeLaTeX + PDF kèm 6 ảnh giao diện (bao gồm biểu đồ cột nhóm metrics), hướng dẫn 4 bước, bảng thực nghiệm che nhãn Iris & Wine.
-  - `DOC-004` (phiên 034): chỉnh sửa báo cáo final theo góp ý GV TDKhang (bổ sung chi tiết tính $U_{ij}$ phương pháp + cài đặt + thủ tục code `src/algorithms.py` tại Mục 2.2) và chuyển toàn bộ giao diện báo cáo sang phong cách học thuật tối giản, bỏ khung màu đậm.
+  - `DOC-004` (`efe4a92`, cập nhật phiên 035): hoàn thiện báo cáo final theo góp ý GV TDKhang (bổ sung chi tiết tính $U_{ij}$ phương pháp + cài đặt + Thủ tục 1 từ `src/algorithms.py`), thêm thông tin Giảng viên hướng dẫn Thầy Trần Đình Khang, áp dụng bảng màu học thuật xanh đá trầm dịu mắt (`#1F4E6A` / `#EBF1F5` / `#F4F8FB`, không khung đóng nặng nề) và lược bỏ bôi đậm keyword thừa trong văn xuôi.
 - Kiểm thử: 152/152 tests PASS; XeLaTeX biên dịch sạch 2 pass ra 14 trang PDF, 0 cảnh báo. Không tự push.
 
 ## Nhật ký Phiên
+
+### Phiên 035
+
+- Ngày: 2026-12-19T20:16:00+07:00 (Asia/Saigon).
+- Mục tiêu: Tinh chỉnh báo cáo final (`reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex` và `.pdf`) theo 3 góp ý của người dùng: (1) thêm xưng hô/thông tin **Thầy Trần Đình Khang**, (2) bổ sung bảng màu học thuật dịu mắt tránh đơn sắc đen-trắng gây mỏi mắt nhưng vẫn không dùng khung màu đậm lòe loẹt, (3) lược bỏ bôi đậm keyword dàn trải trong văn xuôi.
+- Đã thực hiện:
+  - Trang bìa thêm dòng `Giảng viên hướng dẫn: Thầy Trần Đình Khang`; Mục 2.2 đổi cách nhắc trong văn xuôi thành `Thầy Trần Đình Khang và cộng sự (Khang et al., 2021)` trong khi giữ nguyên trích dẫn học thuật chuẩn.
+  - Phối lại bảng màu xanh đá trầm (`primary #1F4E6A`, `accent #3A6B88`, chữ thân xám than dịu `#22262A`, tiêu đề bảng nền xanh xám nhạt `#EBF1F5`, tóm tắt/kết luận dùng dải nhấn mảnh bên trái trên nền `#F4F8FB`, Thủ tục 1 dùng đường kẻ trên–dưới trên nền `#F8FAFC`). Sửa căn chỉnh baseline cột đầu và hàng tiêu đề bảng bằng `\leavevmode` / `\textcolor`.
+  - Lược bỏ toàn bộ bôi đậm từ khóa giữa câu trong văn xuôi; chỉ giữ chữ đậm ở đầu mục cấu trúc và giá trị tốt nhất trong bảng thực nghiệm.
+- Xác minh: biên dịch `xelatex` 2 pass PASS (exit 0, 0 cảnh báo, 14 trang PDF), rà soát trực quan từng trang (bìa, bảng 1–6, Thủ tục 1, phân trang 14 trang sạch) và `git diff --check` PASS.
+- Bước tiếp theo: người dùng kiểm tra PDF mới; sẵn sàng `git push origin feat/interactive-clustering-app` khi được yêu cầu.
 
 ### Phiên 034
 

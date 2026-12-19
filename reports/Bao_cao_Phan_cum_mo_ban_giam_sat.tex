@@ -20,16 +20,20 @@
 \usepackage{caption}
 \usepackage{float}
 \usepackage{tikz}
+\usepackage{tcolorbox}
 \usepackage{fancyvrb}
 \usepackage[hidelinks]{hyperref}
 
-% --- Restrained Academic Monochrome Palette ---
-\definecolor{ink}{HTML}{1A1A1A}
-\definecolor{charcoal}{HTML}{2D343B}
-\definecolor{muted}{HTML}{5C646D}
-\definecolor{rulegray}{HTML}{BDC5CE}
-\definecolor{headbg}{HTML}{F2F4F6}
-\definecolor{softbg}{HTML}{F8F9FA}
+% --- Refined Muted Slate-Blue Academic Palette (Easy on the Eyes) ---
+\definecolor{ink}{HTML}{22262A}        % Soft charcoal body text (less harsh than pure black)
+\definecolor{primary}{HTML}{1F4E6A}    % Muted slate-blue for main headings & accents
+\definecolor{accent}{HTML}{3A6B88}     % Lighter steel-blue for subsections & labels
+\definecolor{muted}{HTML}{5C6873}      % Header, footer, subtitles, line numbers
+\definecolor{rulegray}{HTML}{C6D1DA}   % Subtle cool-gray hairlines
+\definecolor{headbg}{HTML}{EBF1F5}     % Soft cool tint for table header row
+\definecolor{rowalt}{HTML}{F7FAFC}     % Whisper-light zebra tint for dense numeric tables
+\definecolor{softbg}{HTML}{F4F8FB}     % Soft editorial tint for abstract / conclusion
+\definecolor{codebg}{HTML}{F8FAFC}     % Clean light background for procedure code
 
 \color{ink}
 
@@ -39,29 +43,40 @@
 \setlist[itemize]{leftmargin=1.35em, itemsep=2.5pt, topsep=3pt, parsep=0pt}
 \setlist[enumerate]{leftmargin=1.55em, itemsep=2.5pt, topsep=3pt, parsep=0pt}
 
-% --- Section Styling (Clean Academic Typography) ---
-\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{0.5em}{}[\vspace{-3pt}\color{rulegray}\rule{\textwidth}{0.5pt}]
+% --- Section Styling ---
+\titleformat{\section}{\large\bfseries\color{primary}}{\thesection.}{0.5em}{}[\vspace{-3pt}\color{rulegray}\rule{\textwidth}{0.6pt}]
 \titlespacing*{\section}{0pt}{12pt}{5pt}
-\titleformat{\subsection}{\normalsize\bfseries\color{charcoal}}{\thesubsection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{\thesubsection.}{0.5em}{}
 \titlespacing*{\subsection}{0pt}{9pt}{3pt}
-\titleformat{\subsubsection}{\normalsize\bfseries\itshape\color{charcoal}}{\thesubsubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape\color{primary}}{\thesubsubsection.}{0.5em}{}
 \titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
 
 % --- Caption Styling ---
 \renewcommand{\tablename}{Bảng}
 \renewcommand{\figurename}{Hình}
-\captionsetup{font={small,it}, labelfont={bf,color=ink}, skip=5pt}
+\captionsetup{font={small,it}, labelfont={bf,color=primary}, skip=5pt}
 
-% --- Minimalist Academic Abstract / Summary Environment ---
-\newenvironment{academicsummary}[1]{%
-  \par\vspace{2pt}%
-  \noindent{\color{rulegray}\rule{\textwidth}{0.6pt}}\par\vspace{3pt}%
-  \color{ink}\small\noindent\textbf{#1}\space
-}{%
-  \par\vspace{2pt}%
-  \noindent{\color{rulegray}\rule{\textwidth}{0.6pt}}\par\vspace{4pt}%
-  \color{ink}%
+% --- Editorial Callout (Open Left Accent Bar, No Heavy Frame) ---
+\newtcolorbox{academicsummary}{
+  colback=softbg,
+  colframe=primary,
+  leftrule=2.2pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+  arc=0pt, outer arc=0pt,
+  left=9pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=4pt, after skip=6pt
 }
+
+% --- Academic Algorithm / Procedure Block (Open Top & Bottom Rules, No Side Box) ---
+\newtcolorbox{procedureblock}{
+  colback=codebg,
+  colframe=primary,
+  toprule=0.9pt, bottomrule=0.9pt, leftrule=0pt, rightrule=0pt,
+  arc=0pt, outer arc=0pt,
+  left=4pt, right=4pt, top=5pt, bottom=5pt,
+  before skip=5pt, after skip=6pt
+}
+
+\renewcommand{\theFancyVerbLine}{\scriptsize\color{muted}\arabic{FancyVerbLine}}
 
 % --- Header & Footer ---
 \pagestyle{fancy}
@@ -69,7 +84,7 @@
 \fancyhead[L]{\footnotesize\itshape\color{muted} Đại học Bách khoa Hà Nội --- Báo cáo Đồ án Phân cụm Mờ Bán giám sát}
 \fancyhead[R]{\footnotesize\itshape\color{muted} Nguyễn Trí Hiếu --- MSSV: 202416203}
 \fancyfoot[L]{\footnotesize\color{muted} Endo et al. (2009) $\bullet$ Khang et al. (2021) $\bullet$ Vendramin et al. (2010)}
-\fancyfoot[R]{\footnotesize\bfseries\color{ink} Trang \thepage}
+\fancyfoot[R]{\footnotesize\bfseries\color{primary} Trang \thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \renewcommand{\footrulewidth}{0.35pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
@@ -87,28 +102,28 @@
 % =========================================================================
 \begin{titlepage}
 \begin{tikzpicture}[remember picture, overlay]
-  \draw[charcoal, line width=1.2pt]
+  \draw[primary, line width=1.2pt]
     ([xshift=1.3cm,yshift=-1.3cm]current page.north west)
     rectangle
     ([xshift=-1.3cm,yshift=1.3cm]current page.south east);
-  \draw[muted, line width=0.45pt]
+  \draw[rulegray, line width=0.5pt]
     ([xshift=1.5cm,yshift=-1.5cm]current page.north west)
     rectangle
     ([xshift=-1.5cm,yshift=1.5cm]current page.south east);
 \end{tikzpicture}
 
 \centering
-\vspace*{0.9cm}
-{\large\bfseries\color{ink} ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[2pt]
+\vspace*{0.8cm}
+{\large\bfseries\color{primary} ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[2pt]
 {\small\color{muted} HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY}\\[8pt]
-{\color{charcoal}\rule{5.5cm}{0.8pt}}
+{\color{accent}\rule{5.5cm}{0.8pt}}
 
-\vspace{1.1cm}
+\vspace{1.0cm}
 \includegraphics[height=3.6cm]{assets/p1_img1_960x1440.png}
 
-\vspace{1.1cm}
-{\Large\bfseries\color{charcoal} BÁO CÁO ĐỒ ÁN}\\[0.5cm]
-{\Huge\bfseries\color{ink} PHÂN CỤM MỜ BÁN GIÁM SÁT}\\[0.55cm]
+\vspace{1.0cm}
+{\Large\bfseries\color{accent} BÁO CÁO ĐỒ ÁN}\\[0.45cm]
+{\Huge\bfseries\color{primary} PHÂN CỤM MỜ BÁN GIÁM SÁT}\\[0.5cm]
 {\normalsize\itshape\color{muted}
 \begin{minipage}{0.84\textwidth}
 \centering
@@ -118,10 +133,12 @@ và khảo sát tiêu chí đánh giá (Vendramin et al. 2010)
 \end{minipage}
 }
 
-\vspace{1.7cm}
-\renewcommand{\arraystretch}{1.45}
-\begin{tabular}{>{\bfseries}l L{8.2cm}}
+\vspace{1.4cm}
+\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{>{\bfseries\color{primary}}l L{8.2cm}}
 \toprule
+Giảng viên hướng dẫn & Thầy Trần Đình Khang \\
+\midrule
 Sinh viên thực hiện & Nguyễn Trí Hiếu \\
 \midrule
 Mã số sinh viên & 202416203 \\
@@ -133,7 +150,7 @@ Kiểm thử tự động & 152 tests PASS (\texttt{pytest} + \texttt{SLSQP} + \
 \end{tabular}
 
 \vfill
-{\normalsize\bfseries\color{ink} Hà Nội, tháng 12 năm 2026}
+{\normalsize\bfseries\color{primary} Hà Nội, tháng 12 năm 2026}
 \vspace*{0.8cm}
 \end{titlepage}
 
@@ -142,8 +159,8 @@ Kiểm thử tự động & 152 tests PASS (\texttt{pytest} + \texttt{SLSQP} + \
 % =========================================================================
 % SECTION 1: INTRODUCTION, MOTIVATION & ARCHITECTURE
 % =========================================================================
-\begin{academicsummary}{Tổng quan đồ án:}
-Hệ thống là một \textbf{sản phẩm phần mềm phân cụm mờ bán giám sát hoàn chỉnh} chạy local/offline trên nền Streamlit/Plotly tiếng Việt (khởi chạy 1-click qua \texttt{run\_app.bat}), cho phép người dùng cuối nạp dữ liệu đa định dạng (\texttt{CSV}, \texttt{Excel .xlsx}, \texttt{TSV/TXT}, \texttt{JSON}, nhập tay hoặc các bộ mẫu có nhãn \textbf{20 điểm}, \textbf{Iris}, \textbf{Wine}, \textbf{Tổng hợp}), tự cấu hình \textbf{che nhãn (Blur)}, \textbf{điền trực tiếp ma trận độ thuộc $N \times C$}, chọn tham số và tâm khởi tạo mà không cần chỉnh sửa mã nguồn. Lõi toán học tái hiện và kiểm chứng độc lập \textbf{5 thuật toán} (\textbf{FCM}, \textbf{sSFCM} $m>1$, \textbf{sSFCM} $m=1$, \textbf{eSFCM}, \textbf{sSMC-FCM}) từ Endo et al. (2009) và Khang et al. (2021), đánh giá bằng \textbf{7 nhóm chỉ số} từ Vendramin et al. (2010) trên 2 phạm vi, xuất gói ZIP tái lập và đạt \textbf{152 kiểm thử tự động PASS}.
+\begin{academicsummary}
+\small\textbf{\color{primary}Tổng quan đồ án:} Hệ thống là một sản phẩm phần mềm phân cụm mờ bán giám sát hoàn chỉnh chạy local/offline trên nền Streamlit/Plotly tiếng Việt (khởi chạy 1-click qua \texttt{run\_app.bat}), cho phép người dùng cuối nạp dữ liệu đa định dạng (\texttt{CSV}, \texttt{Excel .xlsx}, \texttt{TSV/TXT}, \texttt{JSON}, nhập tay hoặc các bộ mẫu có nhãn 20 điểm, Iris, Wine, Tổng hợp), tự cấu hình che nhãn (Blur), điền trực tiếp ma trận độ thuộc $N \times C$, chọn tham số và tâm khởi tạo mà không cần chỉnh sửa mã nguồn. Lõi toán học tái hiện và kiểm chứng độc lập 5 thuật toán (FCM, sSFCM $m>1$, sSFCM $m=1$, eSFCM, sSMC-FCM) từ Endo et al. (2009) và Khang et al. (2021), đánh giá bằng 7 nhóm chỉ số từ Vendramin et al. (2010) trên 2 phạm vi, xuất gói ZIP tái lập và đạt 152 kiểm thử tự động PASS.
 \end{academicsummary}
 
 \section{Giới thiệu, Động lực và Kiến trúc hệ thống}
@@ -153,11 +170,11 @@ Trong thực tế khai phá dữ liệu, bài toán phân cụm thường đối
 \begin{itemize}
   \item \textbf{Hạn chế của phân cụm không giám sát (như FCM truyền thống):} Các thuật toán không giám sát chỉ tối ưu dựa trên \emph{khoảng cách hình học} (Euclid). Khi dữ liệu có cụm dị hướng (kéo dài, lệch mật độ hoặc nằm vuông góc nhau), các điểm nằm ở vùng ranh giới rất dễ bị gán nhầm sang cụm lân cận chỉ vì khoảng cách hình học tới tâm cụm kia nhỏ hơn, dù về mặt ngữ nghĩa chúng thuộc cụm ban đầu.
   \item \textbf{Chi phí của học có giám sát hoàn toàn:} Việc gán nhãn đầy đủ cho toàn bộ tập dữ liệu thường rất tốn kém thời gian, nhân lực và chuyên môn.
-  \item \textbf{Giá trị của phân cụm mờ bán giám sát:} Chỉ cần chuyên gia cung cấp một lượng \textbf{rất nhỏ thông tin tiên nghiệm} (nhãn cụm đích hoặc độ thuộc biết trước của một vài điểm mấu chốt ở vùng biên), thuật toán có thể ``uốn'' lại cấu trúc phân cụm theo đúng ngữ nghĩa thực tế. Đồng thời, nhờ giữ cơ chế \textbf{phân cụm mờ} ($u_{ik} \in [0,1]$), mô hình không ép cứng ngay lập tức mà phản ánh trung thực mức độ không chắc chắn tại vùng chuyển tiếp.
+  \item \textbf{Giá trị của phân cụm mờ bán giám sát:} Chỉ cần chuyên gia cung cấp một lượng rất nhỏ thông tin tiên nghiệm (nhãn cụm đích hoặc độ thuộc biết trước của một vài điểm mấu chốt ở vùng biên), thuật toán có thể ``uốn'' lại cấu trúc phân cụm theo đúng ngữ nghĩa thực tế. Đồng thời, nhờ giữ cơ chế phân cụm mờ ($u_{ik} \in [0,1]$), mô hình không ép cứng ngay lập tức mà phản ánh trung thực mức độ không chắc chắn tại vùng chuyển tiếp.
 \end{itemize}
 
 \subsection{Phạm vi nguồn khoa học và Kiến trúc mã nguồn}
-Đồ án tái hiện trọn vẹn \textbf{2 bài báo thuật toán} (Endo et al., 2009 và Khang et al., 2021) và sử dụng bộ tiêu chí đánh giá từ \textbf{1 bài báo khảo sát metrics} (Vendramin et al., 2010). Toàn bộ hệ thống được tách lớp rõ ràng giữa lõi tính toán và giao diện demo như Bảng~\ref{tab:arch}.
+Đồ án tái hiện trọn vẹn 2 bài báo thuật toán (Endo et al., 2009 và Khang et al., 2021) và sử dụng bộ tiêu chí đánh giá từ 1 bài báo khảo sát metrics (Vendramin et al., 2010). Toàn bộ hệ thống được tách lớp rõ ràng giữa lõi tính toán và giao diện demo như Bảng~\ref{tab:arch}.
 
 \begin{table}[H]
 \centering
@@ -165,10 +182,10 @@ Trong thực tế khai phá dữ liệu, bài toán phân cụm thường đối
 \label{tab:arch}
 \renewcommand{\arraystretch}{1.15}
 \footnotesize
-\begin{tabularx}{\textwidth}{>{\ttfamily\bfseries}L{2.70cm} Y >{\ttfamily}L{3.95cm}}
+\begin{tabularx}{\textwidth}{>{\leavevmode\ttfamily\color{primary}}L{2.70cm} Y >{\ttfamily}L{3.95cm}}
 \toprule
 \rowcolor{headbg}
-{\normalfont\bfseries Module} & {\bfseries Chức năng chính đã cài đặt} & {\normalfont\bfseries Bộ test kiểm chứng} \\
+\textcolor{primary}{\normalfont\bfseries Module} & \textcolor{primary}{\bfseries Chức năng chính đã cài đặt} & \textcolor{primary}{\normalfont\bfseries Bộ test kiểm chứng} \\
 \midrule
 src/data.py \newline src/datasets.py & Bộ 20 điểm bài báo, bộ mẫu Iris (150$\times$4), Wine (178$\times$13), sinh dữ liệu tổng hợp; đọc file CSV/Excel/TSV/JSON, tiền xử lý (Gốc/Z-score/Min-Max) và cơ chế che nhãn (\texttt{mask\_labels\_for\_supervision}). & test\_data.py \newline test\_datasets.py \\
 \addlinespace[2pt]
@@ -223,7 +240,7 @@ Cả hai bài báo đều giải bài toán tối ưu xen kẽ (\emph{Alternatin
 \end{itemize}
 
 \subsection{Bài báo 2 (Cải tiến): Khang, Tran, Fowler (2021) --- sSMC-FCM đa hệ số \texorpdfstring{$M'$}{M'}}
-\textbf{Ý tưởng chính và Hàm mục tiêu:} Hạn chế của Endo (2009) là người dùng phải tự ước lượng giá trị số học cụ thể cho ma trận cận dưới $B$. Khang và cộng sự đề xuất cách tiếp cận trực quan hơn: với tập giám sát $Y \subset \{1,\dots,N\}\times\{1,\dots,C\}$, người dùng chỉ cần chỉ định \textbf{cụm đích $k$} cho mỗi điểm giám sát $i$. Thuật toán gán hệ số mờ hóa lớn hơn $M' \ge M > 1$ tại đúng ô $(i, k)$ và giữ hệ số chuẩn $M$ ở mọi ô còn lại:
+\textbf{Ý tưởng chính và Hàm mục tiêu:} Hạn chế của Endo (2009) là người dùng phải tự ước lượng giá trị số học cụ thể cho ma trận cận dưới $B$. Thầy Trần Đình Khang và cộng sự (Khang et al., 2021) đề xuất cách tiếp cận trực quan hơn: với tập giám sát $Y \subset \{1,\dots,N\}\times\{1,\dots,C\}$, người dùng chỉ cần chỉ định cụm đích $k$ cho mỗi điểm giám sát $i$. Thuật toán gán hệ số mờ hóa lớn hơn $M' \ge M > 1$ tại đúng ô $(i, k)$ và giữ hệ số chuẩn $M$ ở mọi ô còn lại:
 \begin{equation}
 m_{ij} = \begin{cases} M', & \text{nếu } (i, j) \in Y \text{ (tức } j = k \text{ là cụm đích của điểm giám sát } i\text{)}, \\ M, & \text{trong mọi trường hợp còn lại.} \end{cases}
 \end{equation}
@@ -254,7 +271,7 @@ Xét hàm Lagrange cho bài toán tối ưu theo $U$ (giữ cố định tâm $V
     \displaystyle\sum_{j=1}^{C} u_{ij} = 1.
   \end{cases}
   \end{equation}
-  Hệ (9) không có nghiệm biểu diễn đóng sơ cấp. Khang et al. (2021) [Công thức (17)--(20), Mệnh đề~1] chứng minh có thể giải chính xác qua 4 bước:
+  Hệ (9) không có nghiệm biểu diễn đóng sơ cấp. Thầy Trần Đình Khang và cộng sự [Công thức (17)--(20), Mệnh đề~1] chứng minh có thể giải chính xác qua 4 bước:
   \begin{enumerate}
     \item \emph{Chuẩn hóa khoảng cách} theo khoảng cách nhỏ nhất trên hàng $i$: đặt $d_{\min} = \min_{1 \le j \le C} d_{ij}$ và $\tilde{d}_{ij} = d_{ij} / d_{\min}$ [Công thức (17)].
     \item \emph{Tính biến phụ $\mu_{ij}$ cho mọi cụm không giám sát ($j \neq k$):}
@@ -271,7 +288,7 @@ Xét hàm Lagrange cho bài toán tối ưu theo $U$ (giữ cố định tâm $V
 \end{itemize}
 
 \subsubsection*{Biến đổi tọa độ logit và Cài đặt số học ổn định trong \texttt{src/algorithms.py}}
-Nếu giải trực tiếp phương trình (11) theo biến không bị chặn $\mu_{ik} \in (0, +\infty)$ bằng cách dò tăng dần từ $0$, phép tính dễ gặp tràn số (\emph{overflow/underflow}) khi $M'$ lớn hoặc khi tỷ số khoảng cách giữa các cụm chênh lệch nhiều, đồng thời tốc độ hội tụ chậm ở độ chính xác cao. Để khắc phục mà vẫn bảo toàn \textbf{chính xác tuyệt đối nghiệm của hệ KKT (9)--(11)}, đồ án đổi biến sang chính độ thuộc cụm đích $q = u_{ik} = \frac{\mu_{ik}}{\mu_{ik}+S} \in (0,1)$. Từ $\mu_{ik} = S\frac{q}{1-q}$ và $\mu_{ik}+S = \frac{S}{1-q}$, thay vào (11) (lũy thừa $M'-1$ hai vế) thu được phương trình tương đương:
+Nếu giải trực tiếp phương trình (11) theo biến không bị chặn $\mu_{ik} \in (0, +\infty)$ bằng cách dò tăng dần từ $0$, phép tính dễ gặp tràn số (\emph{overflow/underflow}) khi $M'$ lớn hoặc khi tỷ số khoảng cách giữa các cụm chênh lệch nhiều, đồng thời tốc độ hội tụ chậm ở độ chính xác cao. Để khắc phục mà vẫn bảo toàn chính xác nghiệm của hệ KKT (9)--(11), đồ án đổi biến sang chính độ thuộc cụm đích $q = u_{ik} = \frac{\mu_{ik}}{\mu_{ik}+S} \in (0,1)$. Từ $\mu_{ik} = S\frac{q}{1-q}$ và $\mu_{ik}+S = \frac{S}{1-q}$, thay vào (11) (lũy thừa $M'-1$ hai vế) thu được phương trình tương đương:
 \begin{equation}
 \frac{q^{M'-1}}{(1-q)^{M-1}} = \frac{1}{M'\,\tilde{d}_{ik}^2\,S^{M-1}}.
 \end{equation}
@@ -279,19 +296,16 @@ Tiếp theo, thực hiện phép biến đổi logit $z = \log\bigl(\tfrac{q}{1-
 \begin{equation}
 f(z) = -(M'-1)\,\operatorname{logaddexp}(0, -z) + (M-1)\,\operatorname{logaddexp}(0, z) + \text{const} = 0,
 \end{equation}
-với $\text{const} = \log M' + \log\tilde{d}_{ik}^2 + (M-1)\log S$. Vì $f'(z) = (M'-1)(1-q) + (M-1)q > 0$, hàm $f(z)$ đơn điệu tăng chặt trên $\mathbb{R}$, cho phép lập khoảng chặn nghiệm $[-B_z, B_z]$ với $B_z = \frac{|\text{const}|}{\min(M-1, M'-1)} + 2$ và giải bằng phương pháp \textbf{Brent} (\texttt{scipy.optimize.brentq}, $\text{xtol}=10^{-12}$, $\text{maxiter}=200$). Sau khi hậu kiểm phần dư KKT $|f(z^*)|$, toàn bộ hàng $U_i$ được khôi phục trực tiếp qua hàm sigmoid $\operatorname{expit}(z) = (1 + e^{-z})^{-1}$:
+với $\text{const} = \log M' + \log\tilde{d}_{ik}^2 + (M-1)\log S$. Vì $f'(z) = (M'-1)(1-q) + (M-1)q > 0$, hàm $f(z)$ đơn điệu tăng chặt trên $\mathbb{R}$, cho phép lập khoảng chặn nghiệm $[-B_z, B_z]$ với $B_z = \frac{|\text{const}|}{\min(M-1, M'-1)} + 2$ và giải bằng phương pháp Brent (\texttt{scipy.optimize.brentq}, $\text{xtol}=10^{-12}$, $\text{maxiter}=200$). Sau khi hậu kiểm phần dư KKT $|f(z^*)|$, toàn bộ hàng $U_i$ được khôi phục trực tiếp qua hàm sigmoid $\operatorname{expit}(z) = (1 + e^{-z})^{-1}$:
 \begin{equation}
 u_{ik} = \operatorname{expit}(z^*), \qquad
 u_{ij} = \operatorname{expit}(-z^*)\cdot \exp(\log\mu_{ij} - \log S) \quad (\forall j \neq k),
 \end{equation}
 và chuẩn hóa lại $u_{i\cdot} / \sum_{l=1}^{C} u_{il}$. Thủ tục cài đặt rút gọn trực tiếp từ \texttt{src/algorithms.py} được trình bày trong Thủ tục~1.
 
-\vspace{2pt}
-\begin{minipage}{\textwidth}
-\noindent{\color{charcoal}\rule{\textwidth}{0.85pt}}\vspace{-2pt}
-\par\noindent{\small\textbf{Thủ tục 1:} Tính ma trận độ thuộc $U$ và cập nhật một hàng $U_i$ cho điểm giám sát trong sSMC-FCM (\texttt{src/algorithms.py}).}\vspace{-3pt}
+\begin{procedureblock}
+\noindent{\small\textbf{\color{primary}Thủ tục 1:} Tính ma trận độ thuộc $U$ và cập nhật một hàng $U_i$ cho điểm giám sát trong sSMC-FCM (\texttt{src/algorithms.py}).}\vspace{-2pt}
 \par\noindent{\color{rulegray}\rule{\textwidth}{0.4pt}}\vspace{-6pt}
-\color{ink}
 \begin{Verbatim}[fontsize=\footnotesize, numbers=left, numbersep=8pt, xleftmargin=18pt, baselinestretch=0.96]
 def _ssmc_row(d2, k, config):
     """Giải hệ KKT (16)-(20) cho điểm giám sát i thuộc cụm đích k."""
@@ -322,9 +336,7 @@ def _ssmc_row(d2, k, config):
 #       for i in np.flatnonzero(np.asarray(targets) >= 0):
 #           U[i] = _ssmc_row(d2[i], int(targets[i]), config)
 \end{Verbatim}
-\vspace{-4pt}\noindent{\color{charcoal}\rule{\textwidth}{0.85pt}}
-\end{minipage}
-\color{ink}\vspace{4pt}
+\end{procedureblock}
 
 \newpage
 % =========================================================================
@@ -332,7 +344,7 @@ def _ssmc_row(d2, k, config):
 % =========================================================================
 \section{Lý do chọn và Ý nghĩa của 5 + 2 Metrics từ Vendramin et al. (2010)}
 
-Vendramin, Campello và Hruschka (2010) khảo sát toàn diện \textbf{40 tiêu chí đánh giá tương đối} (31 dạng tối ưu hóa, 9 dạng hiệu số). Dựa trên kết quả thực nghiệm của chính khảo sát này, đồ án tuyển chọn \textbf{5 chỉ số hình học nội tại} (đánh giá trên nhãn cứng $\arg\max U$) và \textbf{2 chỉ số ngoại tại theo cặp} (Bảng~\ref{tab:metrics}).
+Vendramin, Campello và Hruschka (2010) khảo sát toàn diện 40 tiêu chí đánh giá tương đối (31 dạng tối ưu hóa, 9 dạng hiệu số). Dựa trên kết quả thực nghiệm của chính khảo sát này, đồ án tuyển chọn 5 chỉ số hình học nội tại (đánh giá trên nhãn cứng $\arg\max U$) và 2 chỉ số ngoại tại theo cặp (Bảng~\ref{tab:metrics}).
 
 \begin{table}[H]
 \centering
@@ -340,10 +352,10 @@ Vendramin, Campello và Hruschka (2010) khảo sát toàn diện \textbf{40 tiê
 \label{tab:metrics}
 \renewcommand{\arraystretch}{1.24}
 \footnotesize
-\begin{tabularx}{\textwidth}{>{\bfseries}L{2.85cm} C{1.4cm} Y}
+\begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{primary}}L{2.85cm} C{1.4cm} Y}
 \toprule
 \rowcolor{headbg}
-{\bfseries Chỉ số (Metric)} & {\bfseries Chiều tốt} & {\bfseries Đo cái gì \& Cơ sở lựa chọn từ Survey Vendramin et al. (2010)} \\
+\textcolor{primary}{\bfseries Chỉ số (Metric)} & \textcolor{primary}{\bfseries Chiều tốt} & \textcolor{primary}{\bfseries Đo cái gì \& Cơ sở lựa chọn từ Survey Vendramin et al. (2010)} \\
 \midrule
 Silhouette (SWC) & Lớn ($\uparrow$) & So sánh độ gắn kết nội cụm với khoảng cách tới cụm lân cận gần nhất, miền $[-1,1]$. Thuộc nhóm biến thể đạt tương quan cao nhất với phân hoạch chuẩn trong khảo sát 2010. \\
 \addlinespace[3pt]
@@ -355,7 +367,7 @@ Davies--Bouldin (DB) & Nhỏ ($\downarrow$) & Tỷ số trung bình giữa độ
 \addlinespace[3pt]
 Dunn gốc & Lớn ($\uparrow$) & Tỷ số cực đoan: khoảng cách gần nhất giữa 2 điểm khác cụm chia cho đường kính lớn nhất nội cụm. Rất nhạy với các thay đổi ở điểm biên. \\
 \addlinespace[3pt]
-ARI \& Jaccard theo cặp & Lớn ($\uparrow$) & Đánh giá ngoài so với nhãn tham chiếu trên các \emph{cặp điểm}, bất biến khi hoán vị tên cụm. Tách riêng \textbf{2 phạm vi (Toàn bộ vs Tập chưa giám sát)} để tránh đánh giá ảo do các điểm đã biết nhãn. \\
+ARI \& Jaccard theo cặp & Lớn ($\uparrow$) & Đánh giá ngoài so với nhãn tham chiếu trên các \emph{cặp điểm}, bất biến khi hoán vị tên cụm. Tách riêng 2 phạm vi (Toàn bộ vs Tập chưa giám sát) để tránh đánh giá ảo do các điểm đã biết nhãn. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -365,7 +377,7 @@ ARI \& Jaccard theo cặp & Lớn ($\uparrow$) & Đánh giá ngoài so với nh�
 % =========================================================================
 \section{Kiểm chứng tính chính xác so với hai bài báo gốc}
 
-Mã nguồn khớp trong dung sai làm tròn của bài báo ($0.005$ cho bảng $U$ in 2 chữ số; $0.001$ cho tâm $V$ in 3 chữ số) trên hầu hết các bảng công bố của Endo (2009) và Khang (2021), đồng thời tối ưu đúng hàm mục tiêu khi đối chiếu độc lập bằng \texttt{SciPy SLSQP} (sai số $\le 2\times 10^{-7}$). Quá trình kiểm chứng cũng ghi nhận minh bạch \textbf{3 sai khác} từ chính số liệu in trong bài báo gốc (Bảng~\ref{tab:verify}).
+Mã nguồn khớp trong dung sai làm tròn của bài báo ($0.005$ cho bảng $U$ in 2 chữ số; $0.001$ cho tâm $V$ in 3 chữ số) trên hầu hết các bảng công bố của Endo (2009) và Khang (2021), đồng thời tối ưu đúng hàm mục tiêu khi đối chiếu độc lập bằng \texttt{SciPy SLSQP} (sai số $\le 2\times 10^{-7}$). Quá trình kiểm chứng cũng ghi nhận minh bạch 3 sai khác từ chính số liệu in trong bài báo gốc (Bảng~\ref{tab:verify}).
 
 \begin{table}[H]
 \centering
@@ -373,10 +385,10 @@ Mã nguồn khớp trong dung sai làm tròn của bài báo ($0.005$ cho bảng
 \label{tab:verify}
 \renewcommand{\arraystretch}{1.22}
 \footnotesize
-\begin{tabularx}{\textwidth}{>{\bfseries}L{3.1cm} L{3.3cm} L{3.1cm} Y}
+\begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{primary}}L{3.1cm} L{3.3cm} L{3.1cm} Y}
 \toprule
 \rowcolor{headbg}
-{\bfseries Bảng / Trường hợp} & {\bfseries Kết quả mã (\texttt{src})} & {\bfseries Số liệu bài báo} & {\bfseries Đánh giá \& Giải thích} \\
+\textcolor{primary}{\bfseries Bảng / Trường hợp} & \textcolor{primary}{\bfseries Kết quả mã (\texttt{src})} & \textcolor{primary}{\bfseries Số liệu bài báo} & \textcolor{primary}{\bfseries Đánh giá \& Giải thích} \\
 \midrule
 FCM ($m=2$), sSFCM ($B=0.3, 0.6$) & $U_{9,1} = 0.1887 / 0.4517 / 0.6938$ & Endo 2009 Table II: $0.19 / 0.45 / 0.69$ & Khớp 20/20 hàng (sai số $\le 0.005$). \\
 \addlinespace[2pt]
@@ -401,11 +413,11 @@ Sai khác 3: eSFCM ($\lambda = 1$) & $U_{1,2} \approx 1.13\times 10^{-21}$ & End
 
 \subsection{Mô tả bộ dữ liệu ban đầu, Đại lượng đo và Kỳ vọng thực nghiệm}
 \begin{itemize}
-  \item \textbf{Cấu trúc bộ dữ liệu 20 điểm ban đầu:} Gồm 20 điểm 2D chia thành 2 cụm tham chiếu có hình học \textbf{dị hướng vuông góc} (Hình~\ref{fig:points}):
+  \item \textbf{Cấu trúc bộ dữ liệu 20 điểm ban đầu:} Gồm 20 điểm 2D chia thành 2 cụm tham chiếu có hình học dị hướng vuông góc (Hình~\ref{fig:points}):
   \begin{itemize}
     \item \emph{Nhóm 1 (ID 1--10):} Trải dài theo phương ngang với $x_1 \in \{0, 1.75, 3.5, 5.25, 7.0\}$ và $x_2 \in \{4.5, 5.5\}$.
     \item \emph{Nhóm 2 (ID 11--20):} Trải dài theo phương dọc với $x_1 \in \{9.0, 10.0\}$ và $x_2 \in \{0, 2.5, 5.0, 7.5, 10.0\}$.
-    \item \emph{Hai điểm biên mấu chốt:} \textbf{ID 9 $(7.0, 4.5)$} và \textbf{ID 10 $(7.0, 5.5)$} thuộc đuôi phải của Nhóm 1 nhưng theo khoảng cách Euclid lại nằm sát Nhóm 2 hơn rất nhiều. Toàn bộ thử nghiệm dùng chung tâm khởi tạo demo $(2.7, 5.0)$ và $(9.1, 5.0)$, $\varepsilon = 10^{-7}$; nhãn tham chiếu tách riêng khỏi $X$.
+    \item \emph{Hai điểm biên mấu chốt:} ID 9 $(7.0, 4.5)$ và ID 10 $(7.0, 5.5)$ thuộc đuôi phải của Nhóm 1 nhưng theo khoảng cách Euclid lại nằm sát Nhóm 2 hơn rất nhiều. Toàn bộ thử nghiệm dùng chung tâm khởi tạo demo $(2.7, 5.0)$ và $(9.1, 5.0)$, $\varepsilon = 10^{-7}$; nhãn tham chiếu tách riêng khỏi $X$.
   \end{itemize}
   \item \textbf{Đo cái gì:} (1) Độ thuộc $U$ (trọng tâm $U_{9,1}, U_{10,1}$), (2) Vị trí tâm hội tụ $V$ và số vòng lặp, (3) Đường hội tụ $J$ nội bộ từng thuật toán, và (4) Cả 7 metrics trên 2 phạm vi.
   \item \textbf{Kỳ vọng thực nghiệm:} Với FCM không giám sát, ID 9--10 sẽ bị gán nhầm sang Cụm 2. Khi bật giám sát chỉ trên ID 9--10 và tăng cường độ ($B: 0.3 \to 0.6$ hoặc $M': 4 \to 8$), kỳ vọng $U_{9,1}$ tăng dần vượt ngưỡng $0.50$, đảo nhãn hai điểm biên về đúng Cụm 1 (đưa ARI/Jaccard lên $1.0000$) mà không làm sai lệch 18 điểm còn lại.
@@ -425,22 +437,22 @@ Sai khác 3: eSFCM ($\lambda = 1$) & $U_{1,2} \approx 1.13\times 10^{-21}$ & End
 \renewcommand{\arraystretch}{1.20}
 \setlength{\tabcolsep}{4.3pt}
 \footnotesize
-\begin{tabular}{>{\bfseries}l c c c c c c c c c}
+\begin{tabular}{>{\color{primary}}l c c c c c c c c c}
 \toprule
 \rowcolor{headbg}
-{\bfseries Thuật toán \& Cấu hình} & {\bfseries Vòng} & {$\mathbf{U_{9,1}}$} & {\bfseries Sil ($\uparrow$)} & {\bfseries CH ($\uparrow$)} & {\bfseries DB ($\downarrow$)} & {\bfseries Dunn ($\uparrow$)} & {\bfseries PBM ($\uparrow$)} & {\bfseries ARI All} & {\bfseries Jac All} \\
+\textcolor{primary}{\bfseries Thuật toán \& Cấu hình} & \textcolor{primary}{\bfseries Vòng} & \textcolor{primary}{$\mathbf{U_{9,1}}$} & \textcolor{primary}{\bfseries Sil ($\uparrow$)} & \textcolor{primary}{\bfseries CH ($\uparrow$)} & \textcolor{primary}{\bfseries DB ($\downarrow$)} & \textcolor{primary}{\bfseries Dunn ($\uparrow$)} & \textcolor{primary}{\bfseries PBM ($\uparrow$)} & \textcolor{primary}{\bfseries ARI All} & \textcolor{primary}{\bfseries Jac All} \\
 \midrule
 FCM ($m=2$) & 17 & 0.1887 & 0.4605 & 21.07 & 0.7466 & 0.1741 & 24.77 & 0.6208 & 0.6727 \\
-\midrule
+\rowcolor{rowalt}
 sSFCM $m=2$ ($B=0.3$) & 17 & 0.4517 & 0.4605 & 21.07 & 0.7466 & 0.1741 & 24.77 & 0.6208 & 0.6727 \\
 sSFCM $m=2$ ($B=0.6$) & 16 & \textbf{0.6938} & 0.4135 & 16.94 & 0.8953 & 0.2051 & 18.90 & \textbf{1.0000} & \textbf{1.0000} \\
-\addlinespace[2pt]
+\rowcolor{rowalt}
 sSFCM $m=1$ ($B=0.3$) & 2 & 0.3000 & 0.4605 & 21.07 & 0.7466 & 0.1741 & 24.77 & 0.6208 & 0.6727 \\
 sSFCM $m=1$ ($B=0.6$) & 2 & \textbf{0.6000} & 0.4135 & 16.94 & 0.8953 & 0.2051 & 18.90 & \textbf{1.0000} & \textbf{1.0000} \\
-\addlinespace[2pt]
+\rowcolor{rowalt}
 eSFCM ($B=0.3, \lambda=1$) & 3 & 0.3000 & 0.4605 & 21.07 & 0.7466 & 0.1741 & 24.77 & 0.6208 & 0.6727 \\
 eSFCM ($B=0.6, \lambda=1$) & 3 & \textbf{0.6000} & 0.4135 & 16.94 & 0.8953 & 0.2051 & 18.90 & \textbf{1.0000} & \textbf{1.0000} \\
-\midrule
+\rowcolor{rowalt}
 sSMC-FCM ($M=2, M'=4$) & 17 & 0.4287 & 0.4605 & 21.07 & 0.7466 & 0.1741 & 24.77 & 0.6208 & 0.6727 \\
 sSMC-FCM ($M=2, M'=8$) & 16 & \textbf{0.6045} & 0.4135 & 16.94 & 0.8953 & 0.2051 & 18.90 & \textbf{1.0000} & \textbf{1.0000} \\
 \bottomrule
@@ -455,7 +467,7 @@ sSMC-FCM ($M=2, M'=8$) & 16 & \textbf{0.6045} & 0.4135 & 16.94 & 0.8953 & 0.2051
 \end{figure}
 
 \subsection{Nghịch lý Hình học vs Ngữ nghĩa và Đường hội tụ}
-Khi tăng giám sát ($B=0.6$ hoặc $M'=8$) để kéo ID 9--10 về đúng Cụm 1 (\textbf{ARI}: $0.6208 \to 1.0000$, \textbf{Jaccard}: $0.6727 \to 1.0000$), \textbf{4 trên 5 chỉ số hình học nội tại lại giảm điểm}: Silhouette ($0.4605 \to 0.4135$), CH ($21.07 \to 16.94$), DB ($0.7466 \to 0.8953$), PBM ($24.77 \to 18.90$); chỉ riêng Dunn tăng ($0.1741 \to 0.2051$). Nguyên nhân là xét thuần túy Euclid, ID 9--10 nằm gần Cụm 2 hơn nên khi kéo về Cụm 1 theo ngữ nghĩa, độ phân tán nội cụm 1 tăng lên (Hình~\ref{fig:paradox}). Do đó, chỉ số hình học trên nhãn cứng không đủ để kết luận chất lượng của bài toán bán giám sát.
+Khi tăng giám sát ($B=0.6$ hoặc $M'=8$) để kéo ID 9--10 về đúng Cụm 1 (ARI: $0.6208 \to 1.0000$, Jaccard: $0.6727 \to 1.0000$), 4 trên 5 chỉ số hình học nội tại lại giảm điểm: Silhouette ($0.4605 \to 0.4135$), CH ($21.07 \to 16.94$), DB ($0.7466 \to 0.8953$), PBM ($24.77 \to 18.90$); chỉ riêng Dunn tăng ($0.1741 \to 0.2051$). Nguyên nhân là xét thuần túy Euclid, ID 9--10 nằm gần Cụm 2 hơn nên khi kéo về Cụm 1 theo ngữ nghĩa, độ phân tán nội cụm 1 tăng lên (Hình~\ref{fig:paradox}). Do đó, chỉ số hình học trên nhãn cứng không đủ để kết luận chất lượng của bài toán bán giám sát.
 
 \begin{figure}[H]
 \centering
@@ -482,14 +494,16 @@ Khi tăng giám sát ($B=0.6$ hoặc $M'=8$) để kéo ID 9--10 về đúng C�
 \renewcommand{\arraystretch}{1.20}
 \setlength{\tabcolsep}{4.3pt}
 \footnotesize
-\begin{tabular}{>{\bfseries}l C{1.8cm} C{2.1cm} C{1.7cm} C{1.8cm} C{1.6cm} C{1.6cm}}
+\begin{tabular}{>{\color{primary}}l C{1.8cm} C{2.1cm} C{1.7cm} C{1.8cm} C{1.6cm} C{1.6cm}}
 \toprule
 \rowcolor{headbg}
-{\bfseries Thuật toán} & {\bfseries ARI TB (30 seeds)} & {\bfseries ARI Min / Max} & {\bfseries Vòng TB (20đ)} & {\bfseries Fit $N=500$ (ms)} & {\bfseries Vòng ($N=500$)} & {\bfseries ARI ($N=500$)} \\
+\textcolor{primary}{\bfseries Thuật toán} & \textcolor{primary}{\bfseries ARI TB (30 seeds)} & \textcolor{primary}{\bfseries ARI Min / Max} & \textcolor{primary}{\bfseries Vòng TB (20đ)} & \textcolor{primary}{\bfseries Fit $N=500$ (ms)} & \textcolor{primary}{\bfseries Vòng ($N=500$)} & \textcolor{primary}{\bfseries ARI ($N=500$)} \\
 \midrule
 FCM ($m=2$) & 0.6208 & 0.6208 / 0.6208 & 26.6 & 3.5 & 13 & 1.0000 \\
+\rowcolor{rowalt}
 sSFCM ($m=2$) & 0.7978 & 0.6208 / 1.0000 & 28.1 & 3.6 & 13 & 0.8750 \\
 sSFCM ($m=1$) & 0.7464 & 0.3304 / 1.0000 & 5.2 & 0.9 & 3 & 0.8750 \\
+\rowcolor{rowalt}
 eSFCM ($\lambda=1$) & 0.7851 & 0.6208 / 1.0000 & 7.5 & 1.5 & 7 & 0.8750 \\
 sSMC-FCM & \textbf{0.8104} & 0.6208 / 1.0000 & 27.1 & 55.3 & 13 & 1.0000 \\
 \bottomrule
@@ -499,7 +513,7 @@ sSMC-FCM & \textbf{0.8104} & 0.6208 / 1.0000 & 27.1 & 55.3 & 13 & 1.0000 \\
 \begin{itemize}
   \item \textbf{Hoán vị chỉ số cụm (Label Switching):} Khởi tạo tâm ngẫu nhiên không căn chỉnh theo tập giám sát có thể làm cụm 1 rơi vào nhóm phải khiến chỉ dẫn kéo ngược hướng (ARI giảm về $0.6208$ ở 20 điểm hoặc $0.8750$ ở $N=500$). Riêng sSFCM ($m=1$) nhạy cực trị địa phương nhất (ARI min $= 0.3304$). Không thuật toán nào chạm \texttt{max\_iter} $= 500$.
   \item \textbf{Chi phí tính toán:} Ở $N=500$, các thuật toán có nghiệm đóng chạy $0.9\text{--}3.6\text{ ms}$; sSMC-FCM tốn $55.3\text{ ms}$ do giải Brent từng điểm có giám sát. Bộ 5 metrics hình học tốn $\sim 6.0\text{ ms}$ ($O(N^2)$ cho Silhouette và Dunn).
-  \item \textbf{Phân tích sâu Metrics \& Điểm mù nhãn cứng:} Ở $B=0.3$ / $M'=4$, ARI toàn bộ là $0.6208$ nhưng ARI chưa giám sát đạt $1.0000$ vì 18 điểm còn lại vốn đã đúng $100\%$ từ FCM. Đáng chú ý, tại mức trung bình này cả 7 metrics đều \textbf{giống hệt nhau} giữa 5 thuật toán dù $U_{9,1}$ đã tăng mạnh ($0.1887 \to 0.4517$), do mọi chỉ số đều đánh giá sau bước cứng hóa $\arg\max U$ và $U_{9,1}$ chưa vượt $0.50$.
+  \item \textbf{Phân tích sâu Metrics \& Điểm mù nhãn cứng:} Ở $B=0.3$ / $M'=4$, ARI toàn bộ là $0.6208$ nhưng ARI chưa giám sát đạt $1.0000$ vì 18 điểm còn lại vốn đã đúng $100\%$ từ FCM. Đáng chú ý, tại mức trung bình này cả 7 metrics đều giống hệt nhau giữa 5 thuật toán dù $U_{9,1}$ đã tăng mạnh ($0.1887 \to 0.4517$), do mọi chỉ số đều đánh giá sau bước cứng hóa $\arg\max U$ và $U_{9,1}$ chưa vượt $0.50$.
 \end{itemize}
 
 \newpage
@@ -508,7 +522,7 @@ sSMC-FCM & \textbf{0.8104} & 0.6208 / 1.0000 & 27.1 & 55.3 & 13 & 1.0000 \\
 % =========================================================================
 \section{Sản phẩm Phần mềm, Hướng dẫn Sử dụng và Thực nghiệm Che nhãn}
 
-Để người dùng cuối (giảng viên, sinh viên hoặc người làm dữ liệu) có thể trực tiếp sử dụng hệ thống trên tập dữ liệu bất kỳ mà \textbf{không cần chỉnh sửa mã nguồn}, ứng dụng được xây dựng hoàn chỉnh trên nền Streamlit/Plotly chạy offline với luồng thao tác 4 bước rõ ràng.
+Để người dùng cuối (giảng viên, sinh viên hoặc người làm dữ liệu) có thể trực tiếp sử dụng hệ thống trên tập dữ liệu bất kỳ mà không cần chỉnh sửa mã nguồn, ứng dụng được xây dựng hoàn chỉnh trên nền Streamlit/Plotly chạy offline với luồng thao tác 4 bước rõ ràng.
 
 \subsection{Cài đặt và Khởi chạy nhanh (1-click trên Windows)}
 \begin{enumerate}
@@ -529,10 +543,10 @@ Tại thanh thiết lập bên trái, người dùng chọn một trong 6 nguồ
 \end{figure}
 
 \textbf{Bước 2 --- Che nhãn (Blur) và Điền trước Membership Grade trên Ma trận $N \times C$:}
-Với các bộ dữ liệu có nhãn thật (như Iris, Wine hoặc file tải lên có cột nhãn), hệ thống tách hoàn toàn cột nhãn khỏi $X$ và hỗ trợ chế độ \textbf{Che nhãn (Blur)} trên biểu đồ đầu vào (Hình~\ref{fig:ui_blur}), thể hiện rõ góc nhìn của thuật toán: phần lớn điểm bị ẩn nhãn để thuật toán tự dự đoán. Tại Phần 2 (Hình~\ref{fig:ui_matrix}), người dùng có thể:
+Với các bộ dữ liệu có nhãn thật (như Iris, Wine hoặc file tải lên có cột nhãn), hệ thống tách hoàn toàn cột nhãn khỏi $X$ và hỗ trợ chế độ \emph{Che nhãn (Blur)} trên biểu đồ đầu vào (Hình~\ref{fig:ui_blur}), thể hiện rõ góc nhìn của thuật toán: phần lớn điểm bị ẩn nhãn để thuật toán tự dự đoán. Tại Phần 2 (Hình~\ref{fig:ui_matrix}), người dùng có thể:
 \begin{itemize}
-  \item Dùng công cụ \textbf{Che nhãn tự động (Label Masking)}: chọn tỷ lệ tiết lộ (ví dụ $15\%$), chiến lược \emph{Phân tầng đều theo lớp} (\texttt{stratified}) hoặc ngẫu nhiên, và mức độ thuộc $B$ (ví dụ $0.60$).
-  \item Chuyển sang chế độ \textbf{Ma trận độ thuộc $N \times C$ (điền trực tiếp $U/B$)}: điền trực tiếp giá trị membership grade $b_{ik} \in [0, 1]$ vào bất kỳ ô nào trước khi chạy (cho phép điền nhiều cụm trên cùng một hàng miễn tổng hàng $\le 1$, tự động kiểm tra và báo lỗi theo từng hàng), kết hợp lọc theo ID điểm và chọn tâm khởi tạo (\emph{Seed} hoặc \emph{Tự nhập bảng tâm $C \times D$}).
+  \item Dùng công cụ \emph{Che nhãn tự động (Label Masking)}: chọn tỷ lệ tiết lộ (ví dụ $15\%$), chiến lược phân tầng đều theo lớp (\texttt{stratified}) hoặc ngẫu nhiên, và mức độ thuộc $B$ (ví dụ $0.60$).
+  \item Chuyển sang chế độ \emph{Ma trận độ thuộc $N \times C$ (điền trực tiếp $U/B$)}: điền trực tiếp giá trị membership grade $b_{ik} \in [0, 1]$ vào bất kỳ ô nào trước khi chạy (cho phép điền nhiều cụm trên cùng một hàng miễn tổng hàng $\le 1$, tự động kiểm tra và báo lỗi theo từng hàng), kết hợp lọc theo ID điểm và chọn tâm khởi tạo (theo Seed hoặc tự nhập bảng tâm $C \times D$).
 \end{itemize}
 
 \begin{figure}[H]
@@ -550,7 +564,7 @@ Với các bộ dữ liệu có nhãn thật (như Iris, Wine hoặc file tải 
 \end{figure}
 
 \textbf{Bước 3 --- Chạy thuật toán, Trực quan hóa PCA 2D và Xem từng vòng lặp:}
-Sau khi bấm \textbf{Chạy thuật toán} (chế độ đơn hoặc \emph{So sánh cả năm}), Phần 3 hiển thị trực quan phân hoạch cụm (Hình~\ref{fig:ui_results}). Với dữ liệu nhiều chiều ($D > 2$), người dùng có thể chuyển đổi linh hoạt giữa \emph{Chiếu PCA 2D} và \emph{Chọn 2 đặc trưng bất kỳ}. Thanh trượt \textbf{Vòng lặp} cho phép xem lại vị trí tâm cụm ($\times$), các điểm có giám sát ($\diamond$), ma trận độ thuộc $U$ và đường hội tụ $J$ tại mọi vòng từ $0$ đến cuối mà không phải chạy lại thuật toán.
+Sau khi bấm \emph{Chạy thuật toán} (chế độ đơn hoặc so sánh cả năm), Phần 3 hiển thị trực quan phân hoạch cụm (Hình~\ref{fig:ui_results}). Với dữ liệu nhiều chiều ($D > 2$), người dùng có thể chuyển đổi linh hoạt giữa chiếu PCA 2D và chọn 2 đặc trưng bất kỳ. Thanh trượt \emph{Vòng lặp} cho phép xem lại vị trí tâm cụm ($\times$), các điểm có giám sát ($\diamond$), ma trận độ thuộc $U$ và đường hội tụ $J$ tại mọi vòng từ $0$ đến cuối mà không phải chạy lại thuật toán.
 
 \begin{figure}[H]
 \centering
@@ -560,7 +574,7 @@ Sau khi bấm \textbf{Chạy thuật toán} (chế độ đơn hoặc \emph{So s
 \end{figure}
 
 \textbf{Bước 4 --- Mở nhãn thật đối chiếu (Hậu kiểm), So sánh 5 thuật toán và Xuất ZIP:}
-Sau khi thuật toán kết thúc, hệ thống mới mở cột nhãn thật để chấm điểm công bằng (Hình~\ref{fig:ui_truth}): báo cáo riêng \textbf{Độ chính xác trên tập điểm bị che nhãn} (gióng cụm hậu kiểm bằng thuật toán Hungarian), vẽ bản đồ điểm \emph{Đoán đúng / Đoán nhầm}, hiển thị bảng so sánh 5 thuật toán trên cùng điều kiện (bao gồm \texttt{ARI chưa giám sát} và \texttt{Jaccard chưa giám sát}, trực quan hóa kèm biểu đồ cột nhóm ở Hình~\ref{fig:ui_metrics_charts}), và cung cấp nút \textbf{Tải ZIP} chứa đầy đủ \texttt{result.json} strict cùng toàn bộ CSV UTF-8 BOM.
+Sau khi thuật toán kết thúc, hệ thống mới mở cột nhãn thật để chấm điểm công bằng (Hình~\ref{fig:ui_truth}): báo cáo riêng độ chính xác trên tập điểm bị che nhãn (gióng cụm hậu kiểm bằng thuật toán Hungarian), vẽ bản đồ điểm \emph{Đoán đúng / Đoán nhầm}, hiển thị bảng so sánh 5 thuật toán trên cùng điều kiện (bao gồm \texttt{ARI chưa giám sát} và \texttt{Jaccard chưa giám sát}, trực quan hóa kèm biểu đồ cột nhóm ở Hình~\ref{fig:ui_metrics_charts}), và cung cấp nút tải ZIP chứa đầy đủ \texttt{result.json} strict cùng toàn bộ CSV UTF-8 BOM.
 
 \begin{figure}[H]
 \centering
@@ -577,7 +591,7 @@ Sau khi thuật toán kết thúc, hệ thống mới mở cột nhãn thật đ
 \end{figure}
 
 \subsection{Thực nghiệm Che nhãn trên hai bộ dữ liệu đầy đặn Iris và Wine}
-Để minh chứng giá trị của các chỉ số ngoại tại (ARI, Jaccard) trong kịch bản thực tế có che nhãn, Bảng~\ref{tab:iris_wine} tổng hợp kết quả chạy cả 5 thuật toán trên \textbf{Iris} (150 điểm, 4 chiều, 3 lớp; tiết lộ $15\% = 24$ điểm, che $126$ điểm) và \textbf{Wine} (178 điểm, 13 chiều, 3 lớp, chuẩn hóa Z-score; tiết lộ $15\% = 27$ điểm, che $151$ điểm), dùng cùng tâm khởi tạo theo \texttt{seed=42}, $B=0.6$, $M'=8.0$.
+Để minh chứng giá trị của các chỉ số ngoại tại (ARI, Jaccard) trong kịch bản thực tế có che nhãn, Bảng~\ref{tab:iris_wine} tổng hợp kết quả chạy cả 5 thuật toán trên Iris (150 điểm, 4 chiều, 3 lớp; tiết lộ $15\% = 24$ điểm, che $126$ điểm) và Wine (178 điểm, 13 chiều, 3 lớp, chuẩn hóa Z-score; tiết lộ $15\% = 27$ điểm, che $151$ điểm), dùng cùng tâm khởi tạo theo \texttt{seed=42}, $B=0.6$, $M'=8.0$.
 
 \begin{table}[H]
 \centering
@@ -586,20 +600,24 @@ Sau khi thuật toán kết thúc, hệ thống mới mở cột nhãn thật đ
 \renewcommand{\arraystretch}{1.18}
 \setlength{\tabcolsep}{4.0pt}
 \footnotesize
-\begin{tabular}{>{\bfseries}l l c c c c c c}
+\begin{tabular}{>{\bfseries\color{primary}}l l c c c c c c}
 \toprule
 \rowcolor{headbg}
-{\bfseries Dữ liệu} & {\bfseries Thuật toán} & {\bfseries Vòng} & {\bfseries ms} & {\bfseries Sil ($\uparrow$)} & {\bfseries ARI chưa GS ($\uparrow$)} & {\bfseries Jac chưa GS ($\uparrow$)} & {\bfseries Acc chưa GS} \\
+\textcolor{primary}{\bfseries Dữ liệu} & \textcolor{primary}{\bfseries Thuật toán} & \textcolor{primary}{\bfseries Vòng} & \textcolor{primary}{\bfseries ms} & \textcolor{primary}{\bfseries Sil ($\uparrow$)} & \textcolor{primary}{\bfseries ARI chưa GS ($\uparrow$)} & \textcolor{primary}{\bfseries Jac chưa GS ($\uparrow$)} & \textcolor{primary}{\bfseries Acc chưa GS} \\
 \midrule
 Iris & FCM ($m=2$) & 37 & 9.3 & 0.5495 & 0.7294 & 0.6943 & 89.3\% \\
+\rowcolor{rowalt}
 (126/150 & sSFCM ($m>1$) & 38 & 14.9 & 0.3212 & \textbf{0.7520} & \textbf{0.7151} & \textbf{90.5\%} \\
 điểm bị che) & sSFCM ($m=1$) & 14 & 3.6 & 0.3181 & 0.7195 & 0.6844 & 88.9\% \\
+\rowcolor{rowalt}
  & eSFCM ($\lambda=1.0$) & 36 & 6.4 & 0.3534 & 0.7373 & 0.7027 & 89.7\% \\
  & sSMC-FCM ($M'=8$) & 37 & 144.5 & 0.4836 & 0.7354 & 0.6993 & 89.7\% \\
 \midrule
 Wine (Z-score) & FCM ($m=2$) & 23 & 6.9 & 0.2849 & 0.8975 & 0.8725 & 96.6\% \\
+\rowcolor{rowalt}
 (151/178 & sSFCM ($m>1$) & 23 & 8.5 & 0.1889 & \textbf{0.9187} & \textbf{0.8974} & \textbf{97.4\%} \\
 điểm bị che) & sSFCM ($m=1$) & 3 & 1.1 & 0.1889 & \textbf{0.9187} & \textbf{0.8974} & \textbf{97.4\%} \\
+\rowcolor{rowalt}
  & eSFCM ($\lambda=0.2$) & 97 & 24.9 & 0.1847 & 0.8244 & 0.7905 & 94.0\% \\
  & sSMC-FCM ($M'=8$) & 23 & 108.9 & 0.1889 & \textbf{0.9187} & \textbf{0.8974} & \textbf{97.4\%} \\
 \bottomrule
@@ -608,7 +626,7 @@ Wine (Z-score) & FCM ($m=2$) & 23 & 6.9 & 0.2849 & 0.8975 & 0.8725 & 96.6\% \\
 
 \noindent\textbf{Nhận xét thực nghiệm:}
 \begin{itemize}
-  \item Trên tập \textbf{điểm bị che nhãn} (chưa giám sát), việc tiết lộ chỉ $15\%$ nhãn phân tầng giúp \textbf{sSFCM ($m>1$)} cải thiện rõ rệt so với FCM không giám sát trên cả hai bộ dữ liệu: \textbf{ARI chưa giám sát tăng $0.7294 \to 0.7520$ ($89.3\% \to 90.5\%$)} trên Iris và \textbf{$0.8975 \to 0.9187$ ($96.6\% \to 97.4\%$)} trên Wine.
+  \item Trên tập điểm bị che nhãn (chưa giám sát), việc tiết lộ chỉ $15\%$ nhãn phân tầng giúp sSFCM ($m>1$) cải thiện rõ rệt so với FCM không giám sát trên cả hai bộ dữ liệu: ARI chưa giám sát tăng $0.7294 \to 0.7520$ ($89.3\% \to 90.5\%$) trên Iris và $0.8975 \to 0.9187$ ($96.6\% \to 97.4\%$) trên Wine.
   \item Kết quả cũng minh họa rõ hiện tượng \emph{Label Switching} khi khởi tạo tâm hoàn toàn ngẫu nhiên không căn chỉnh chỉ số cụm với nhãn giám sát (khiến Silhouette và ARI toàn bộ giảm dù tập chưa giám sát tăng). Trên phần mềm, người dùng có thể khắc phục trực tiếp bằng cách chọn \emph{Khởi tạo $\to$ Tự nhập bảng tâm} để đặt đúng tâm tương ứng từng cụm.
 \end{itemize}
 
@@ -617,8 +635,8 @@ Wine (Z-score) & FCM ($m=2$) & 23 & 6.9 & 0.2849 & 0.8975 & 0.8725 & 96.6\% \\
 % =========================================================================
 \section{Kết luận}
 
-\begin{academicsummary}{Kết luận:}
-Đồ án đã hoàn thiện cả hai trụ cột: (1) \textbf{Lõi khoa học chuẩn xác} tái hiện và kiểm chứng độc lập 5 thuật toán phân cụm mờ/mờ bán giám sát (Endo et al., 2009; Khang et al., 2021) cùng 7 nhóm chỉ số đánh giá (Vendramin et al., 2010), và (2) \textbf{Sản phẩm phần mềm hoàn chỉnh cho người dùng cuối} chạy offline 1-click, hỗ trợ nạp đa định dạng file (CSV/Excel/TSV/JSON), dữ liệu mẫu có nhãn đầy đặn (Iris, Wine, Tổng hợp), cơ chế \textbf{che nhãn (Blur)}, \textbf{điền trực tiếp ma trận độ thuộc $N \times C$}, chiếu PCA 2D, hậu kiểm nhãn thật và xuất ZIP tái lập. Toàn bộ \textbf{152 kiểm thử tự động PASS} xuyên suốt từ công thức lõi đến giao diện tương tác.
+\begin{academicsummary}
+\small\textbf{\color{primary}Kết luận:} Đồ án đã hoàn thiện cả hai trụ cột: (1) lõi khoa học chuẩn xác tái hiện và kiểm chứng độc lập 5 thuật toán phân cụm mờ/mờ bán giám sát (Endo et al., 2009; Khang et al., 2021) cùng 7 nhóm chỉ số đánh giá (Vendramin et al., 2010), và (2) sản phẩm phần mềm hoàn chỉnh cho người dùng cuối chạy offline 1-click, hỗ trợ nạp đa định dạng file (CSV/Excel/TSV/JSON), dữ liệu mẫu có nhãn đầy đặn (Iris, Wine, Tổng hợp), cơ chế che nhãn (Blur), điền trực tiếp ma trận độ thuộc $N \times C$, chiếu PCA 2D, hậu kiểm nhãn thật và xuất ZIP tái lập. Toàn bộ 152 kiểm thử tự động PASS xuyên suốt từ công thức lõi đến giao diện tương tác.
 \end{academicsummary}
 
 \section{Tài liệu tham khảo}
