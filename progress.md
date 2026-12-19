@@ -10,10 +10,22 @@
   - `APP-003` (`54bc253`): ứng dụng người dùng cuối `app.py` + `src/ui.py` (PCA 2D cho `D > 2`, che nhãn Blur, điền trực tiếp ma trận `U/B`, hậu kiểm nhãn thật, `run_app.bat`) — 152/152 tests PASS.
   - `APP-004` (`b733b20`): sửa cảnh báo widget `n_clusters` và chụp kiểm chứng 5 ảnh giao diện thật (`reports/assets/app_01..05*.png`) bằng Chrome CDP.
   - `DOC-003` (`cffba92`) & `APP-005` (`5cca5ea`): cập nhật báo cáo sản phẩm phần mềm XeLaTeX + PDF kèm 6 ảnh giao diện (bao gồm biểu đồ cột nhóm metrics), hướng dẫn 4 bước, bảng thực nghiệm che nhãn Iris & Wine.
-  - `DOC-004` (`efe4a92`, cập nhật phiên 035): hoàn thiện báo cáo final theo góp ý GV TDKhang (bổ sung chi tiết tính $U_{ij}$ phương pháp + cài đặt + Thủ tục 1 từ `src/algorithms.py`), thêm thông tin Giảng viên hướng dẫn Thầy Trần Đình Khang, áp dụng bảng màu học thuật xanh đá trầm dịu mắt (`#1F4E6A` / `#EBF1F5` / `#F4F8FB`, không khung đóng nặng nề) và lược bỏ bôi đậm keyword thừa trong văn xuôi.
-- Kiểm thử: 152/152 tests PASS; XeLaTeX biên dịch sạch 2 pass ra 14 trang PDF, 0 cảnh báo. Không tự push.
+  - `DOC-004` (`efe4a92`, `f757d2f`, cập nhật phiên 036): hoàn thiện báo cáo final (15 trang, 0 cảnh báo XeLaTeX) gồm: bổ sung chi tiết tính $U_{ij}$ + Thủ tục 1 từ `src/algorithms.py` (Mục 2.2), Giảng viên hướng dẫn Thầy Trần Đình Khang, theme xanh đá trầm dịu mắt, sửa toàn bộ 7 điểm review khoa học (tính lại Bảng 6 công bằng 30 seed trên cùng tập bị che cho cả 5 thuật toán với 2 kịch bản khởi tạo, minh bạch gióng nhãn Hungarian, sửa lập luận $M'$, đạo hàm $g'(\mu_{ik})$, chiều DB, phân tích $\lambda |d_1^2 - d_2^2|$ của eSFCM, và nhắc sai khác eSFCM trong Kết luận); bổ sung `docs/HUONG_DAN_SU_DUNG_VA_DEMO.md`.
+- Kiểm thử: 152/152 tests PASS; XeLaTeX biên dịch sạch 2 pass ra 15 trang PDF, 0 cảnh báo. Không tự push.
 
 ## Nhật ký Phiên
+
+### Phiên 036
+
+- Ngày: 2026-12-19T20:32:00+07:00 (Asia/Saigon).
+- Mục tiêu: Xử lý toàn bộ 7 vấn đề review học thuật của báo cáo (`reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex` và `.pdf`) và tạo hướng dẫn sử dụng/demo (`docs/HUONG_DAN_SU_DUNG_VA_DEMO.md`).
+- Đã thực hiện:
+  - Chạy lại thực nghiệm công bằng 30 seed (`seed = 0..29`) trên Iris (126/150 điểm bị che) và Wine Z-score (151/178 điểm bị che) đảm bảo **cả 5 thuật toán (kể cả FCM)** dùng **cùng tập bị che và cùng tâm khởi tạo**, báo cáo trung bình $\pm$ độ lệch chuẩn cho hai kịch bản: (A) khởi tạo ngẫu nhiên và (B) khởi tạo căn chỉnh theo trung bình điểm đã tiết lộ mỗi lớp. Cập nhật Bảng 6 và nhận xét trung thực theo số liệu mới.
+  - Bổ sung giải thích rõ về gióng nhãn Hungarian trên toàn bộ tập dữ liệu (Accuracy là độ tương đồng hậu kiểm; ưu tiên ARI/Jaccard trên tập bị che do bất biến hoán vị nhãn) ở Bước 4 và Mục 6.3.
+  - Chỉnh chặt chẽ về toán học: tác động của $M'$ lên cấu trúc hàm mục tiêu và hệ KKT (Mục 2.2), sửa đạo hàm $g'(\mu_{ik}) = (\mu_{ik}+S)^{b-1}((1+b)\mu_{ik}+S) > 0$ (Mục 2.2), sửa diễn đạt chiều biến thiên DB tăng là chất lượng giảm (Mục 5.2), thay khoảng $d^2 \in [10,80]$ bằng phân tích thực đo $\lambda |d_{i1}^2 - d_{i2}^2|$ (với $d^2_{\min}=0.01$, $|d_1^2-d_2^2| \in [8.32, 75.52]$, Mục 5.3), và nhắc minh bạch sai khác eSFCM trong Kết luận (Mục 7).
+  - Tạo [docs/HUONG_DAN_SU_DUNG_VA_DEMO.md](docs/HUONG_DAN_SU_DUNG_VA_DEMO.md) hướng dẫn cài đặt, bản đồ giao diện, 3 kịch bản demo 5–7 phút và lưu ý trả lời phản biện.
+- Xác minh: biên dịch `xelatex` 2 pass PASS (exit 0, 0 cảnh báo, 15 trang PDF), kiểm tra trực quan các trang sửa (4, 8, 9, 12–15) và `git diff --check` PASS.
+- Bước tiếp theo: người dùng kiểm tra PDF final và thử chạy theo hướng dẫn demo; sẵn sàng push khi được yêu cầu.
 
 ### Phiên 035
 

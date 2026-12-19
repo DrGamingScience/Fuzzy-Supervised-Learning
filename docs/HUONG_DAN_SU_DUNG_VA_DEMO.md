@@ -1,0 +1,81 @@
+# Hướng dẫn Sử dụng & Kịch bản Demo Ứng dụng Phân cụm Mờ Bán giám sát
+
+Tài liệu này hướng dẫn nhanh cách khởi chạy, thao tác toàn bộ chức năng trên ứng dụng và 3 kịch bản demo mạch lạc để trình bày trước giảng viên hướng dẫn (Thầy Trần Đình Khang).
+
+---
+
+## 1. Cài đặt và Khởi chạy nhanh
+
+### Khởi chạy 1-click (Windows)
+1. Nếu chạy lần đầu trên máy mới, tạo môi trường và cài gói một lần trong PowerShell tại thư mục gốc dự án:
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+   ```
+2. Bấm đúp file **`run_app.bat`** (hoặc chạy `.\.venv\Scripts\python.exe -m streamlit run app.py`).
+3. Trình duyệt sẽ mở tại **`http://127.0.0.1:8501`** (chạy hoàn toàn local/offline).
+4. Khi cần tắt server, quay lại cửa sổ dòng lệnh và nhấn **`Ctrl + C`**.
+
+### Kiểm tra nhanh toàn bộ kiểm thử trước giờ demo
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+(Nếu dùng Python hệ thống/Anaconda thay vì `.venv`, thay `.\.venv\Scripts\python.exe` bằng `python`.)
+
+---
+
+## 2. Bản đồ giao diện (4 khu vực chính)
+
+1. **Thanh bên trái (`Thiết lập`):**
+   - **Nguồn dữ liệu:** 6 lựa chọn — *Bộ 20 điểm bài báo*, *Iris chuẩn (150×4, 3 lớp)*, *Wine chuẩn (178×13, 3 lớp)*, *Dữ liệu tổng hợp*, *Nhập trực tiếp bảng dữ liệu*, và *Tải file từ máy tính* (`CSV`, `Excel .xlsx`, `TSV/TXT`, `JSON`).
+   - **Tiền xử lý đặc trưng:** Giữ nguyên tọa độ gốc / Chuẩn hóa Z-score / Chuẩn hóa Min-Max.
+   - **Chế độ:** `Chạy một thuật toán` hoặc `So sánh cả năm`.
+   - **Tham số thuật toán:** `Số cụm C`, `m / M`, `Mức B mặc định` (0 / 0.3 / 0.6), `lambda` (eSFCM), `Preset M′` (4 / 8) hoặc `M′ nhập tay`, `epsilon`, `Giới hạn vòng`.
+   - **Khởi tạo:** Tâm demo (với bộ 20 điểm), Ngẫu nhiên theo `Seed`, hoặc `Tự nhập bảng tâm` ($C \times D$).
+2. **Phần 1 — Dữ liệu đầu vào:**
+   - Biểu đồ 2D (tự chiếu **PCA 2D** hoặc chọn 2 đặc trưng bất kỳ khi $D > 2$).
+   - Ô tích **Che nhãn (Blur)** để thể hiện góc nhìn của thuật toán (ẩn nhãn thật).
+   - Bảng tọa độ tách riêng nhãn tham chiếu khỏi ma trận $X$.
+3. **Phần 2 — Chỉ dẫn giám sát (`B` / Cụm đích):**
+   - Hộp **Che nhãn tự động (Label Masking / Blur)** (khi dữ liệu có nhãn thật ngoài bộ 20 điểm): chọn `Tỷ lệ tiết lộ (%)`, `Phân tầng đều theo lớp` / `Ngẫu nhiên`, `Giá trị B tiết lộ`, rồi bấm **`Áp dụng che nhãn`**.
+   - Hai kiểu chỉnh sửa: **`Bảng danh sách gọn`** và **`Ma trận độ thuộc N × C (điền trực tiếp U/B)`** (điền thẳng vào các ô `B1..BC`, tự kiểm tra từng ô $\in [0,1]$ và tổng hàng $\le 1$).
+4. **Phần 3 — Kết quả, Hậu kiểm, So sánh và Xuất ZIP:**
+   - Thanh trượt **`Vòng lặp`** xem lại $U$, tâm cụm ($\times$), điểm giám sát ($\diamond$) và đường hội tụ $J$ ở mọi vòng mà không chạy lại thuật toán.
+   - Mục **Mở nhãn thật để đối chiếu (hậu kiểm)**: hiển thị bản đồ *Đoán đúng / Đoán nhầm* và độ tương đồng hậu kiểm sau gióng nhãn Hungarian.
+   - Bảng **So sánh cùng điều kiện** + **2 biểu đồ cột nhóm** (chỉ số hình học nội tại & ARI/Jaccard ngoại tại).
+   - Nút **`Tải ZIP của lần chạy đang hiển thị`** xuất đầy đủ `result.json`, `data.csv`, `supervision.csv`, `comparison.csv` và toàn bộ snapshot các vòng.
+
+---
+
+## 3. Ba kịch bản Demo đề xuất (5–7 phút)
+
+### Kịch bản 1 — Bộ 20 điểm bài báo (2 phút): Giải thích bản chất thuật toán & Nghịch lý Metrics
+1. Bên trái chọn **Nguồn dữ liệu:** `Bộ 20 điểm bài báo`, **Chế độ:** `So sánh cả năm`, **Mức B mặc định:** `0.6`, **Preset M′:** `8.0`, **Khởi tạo:** `Tâm demo bài báo`.
+2. Chỉ cho thầy Phần 2: chỉ giám sát đúng 2 điểm biên **ID 9 và ID 10** vào Cụm 1.
+3. Bấm **`Chạy thuật toán`**.
+4. Tại Phần 3:
+   - Kéo thanh trượt **`Vòng lặp`** từ `0` đến vòng cuối ở `sSMC-FCM` (hoặc `sSFCM m > 1`) để thấy tâm cụm và bảng độ thuộc $U$ cập nhật từng bước ($U_{9,1}$ tăng lên `0.6045` với sSMC-FCM và `0.6938` với sSFCM).
+   - Chỉ bảng **So sánh cùng điều kiện**: FCM không giám sát bị nhầm ID 9–10 (`ARI = 0.6208`), các thuật toán bán giám sát đưa `ARI = 1.0000`, nhưng 4/5 chỉ số hình học nội tại suy giảm (Silhouette, CH, PBM giảm; DB tăng) — minh họa trực tiếp **Nghịch lý Hình học vs Ngữ nghĩa**.
+   - Nếu thầy hỏi về `eSFCM`, chỉ dòng cảnh báo trong bảng và có thể thử đổi `lambda` từ `1.0` xuống `0.05` để thấy tâm tiến sát Table V (Endo et al., 2009).
+
+### Kịch bản 2 — Bộ Iris & Che nhãn (2 phút): Trải nghiệm người dùng cuối & Điền ma trận $N \times C$
+1. Đổi **Nguồn dữ liệu:** `Iris chuẩn (150 điểm, 4 chiều, 3 lớp)`, giữ nguyên `Giữ nguyên tọa độ gốc`, **Chế độ:** `So sánh cả năm`, **Số cụm C:** `3`, **Preset M′:** `8.0`.
+2. Tại Phần 1: bật/tắt ô **Che nhãn (Blur)** trên biểu đồ **PCA 2D** (`PC1 92.5%`, `PC2 5.3%`) để minh họa việc ẩn nhãn thật khỏi thuật toán.
+3. Tại Phần 2:
+   - Trong hộp **Che nhãn tự động**, chọn `15%`, `Phân tầng đều theo lớp`, `B = 0.6`, bấm **`Áp dụng che nhãn`** (tiết lộ 24/150 điểm, che 126 điểm).
+   - Chuyển sang **`Ma trận độ thuộc N × C (điền trực tiếp U/B)`**, sửa thử một ô `B1`/`B2` (hoặc thử nhập tổng hàng $> 1$ để chứng minh hệ thống bắt lỗi và chặn chạy sai).
+4. Bấm **`Chạy thuật toán`** → xem biểu đồ PCA 2D, thanh trượt vòng lặp, màn hình **Mở nhãn thật hậu kiểm**, **2 biểu đồ cột nhóm metrics**, rồi bấm **Tải ZIP**.
+
+### Kịch bản 3 — Nạp dữ liệu ngoài (1 phút): Chứng minh hoạt động trên bộ dữ liệu bất kỳ
+1. Đổi **Nguồn dữ liệu:** `Tải file từ máy tính`.
+2. Bấm tải file mẫu **`CSV`** hoặc **`Excel (.xlsx)`** ngay trên giao diện rồi kéo-thả lại file đó vào ô upload (hoặc dùng file dữ liệu riêng của bạn).
+3. Chọn các cột đặc trưng $X$, chọn cột nhãn thật (nếu có — hệ thống tự chặn chọn trùng với $X$), bật **`Chuẩn hóa Z-score`** nếu các cột chênh lệch thang đo (như Wine), rồi chạy tương tự Kịch bản 2.
+
+---
+
+## 4. Lưu ý quan trọng khi trả lời câu hỏi bảo vệ
+
+- **Về bước tính $U_{ij}$ của sSMC-FCM (Mục 2.2 báo cáo):** Điểm chưa giám sát dùng nghiệm đóng FCM (Công thức 15); điểm giám sát giải hệ KKT (16)–(20) nhưng được đổi biến tương đương đại số sang $q = u_{ik}$ và tọa độ logit $z = \log\frac{q}{1-q}$, tính hoàn toàn trong miền log (`logsumexp`) rồi giải bằng `scipy.optimize.brentq` (`xtol = 1e-12`) để tránh tràn số khi $M'$ lớn và kiểm tra phần dư KKT trực tiếp.
+- **Về Accuracy hậu kiểm (Hungarian) vs ARI/Jaccard:** Accuracy được tính sau khi gióng cụm bằng thuật toán Hungarian trên toàn bộ tập dữ liệu, nên phản ánh *mức độ tương đồng hậu kiểm*; **ARI và Jaccard trên tập bị che nhãn** là hai tiêu chí ưu tiên vì bất biến với hoán vị tên cụm.
+- **Về so sánh công bằng trên Iris & Wine (Bảng 6 báo cáo):** Trên giao diện chạy đơn, `supervision_mask('fcm')` đánh dấu 0 điểm giám sát vì FCM không nhận chỉ dẫn; còn trong Bảng 6 của báo cáo, cả 5 thuật toán (kể cả FCM) đều được đánh giá trên **cùng tập điểm bị che** qua **30 seed** ở cả hai kịch bản (khởi tạo ngẫu nhiên và khởi tạo căn chỉnh theo trung bình điểm đã tiết lộ).
+- **Khi thấy `ARI toàn bộ` giảm ở chế độ khởi tạo ngẫu nhiên:** Đó là hiện tượng **Label Switching** (tâm cụm 1, 2, 3 rơi lệch thứ tự so với chỉ số cụm trong bảng giám sát). Cách khắc phục ngay trên app: chọn **`Khởi tạo → Tự nhập bảng tâm`** để đặt đúng tâm khởi tạo tương ứng từng cụm.

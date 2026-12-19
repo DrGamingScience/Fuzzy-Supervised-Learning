@@ -249,7 +249,7 @@ Hàm mục tiêu và công thức cập nhật tâm cụm thu được từ đi�
 J_{\text{sSMC}}(U, V) = \sum_{i=1}^{N}\sum_{j=1}^{C} u_{ij}^{m_{ij}} d_{ij}^2, \qquad
 v_j = \frac{\sum_{i=1}^{N} u_{ij}^{m_{ij}} x_i}{\sum_{i=1}^{N} u_{ij}^{m_{ij}}}.
 \end{equation}
-Vì $u_{ik} \in (0, 1)$, việc nâng số mũ từ $M$ lên $M'$ làm giảm chi phí $u_{ik}^{M'} d_{ik}^2$, qua đó tự động ``kéo'' độ thuộc về cụm đích $k$ mà không cần chọn trước $B$.
+Về trực giác, vì $u_{ik} \in (0, 1)$, số hạng $u_{ik}^{M'} d_{ik}^2$ nhỏ hơn $u_{ik}^{M} d_{ik}^2$ khi $M' > M$. Tuy nhiên, do ràng buộc tổng hàng $\sum_{j=1}^{C} u_{ij} = 1$, việc tăng hệ số mờ hóa tại cụm đích làm thay đổi cấu trúc hàm mục tiêu và hệ điều kiện tối ưu KKT, qua đó có thể làm tăng độ thuộc của điểm giám sát vào cụm đích; mức độ tác động cụ thể phụ thuộc vào phân bố khoảng cách $d_{ij}^2$ và các hệ số $(M, M')$.
 
 \subsubsection*{Phương pháp tính độ thuộc $U_{ij}$ (Lý thuyết tối ưu từ bài báo gốc)}
 Xét hàm Lagrange cho bài toán tối ưu theo $U$ (giữ cố định tâm $V$):
@@ -282,7 +282,7 @@ Xét hàm Lagrange cho bài toán tối ưu theo $U$ (giữ cố định tâm $V
     \begin{equation}
     \mu_{ik}\bigl(\mu_{ik} + S\bigr)^{\frac{M'-M}{M'-1}} = \left(\frac{1}{M'\, \tilde{d}_{ik}^2}\right)^{\frac{1}{M'-1}}.
     \end{equation}
-    Do $S > 0$ và $b = \frac{M'-M}{M'-1} \in (0, 1)$, vế trái có đạo hàm $\frac{(1-b)\mu_{ik} + S}{(\mu_{ik}+S)^{b+1}} > 0$ với mọi $\mu_{ik} > 0$, nên hàm \emph{đơn điệu tăng chặt} trên $(0, +\infty)$ và tồn tại duy nhất một nghiệm dương $\mu_{ik}$.
+    Do $S > 0$ và $b = \frac{M'-M}{M'-1} \in (0, 1)$, vế trái $g(\mu_{ik}) = \mu_{ik}(\mu_{ik}+S)^b$ có đạo hàm $g'(\mu_{ik}) = (\mu_{ik}+S)^{b-1}\bigl((1+b)\mu_{ik} + S\bigr) > 0$ với mọi $\mu_{ik} > 0$, đồng thời $g(0^+) = 0$ và $\lim_{\mu_{ik}\to+\infty} g(\mu_{ik}) = +\infty$, nên tồn tại duy nhất một nghiệm dương $\mu_{ik}$.
     \item \emph{Chuẩn hóa tổng hàng về $1$:} thu ma trận độ thuộc $u_{ij} = \mu_{ij} / \sum_{l=1}^{C} \mu_{il}$ với mọi $j = 1,\dots,C$ [Công thức (20)].
   \end{enumerate}
 \end{itemize}
@@ -467,7 +467,7 @@ sSMC-FCM ($M=2, M'=8$) & 16 & \textbf{0.6045} & 0.4135 & 16.94 & 0.8953 & 0.2051
 \end{figure}
 
 \subsection{Nghịch lý Hình học vs Ngữ nghĩa và Đường hội tụ}
-Khi tăng giám sát ($B=0.6$ hoặc $M'=8$) để kéo ID 9--10 về đúng Cụm 1 (ARI: $0.6208 \to 1.0000$, Jaccard: $0.6727 \to 1.0000$), 4 trên 5 chỉ số hình học nội tại lại giảm điểm: Silhouette ($0.4605 \to 0.4135$), CH ($21.07 \to 16.94$), DB ($0.7466 \to 0.8953$), PBM ($24.77 \to 18.90$); chỉ riêng Dunn tăng ($0.1741 \to 0.2051$). Nguyên nhân là xét thuần túy Euclid, ID 9--10 nằm gần Cụm 2 hơn nên khi kéo về Cụm 1 theo ngữ nghĩa, độ phân tán nội cụm 1 tăng lên (Hình~\ref{fig:paradox}). Do đó, chỉ số hình học trên nhãn cứng không đủ để kết luận chất lượng của bài toán bán giám sát.
+Khi tăng giám sát ($B=0.6$ hoặc $M'=8$) để kéo ID 9--10 về đúng Cụm 1 (ARI: $0.6208 \to 1.0000$, Jaccard: $0.6727 \to 1.0000$), chất lượng phân cụm theo 4 trong 5 chỉ số hình học nội tại suy giảm: thể hiện qua Silhouette ($0.4605 \to 0.4135$), CH ($21.07 \to 16.94$) và PBM ($24.77 \to 18.90$) giảm, trong khi DB tăng ($0.7466 \to 0.8953$, càng nhỏ càng tốt); chỉ riêng Dunn cải thiện ($0.1741 \to 0.2051$). Nguyên nhân là xét thuần túy Euclid, ID 9--10 nằm gần Cụm 2 hơn nên khi kéo về Cụm 1 theo ngữ nghĩa, độ phân tán nội cụm 1 tăng lên (Hình~\ref{fig:paradox}). Do đó, chỉ số hình học trên nhãn cứng không đủ để kết luận chất lượng của bài toán bán giám sát.
 
 \begin{figure}[H]
 \centering
@@ -485,7 +485,7 @@ Khi tăng giám sát ($B=0.6$ hoặc $M'=8$) để kéo ID 9--10 về đúng C�
 
 \subsection{Phân tích mở rộng: Độ nhạy \texorpdfstring{$\lambda$}{lambda} của eSFCM, Độ ổn định đa seed và Mở rộng (\texorpdfstring{$N=500$}{N=500})}
 \label{sec:ext}
-\textbf{Độ nhạy thang đo của eSFCM:} Hàm softmax $\exp(-\lambda d^2)$ không bất biến theo tỷ lệ khoảng cách. Do $d^2$ trên tọa độ gốc nằm trong $[10, 80]$, chọn $\lambda = 1.0$ làm softmax suy biến gần phân hoạch cứng ($V_1=[2.93, 5.0]$, $V_2=[9.19, 5.0]$, 3 vòng). Khi giảm $\lambda = 0.05$ (tương đương chuẩn hóa thang đo), eSFCM hội tụ về $V_1=[4.772, 5.0]$, $V_2=[8.247, 5.0]$ (43 vòng) --- rất gần tâm công bố ở Table V của Endo et al. (2009) là $(4.60, 5.0)$ và $(8.33, 5.0)$.
+\textbf{Độ nhạy thang đo của eSFCM:} Hàm softmax $\exp(-\lambda d_{ik}^2)/\sum_j \exp(-\lambda d_{ij}^2)$ không bất biến theo tỷ lệ khoảng cách, mà phụ thuộc trực tiếp vào chênh lệch bình phương khoảng cách nhân hệ số tỷ lệ $\lambda |d_{i1}^2 - d_{i2}^2|$. Trên tọa độ gốc của bộ 20 điểm, trong khi bình phương khoảng cách tới tâm gần nhất có thể rất nhỏ (ví dụ $d^2 = 0.01$ tại điểm $(9, 5)$ so với tâm khởi tạo $(9.1, 5)$), chênh lệch $|d_{i1}^2 - d_{i2}^2|$ giữa hai cụm lại rất lớn (từ $8.32$ đến $75.52$, trung vị $39.68$ tại tâm khởi tạo; từ $9.11$ đến $76.55$ tại tâm hội tụ). Do đó, chọn $\lambda = 1.0$ khiến tỷ số trọng số $\exp(-\lambda |d_{i1}^2 - d_{i2}^2|) \le e^{-8.32} \approx 2.4 \times 10^{-4}$, làm softmax suy biến gần phân hoạch cứng ($V_1=[2.93, 5.0]$, $V_2=[9.19, 5.0]$, 3 vòng). Khi giảm $\lambda = 0.05$ (tương đương chuẩn hóa thang đo khoảng cách), eSFCM hội tụ về $V_1=[4.772, 5.0]$, $V_2=[8.247, 5.0]$ (43 vòng) --- rất gần tâm công bố ở Table V của Endo et al. (2009) là $(4.60, 5.0)$ và $(8.33, 5.0)$.
 
 \begin{table}[H]
 \centering
@@ -574,12 +574,12 @@ Sau khi bấm \emph{Chạy thuật toán} (chế độ đơn hoặc so sánh c�
 \end{figure}
 
 \textbf{Bước 4 --- Mở nhãn thật đối chiếu (Hậu kiểm), So sánh 5 thuật toán và Xuất ZIP:}
-Sau khi thuật toán kết thúc, hệ thống mới mở cột nhãn thật để chấm điểm công bằng (Hình~\ref{fig:ui_truth}): báo cáo riêng độ chính xác trên tập điểm bị che nhãn (gióng cụm hậu kiểm bằng thuật toán Hungarian), vẽ bản đồ điểm \emph{Đoán đúng / Đoán nhầm}, hiển thị bảng so sánh 5 thuật toán trên cùng điều kiện (bao gồm \texttt{ARI chưa giám sát} và \texttt{Jaccard chưa giám sát}, trực quan hóa kèm biểu đồ cột nhóm ở Hình~\ref{fig:ui_metrics_charts}), và cung cấp nút tải ZIP chứa đầy đủ \texttt{result.json} strict cùng toàn bộ CSV UTF-8 BOM.
+Sau khi thuật toán kết thúc, hệ thống mới mở cột nhãn thật để đối chiếu hậu kiểm (Hình~\ref{fig:ui_truth}): hiển thị độ tương đồng hậu kiểm trên tập điểm bị che nhãn, vẽ bản đồ điểm \emph{Đoán đúng / Đoán nhầm}, hiển thị bảng so sánh 5 thuật toán trên cùng điều kiện (bao gồm \texttt{ARI chưa giám sát} và \texttt{Jaccard chưa giám sát}, trực quan hóa kèm biểu đồ cột nhóm ở Hình~\ref{fig:ui_metrics_charts}), và cung cấp nút tải ZIP chứa đầy đủ \texttt{result.json} strict cùng toàn bộ CSV UTF-8 BOM. Lưu ý rằng Accuracy được tính sau khi gióng nhãn bằng thuật toán Hungarian trên toàn bộ tập dữ liệu; chỉ số này phản ánh mức độ tương đồng hậu kiểm giữa phân hoạch và nhãn tham chiếu, còn ARI và Jaccard được ưu tiên để đánh giá chất lượng phân cụm nhờ tính bất biến đối với hoán vị nhãn.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.90\textwidth]{assets/app_04_truth_comparison.png}
-\caption{Màn hình Hậu kiểm mở nhãn thật (đạt 90.5\% trên 126/150 điểm bị che nhãn của Iris) và Bảng so sánh 5 thuật toán cùng điều kiện.}
+\caption{Màn hình Hậu kiểm mở nhãn thật trên Iris (độ tương đồng hậu kiểm đạt 90.5\% trên 126/150 điểm bị che nhãn sau gióng nhãn Hungarian) và Bảng so sánh 5 thuật toán cùng điều kiện.}
 \label{fig:ui_truth}
 \end{figure}
 
@@ -590,44 +590,73 @@ Sau khi thuật toán kết thúc, hệ thống mới mở cột nhãn thật đ
 \label{fig:ui_metrics_charts}
 \end{figure}
 
-\subsection{Thực nghiệm Che nhãn trên hai bộ dữ liệu đầy đặn Iris và Wine}
-Để minh chứng giá trị của các chỉ số ngoại tại (ARI, Jaccard) trong kịch bản thực tế có che nhãn, Bảng~\ref{tab:iris_wine} tổng hợp kết quả chạy cả 5 thuật toán trên Iris (150 điểm, 4 chiều, 3 lớp; tiết lộ $15\% = 24$ điểm, che $126$ điểm) và Wine (178 điểm, 13 chiều, 3 lớp, chuẩn hóa Z-score; tiết lộ $15\% = 27$ điểm, che $151$ điểm), dùng cùng tâm khởi tạo theo \texttt{seed=42}, $B=0.6$, $M'=8.0$.
+\subsection{Thực nghiệm Che nhãn 30 seed công bằng trên Iris và Wine}
+Để đánh giá khách quan tác động của thông tin bán giám sát trên dữ liệu nhiều chiều, thực nghiệm chạy lặp trên 30 seed độc lập (\texttt{seed = 0..29}) với Iris (150 điểm, 4 chiều, 3 lớp; tiết lộ phân tầng $15\% = 24$ điểm, che $126$ điểm) và Wine (178 điểm, 13 chiều, 3 lớp, chuẩn hóa Z-score; tiết lộ phân tầng $15\% = 27$ điểm, che $151$ điểm), thiết lập $B=0.6$, $M'=8.0$, $\lambda = 1.0$ (Iris) và $\lambda = 0.2$ (Wine).
+
+\noindent\textbf{Giao thức đảm bảo công bằng đánh giá:}
+\begin{itemize}
+  \item \emph{Cùng tập điểm kiểm tra cho cả 5 thuật toán:} Trong chế độ chạy đơn của ứng dụng, hàm \texttt{supervision\_mask} cho FCM đánh dấu 0 điểm giám sát vì FCM không dùng chỉ dẫn. Tuy nhiên, để so sánh công bằng trong Bảng~\ref{tab:iris_wine}, toàn bộ 5 thuật toán (bao gồm cả FCM) đều được đánh giá trên \emph{cùng một tập điểm bị che nhãn} (126 điểm Iris; 151 điểm Wine) và \emph{cùng tâm khởi tạo} trong từng seed.
+  \item \emph{Diễn giải Accuracy và ưu tiên ARI/Jaccard:} Accuracy được tính sau khi gióng nhãn bằng thuật toán Hungarian trên toàn bộ tập dữ liệu. Chỉ số này phản ánh mức độ tương đồng hậu kiểm giữa phân hoạch và nhãn tham chiếu. ARI và Jaccard trên tập bị che nhãn được ưu tiên để đánh giá chất lượng phân cụm do tính bất biến đối với hoán vị nhãn.
+  \item \emph{Hai kịch bản khởi tạo tâm:} (A) Khởi tạo ngẫu nhiên theo seed (tương ứng chế độ mặc định trên ứng dụng, dễ bộc lộ hiện tượng Label Switching) và (B) Khởi tạo căn chỉnh theo trung bình các điểm \emph{đã tiết lộ} của từng lớp (hoàn toàn không dùng nhãn bị che, tránh lệch chỉ số cụm).
+\end{itemize}
 
 \begin{table}[H]
 \centering
-\caption{Kết quả thực nghiệm che nhãn (15\% tiết lộ phân tầng, 85\% bị che) trên Iris và Wine.}
+\caption{Kết quả thực nghiệm che nhãn 30 seed (trung bình $\pm$ độ lệch chuẩn) trên cùng tập điểm bị che (126/150 Iris; 151/178 Wine) cho cả 5 thuật toán.}
 \label{tab:iris_wine}
-\renewcommand{\arraystretch}{1.18}
-\setlength{\tabcolsep}{4.0pt}
-\footnotesize
-\begin{tabular}{>{\bfseries\color{primary}}l l c c c c c c}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.0pt}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{>{\leavevmode\bfseries\color{primary}}l l c c c c c}
 \toprule
 \rowcolor{headbg}
-\textcolor{primary}{\bfseries Dữ liệu} & \textcolor{primary}{\bfseries Thuật toán} & \textcolor{primary}{\bfseries Vòng} & \textcolor{primary}{\bfseries ms} & \textcolor{primary}{\bfseries Sil ($\uparrow$)} & \textcolor{primary}{\bfseries ARI chưa GS ($\uparrow$)} & \textcolor{primary}{\bfseries Jac chưa GS ($\uparrow$)} & \textcolor{primary}{\bfseries Acc chưa GS} \\
+\textcolor{primary}{\bfseries Dữ liệu} & \textcolor{primary}{\bfseries Thuật toán} & \textcolor{primary}{\bfseries Sil ($\uparrow$)} & \textcolor{primary}{\bfseries ARI chưa GS ($\uparrow$)} & \textcolor{primary}{\bfseries Jac chưa GS ($\uparrow$)} & \textcolor{primary}{\bfseries Acc hậu kiểm} & \textcolor{primary}{\bfseries ARI toàn bộ ($\uparrow$)} \\
 \midrule
-Iris & FCM ($m=2$) & 37 & 9.3 & 0.5495 & 0.7294 & 0.6943 & 89.3\% \\
-\rowcolor{rowalt}
-(126/150 & sSFCM ($m>1$) & 38 & 14.9 & 0.3212 & \textbf{0.7520} & \textbf{0.7151} & \textbf{90.5\%} \\
-điểm bị che) & sSFCM ($m=1$) & 14 & 3.6 & 0.3181 & 0.7195 & 0.6844 & 88.9\% \\
-\rowcolor{rowalt}
- & eSFCM ($\lambda=1.0$) & 36 & 6.4 & 0.3534 & 0.7373 & 0.7027 & 89.7\% \\
- & sSMC-FCM ($M'=8$) & 37 & 144.5 & 0.4836 & 0.7354 & 0.6993 & 89.7\% \\
+\multicolumn{7}{l}{\textit{\color{accent} (A) Khởi tạo tâm ngẫu nhiên cùng seed cho cả 5 thuật toán (30 seeds)}} \\
 \midrule
-Wine (Z-score) & FCM ($m=2$) & 23 & 6.9 & 0.2849 & 0.8975 & 0.8725 & 96.6\% \\
+Iris & FCM ($m=2$) & $0.5495 \pm 0.0000$ & $0.7285 \pm 0.0240$ & $0.6935 \pm 0.0228$ & $89.3\% \pm 1.2\%$ & $\mathbf{0.7294 \pm 0.0000}$ \\
 \rowcolor{rowalt}
-(151/178 & sSFCM ($m>1$) & 23 & 8.5 & 0.1889 & \textbf{0.9187} & \textbf{0.8974} & \textbf{97.4\%} \\
-điểm bị che) & sSFCM ($m=1$) & 3 & 1.1 & 0.1889 & \textbf{0.9187} & \textbf{0.8974} & \textbf{97.4\%} \\
+(126/150) & sSFCM ($m>1$) & $0.3688 \pm 0.1146$ & $0.7330 \pm 0.0270$ & $0.6979 \pm 0.0260$ & $89.5\% \pm 1.3\%$ & $0.5573 \pm 0.1387$ \\
+ & sSFCM ($m=1$) & $0.3724 \pm 0.1059$ & $0.6819 \pm 0.1035$ & $0.6595 \pm 0.0742$ & $83.9\% \pm 12.9\%$ & $0.5306 \pm 0.1376$ \\
 \rowcolor{rowalt}
- & eSFCM ($\lambda=0.2$) & 97 & 24.9 & 0.1847 & 0.8244 & 0.7905 & 94.0\% \\
- & sSMC-FCM ($M'=8$) & 23 & 108.9 & 0.1889 & \textbf{0.9187} & \textbf{0.8974} & \textbf{97.4\%} \\
+ & eSFCM ($\lambda=1.0$) & $0.3965 \pm 0.0973$ & $\mathbf{0.7447 \pm 0.0344}$ & $\mathbf{0.7094 \pm 0.0336}$ & $\mathbf{90.1\% \pm 1.6\%}$ & $0.6067 \pm 0.1245$ \\
+ & sSMC-FCM ($M'=8$) & $0.4822 \pm 0.0415$ & $0.7351 \pm 0.0261$ & $0.7000 \pm 0.0252$ & $89.6\% \pm 1.3\%$ & $0.6778 \pm 0.0647$ \\
+\midrule
+Wine (Z) & FCM ($m=2$) & $0.2849 \pm 0.0000$ & $\mathbf{0.8953 \pm 0.0146}$ & $\mathbf{0.8699 \pm 0.0171}$ & $\mathbf{96.6\% \pm 0.5\%}$ & $\mathbf{0.8975 \pm 0.0000}$ \\
+\rowcolor{rowalt}
+(151/178) & sSFCM ($m>1$) & $0.1938 \pm 0.0429$ & $0.8883 \pm 0.0171$ & $0.8618 \pm 0.0198$ & $96.3\% \pm 0.6\%$ & $0.6534 \pm 0.1176$ \\
+ & sSFCM ($m=1$) & $0.1932 \pm 0.0467$ & $0.8666 \pm 0.1012$ & $0.8433 \pm 0.0832$ & $94.7\% \pm 8.0\%$ & $0.6451 \pm 0.1392$ \\
+\rowcolor{rowalt}
+ & eSFCM ($\lambda=0.2$) & $0.2227 \pm 0.0536$ & $0.8267 \pm 0.0739$ & $0.7966 \pm 0.0775$ & $94.0\% \pm 2.8\%$ & $0.7026 \pm 0.1826$ \\
+ & sSMC-FCM ($M'=8$) & $0.1938 \pm 0.0427$ & $0.8877 \pm 0.0178$ & $0.8612 \pm 0.0205$ & $96.3\% \pm 0.6\%$ & $0.6528 \pm 0.1147$ \\
+\midrule
+\multicolumn{7}{l}{\textit{\color{accent} (B) Khởi tạo tâm căn chỉnh từ trung bình điểm đã tiết lộ mỗi lớp (30 seeds, tránh Label Switching)}} \\
+\midrule
+Iris & FCM ($m=2$) & $0.5495 \pm 0.0000$ & $0.7285 \pm 0.0240$ & $0.6935 \pm 0.0228$ & $89.3\% \pm 1.2\%$ & $0.7294 \pm 0.0000$ \\
+\rowcolor{rowalt}
+(126/150) & sSFCM ($m>1$) & $0.5366 \pm 0.0072$ & $0.7330 \pm 0.0270$ & $0.6979 \pm 0.0260$ & $89.5\% \pm 1.3\%$ & $0.7690 \pm 0.0243$ \\
+ & sSFCM ($m=1$) & $0.5384 \pm 0.0073$ & $0.7198 \pm 0.0221$ & $0.6857 \pm 0.0209$ & $88.8\% \pm 1.1\%$ & $0.7569 \pm 0.0201$ \\
+\rowcolor{rowalt}
+ & eSFCM ($\lambda=1.0$) & $0.5299 \pm 0.0071$ & $\mathbf{0.7397 \pm 0.0303}$ & $\mathbf{0.7035 \pm 0.0295}$ & $\mathbf{89.9\% \pm 1.4\%}$ & $\mathbf{0.7753 \pm 0.0272}$ \\
+ & sSMC-FCM ($M'=8$) & $0.5368 \pm 0.0072$ & $0.7340 \pm 0.0256$ & $0.6988 \pm 0.0246$ & $89.6\% \pm 1.2\%$ & $0.7699 \pm 0.0231$ \\
+\midrule
+Wine (Z) & FCM ($m=2$) & $0.2849 \pm 0.0000$ & $\mathbf{0.8953 \pm 0.0146}$ & $\mathbf{0.8699 \pm 0.0171}$ & $\mathbf{96.6\% \pm 0.5\%}$ & $0.8975 \pm 0.0000$ \\
+\rowcolor{rowalt}
+(151/178) & sSFCM ($m>1$) & $0.2843 \pm 0.0011$ & $0.8883 \pm 0.0171$ & $0.8618 \pm 0.0198$ & $96.3\% \pm 0.6\%$ & $0.9048 \pm 0.0147$ \\
+ & sSFCM ($m=1$) & $0.2843 \pm 0.0011$ & $0.8934 \pm 0.0216$ & $0.8678 \pm 0.0250$ & $96.5\% \pm 0.7\%$ & $\mathbf{0.9091 \pm 0.0185}$ \\
+\rowcolor{rowalt}
+ & eSFCM ($\lambda=0.2$) & $0.2843 \pm 0.0012$ & $0.8927 \pm 0.0156$ & $0.8668 \pm 0.0182$ & $96.5\% \pm 0.5\%$ & $0.9085 \pm 0.0134$ \\
+ & sSMC-FCM ($M'=8$) & $0.2840 \pm 0.0011$ & $0.8800 \pm 0.0212$ & $0.8524 \pm 0.0242$ & $96.0\% \pm 0.7\%$ & $0.8977 \pm 0.0182$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \noindent\textbf{Nhận xét thực nghiệm:}
 \begin{itemize}
-  \item Trên tập điểm bị che nhãn (chưa giám sát), việc tiết lộ chỉ $15\%$ nhãn phân tầng giúp sSFCM ($m>1$) cải thiện rõ rệt so với FCM không giám sát trên cả hai bộ dữ liệu: ARI chưa giám sát tăng $0.7294 \to 0.7520$ ($89.3\% \to 90.5\%$) trên Iris và $0.8975 \to 0.9187$ ($96.6\% \to 97.4\%$) trên Wine.
-  \item Kết quả cũng minh họa rõ hiện tượng \emph{Label Switching} khi khởi tạo tâm hoàn toàn ngẫu nhiên không căn chỉnh chỉ số cụm với nhãn giám sát (khiến Silhouette và ARI toàn bộ giảm dù tập chưa giám sát tăng). Trên phần mềm, người dùng có thể khắc phục trực tiếp bằng cách chọn \emph{Khởi tạo $\to$ Tự nhập bảng tâm} để đặt đúng tâm tương ứng từng cụm.
+  \item \textbf{Trên tập bị che nhãn của Iris:} Các biến thể bán giám sát (sSFCM $m>1$, sSMC-FCM, eSFCM) cải thiện nhẹ giá trị trung bình so với FCM (ARI chưa GS tăng từ $0.7285 \pm 0.0240$ lên $0.7330\text{--}0.7447$), tuy nhiên mức chênh lệch nhỏ hơn một độ lệch chuẩn do cấu trúc 3 cụm của Iris vốn khá cầu.
+  \item \textbf{Trên tập bị che nhãn của Wine (Z-score):} Do các cụm sau chuẩn hóa đã tách biệt hình học tốt nên FCM không giám sát vốn đạt rất cao (ARI chưa GS $= 0.8953 \pm 0.0146$), việc bổ sung $15\%$ giám sát không cải thiện thêm trên tập bị che nhãn ($0.8800\text{--}0.8934$). Điều này củng cố nhận định cốt lõi: phân cụm mờ bán giám sát phát huy ưu thế rõ rệt nhất khi dữ liệu có xung đột giữa khoảng cách Euclid và ngữ nghĩa (như bộ 20 điểm dị hướng ở Mục~5).
+  \item \textbf{Vai trò quyết định của căn chỉnh tâm khởi tạo:} Ở kịch bản (A) khởi tạo ngẫu nhiên, hiện tượng Label Switching làm ARI toàn bộ của các thuật toán bán giám sát tụt xuống $0.53\text{--}0.70$ với độ lệch chuẩn lớn. Khi chuyển sang kịch bản (B) khởi tạo tâm từ trung bình các điểm đã tiết lộ theo lớp, Label Switching bị triệt tiêu hoàn toàn: ARI toàn bộ tăng ổn định lên $0.76\text{--}0.78$ (Iris) và $0.90\text{--}0.91$ (Wine), đồng thời chỉ số Silhouette phục hồi sát FCM. Trên phần mềm, người dùng có thể áp dụng trực tiếp bằng chế độ \emph{Khởi tạo $\to$ Tự nhập bảng tâm}.
 \end{itemize}
 
 % =========================================================================
@@ -636,7 +665,7 @@ Wine (Z-score) & FCM ($m=2$) & 23 & 6.9 & 0.2849 & 0.8975 & 0.8725 & 96.6\% \\
 \section{Kết luận}
 
 \begin{academicsummary}
-\small\textbf{\color{primary}Kết luận:} Đồ án đã hoàn thiện cả hai trụ cột: (1) lõi khoa học chuẩn xác tái hiện và kiểm chứng độc lập 5 thuật toán phân cụm mờ/mờ bán giám sát (Endo et al., 2009; Khang et al., 2021) cùng 7 nhóm chỉ số đánh giá (Vendramin et al., 2010), và (2) sản phẩm phần mềm hoàn chỉnh cho người dùng cuối chạy offline 1-click, hỗ trợ nạp đa định dạng file (CSV/Excel/TSV/JSON), dữ liệu mẫu có nhãn đầy đặn (Iris, Wine, Tổng hợp), cơ chế che nhãn (Blur), điền trực tiếp ma trận độ thuộc $N \times C$, chiếu PCA 2D, hậu kiểm nhãn thật và xuất ZIP tái lập. Toàn bộ 152 kiểm thử tự động PASS xuyên suốt từ công thức lõi đến giao diện tương tác.
+\small\textbf{\color{primary}Kết luận:} Đồ án đã hoàn thiện cả hai trụ cột: (1) lõi khoa học tái hiện và kiểm chứng độc lập 5 thuật toán phân cụm mờ/mờ bán giám sát (Endo et al., 2009; Khang et al., 2021) cùng 7 nhóm chỉ số đánh giá (Vendramin et al., 2010), khớp sát các bảng công bố (đồng thời ghi nhận minh bạch sai khác thang đo $\lambda$ ở eSFCM Table IV--V và hai sai khác làm tròn nhỏ ở Mục~4, không ép khớp số liệu), và (2) sản phẩm phần mềm hoàn chỉnh cho người dùng cuối chạy offline 1-click, hỗ trợ nạp đa định dạng file (CSV/Excel/TSV/JSON), dữ liệu mẫu có nhãn (Iris, Wine, Tổng hợp), cơ chế che nhãn (Blur), điền trực tiếp ma trận độ thuộc $N \times C$, chiếu PCA 2D, hậu kiểm nhãn thật và xuất ZIP tái lập. Thực nghiệm 30 seed khẳng định học mờ bán giám sát đặc biệt hữu ích khi cấu trúc hình học mâu thuẫn với ngữ nghĩa và đòi hỏi căn chỉnh tâm khởi tạo theo tập giám sát để tránh Label Switching. Toàn bộ 152 kiểm thử tự động PASS xuyên suốt từ công thức lõi đến giao diện tương tác.
 \end{academicsummary}
 
 \section{Tài liệu tham khảo}
