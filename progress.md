@@ -21,6 +21,12 @@
 
 ## Nhật ký Phiên
 
+### Phiên 040
+
+- REL-001 INIT ngày 20/12/2026. Merge và dọn main, WIP = 1. main af8f4e3 và feat/interactive-clustering-app 784d29a sạch, chênh 0/16, Python 3.13.9 và Streamlit 1.51.0, JSON hợp lệ.
+- Phạm vi README.md, kế hoạch UI hoàn tất, app.py, src/ui.py, src/experiments.py. Giữ nguyên thuật toán, tài liệu nguồn, ảnh TeX và lịch sử. Nghiệm thu bằng git merge-base --is-ancestor, python -m pytest -q, git diff --check và git ls-remote origin main.
+
+
 ### Phiên 039
 
 - EXE và COMMIT df3e714 sạch. python -m pytest -p no:cacheprovider -o addopts= -q với basetemp riêng đạt 155/155. Chrome xác nhận hướng dẫn trên cổng 8501, git diff --check sạch. Dừng tại APP-007.

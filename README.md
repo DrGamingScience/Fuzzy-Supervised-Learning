@@ -154,7 +154,7 @@ print(result.membership[8])  # ID 9: khoảng [0.604491, 0.395509]
 ```
 
 Hoặc thay đường dẫn venv bằng `python` của môi trường đang dùng.
-Đã chạy **139 tests PASS**: công thức/bảng nguồn, tối ưu độc lập SLSQP, KKT,
+Bộ kiểm thử bao gồm công thức và bảng nguồn, tối ưu độc lập SLSQP, KKT,
 baseline, biên số học, mọi snapshot, đối chiếu metrics với sklearn/đếm tay,
 đọc lại ZIP/CSV/JSON, AppTest luồng demo và server localhost khởi động/dừng.
 Không coi smoke dependency hoặc tính thử nghiên cứu là test thuật toán.
@@ -165,6 +165,7 @@ trực quan mọi trình duyệt. Quy trình/checkpoint: [progress.md](progress.
 ## Cấu trúc và tài liệu nguồn
 
 - `src/data.py`: tọa độ, nhóm tham chiếu riêng, preset và tâm demo.
+- `src/datasets.py` nạp tệp, tạo dữ liệu mẫu, chuẩn hóa và che nhãn.
 - `src/algorithms.py`: Config/validation, 5 thuật toán, snapshot và dừng.
 - `src/metrics.py`: năm metrics hình học, ARI/Jaccard, báo cáo hai phạm vi.
 - `src/experiments.py`: bảng chỉ dẫn, điều phối cùng điều kiện, xuất ZIP.
@@ -178,7 +179,3 @@ trực quan mọi trình duyệt. Quy trình/checkpoint: [progress.md](progress.
 - Vendramin, Campello, Hruschka, *Relative Clustering Validity Criteria:
   A Comparative Overview* (2010):
   [PDF gốc](<docs/Relative Clustering Validity Criteria A Comparative Overview 2010.pdf>), metrics mục 2.
-
-Phạm vi đã giao: hết DOC-002, dừng trước `LATER-001`. Notebook thuyết trình,
-CSV/dữ liệu lớn, benchmark nhiều seed, chọn M′ theo alpha và metrics mở rộng
-vẫn để phase sau; đây chưa phải tái hiện toàn bộ 40 tiêu chí/nghiên cứu metrics.

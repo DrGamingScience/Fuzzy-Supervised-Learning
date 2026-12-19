@@ -281,7 +281,7 @@ def render_truth_comparison(
     result = experiment.results[name]
     supervised = supervision_mask(name, len(experiment.X), experiment.B, experiment.targets)
     unsupervised = ~supervised
-    aligned, mapping, acc_all = align_predicted_labels(experiment.reference, result.labels)
+    aligned, _, acc_all = align_predicted_labels(experiment.reference, result.labels)
     correct = aligned == experiment.reference
     acc_unsup = float(correct[unsupervised].mean()) if unsupervised.any() else None
 

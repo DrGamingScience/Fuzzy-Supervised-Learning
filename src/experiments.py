@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
 
-from src.algorithms import Config, Result, fit, validate_inputs
+from src.algorithms import Result, fit, validate_inputs
 from src.metrics import metric_report, supervision_mask
 
 

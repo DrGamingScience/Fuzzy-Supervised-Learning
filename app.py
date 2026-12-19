@@ -143,11 +143,11 @@ elif data_source == 'synthetic':
     try:
         bundle = load_builtin_dataset(
             'synthetic',
-            n_samples=int(st.session_state['synth_n']),
-            n_features=int(st.session_state['synth_d']),
-            n_clusters=int(st.session_state['synth_c']),
-            cluster_std=float(st.session_state['synth_std']),
-            seed=int(st.session_state['synth_seed']),
+            n_samples=int(synth_n),
+            n_features=int(synth_d),
+            n_clusters=int(synth_c),
+            cluster_std=float(synth_std),
+            seed=int(synth_seed),
         )
     except ValueError as exc:
         dataset_error = str(exc)
