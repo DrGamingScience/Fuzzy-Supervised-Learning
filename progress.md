@@ -9,10 +9,22 @@
   - `APP-002` (`a06f5e3`): ma trận giám sát `N × C` (`supervision_from_matrix`), bảng tâm tùy chỉnh, gióng nhãn Hungarian hậu kiểm, an toàn `reference=None` — `tests/test_supervision_matrix.py` PASS.
   - `APP-003` (`54bc253`): ứng dụng người dùng cuối `app.py` + `src/ui.py` (PCA 2D cho `D > 2`, che nhãn Blur, điền trực tiếp ma trận `U/B`, hậu kiểm nhãn thật, `run_app.bat`) — 152/152 tests PASS.
   - `APP-004` (`b733b20`): sửa cảnh báo widget `n_clusters` và chụp kiểm chứng 5 ảnh giao diện thật (`reports/assets/app_01..05*.png`) bằng Chrome CDP.
-  - `DOC-003` (phiên hiện tại): cập nhật báo cáo sản phẩm phần mềm XeLaTeX + PDF kèm 5 ảnh giao diện, hướng dẫn 4 bước, bảng thực nghiệm che nhãn Iris & Wine, và cập nhật `README.md`.
-- Kiểm thử: 152/152 tests PASS (`tests/test_algorithms.py` .. `tests/test_interactive_app.py`; giữ nguyên 100% kiểm thử cũ). Không tự push.
+  - `DOC-003` (`cffba92`) & `APP-005` (`5cca5ea`): cập nhật báo cáo sản phẩm phần mềm XeLaTeX + PDF kèm 6 ảnh giao diện (bao gồm biểu đồ cột nhóm metrics), hướng dẫn 4 bước, bảng thực nghiệm che nhãn Iris & Wine.
+  - `DOC-004` (phiên 034): chỉnh sửa báo cáo final theo góp ý GV TDKhang (bổ sung chi tiết tính $U_{ij}$ phương pháp + cài đặt + thủ tục code `src/algorithms.py` tại Mục 2.2) và chuyển toàn bộ giao diện báo cáo sang phong cách học thuật tối giản, bỏ khung màu đậm.
+- Kiểm thử: 152/152 tests PASS; XeLaTeX biên dịch sạch 2 pass ra 14 trang PDF, 0 cảnh báo. Không tự push.
 
 ## Nhật ký Phiên
+
+### Phiên 034
+
+- Ngày: 2026-12-19T20:05:00+07:00 (Asia/Saigon).
+- Mục tiêu: `DOC-004` — chỉnh sửa báo cáo (`reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex` và `.pdf`) trên nhánh `feat/interactive-clustering-app` theo nhận xét của GV TDKhang (làm rõ bước tính $U_{ij}$ cả phương pháp lẫn cài đặt kèm thủ tục code ngắn gọn tại Phần 2, Mục 2.2) và đổi phong cách trình bày sang kiểu học thuật chuyên nghiệp, tiết chế màu sắc, bỏ khung màu đậm.
+- Scope/files: `reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex`, `reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf`, 5 ảnh gốc tách từ PDF để biên dịch độc lập (`reports/assets/p1_img1_960x1440.png`, `p5_img1_2250x1380.png`, `p6_img1_2280x1080.png`, `p6_img2_2250x1290.png`, `p7_img1_2160x1200.png`), `progress.md`. Không sửa mã nguồn `src/` hay `app.py`.
+- Đã thực hiện:
+  - Bổ sung chi tiết Mục 2.2 (sSMC-FCM, Khang et al. 2021): trình bày rõ bài toán Lagrange, điều kiện KKT cho điểm chưa giám sát [Công thức (15)] và điểm giám sát [Công thức (16)], quy trình 4 bước giải hệ phi tuyến [Công thức (17)–(20), Mệnh đề 1], phép biến đổi tương đương sang $q = u_{ik}$ và tọa độ logit $z$ để giải ổn định bằng `scipy.optimize.brentq`, kèm Thủ tục 1 trích gọn `_ssmc_row` và nhánh gọi trong `update_membership` từ `src/algorithms.py`.
+  - Đổi toàn bộ thiết kế sang phong cách học thuật đơn sắc tối giản (`ink`/`charcoal`/`muted`/`headbg`): bỏ hoàn toàn `tcolorbox` khung xanh đậm ở công thức và tóm tắt; dùng bảng chuẩn `booktabs` nền tiêu đề xám nhạt chữ đậm đen; bỏ tiêu đề xanh và dòng sọc xanh; chỉnh lại bảng bìa và phân trang (14 trang gọn gàng, không còn trang lẻ tài liệu tham khảo hay tiêu đề mồ côi).
+- Xác minh: biên dịch `xelatex` 2 pass PASS (exit 0, 0 cảnh báo, 14 trang PDF), kiểm tra trực quan toàn bộ 14 trang PDF và `git diff --check` PASS.
+- Bước tiếp theo: người dùng rà soát PDF final; nếu đồng ý thì `git push origin feat/interactive-clustering-app` và gửi thầy kèm demo chương trình.
 
 ### Phiên 033
 
