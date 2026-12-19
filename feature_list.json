@@ -914,6 +914,30 @@
       "completion_commit": "657dc256c75d8bc362cd9f41f3f39529423c4f70",
       "completed_at": "2026-12-20T00:06:03+07:00",
       "sequence": 30
+    },
+    {
+      "id": "APP-007",
+      "phase": "Project 1",
+      "title": "Hướng dẫn giám sát thủ công",
+      "status": "verified",
+      "passes": true,
+      "depends_on": [
+        "APP-006"
+      ],
+      "files": [
+        "app.py",
+        "docs/HUONG_DAN_SU_DUNG_VA_DEMO.md",
+        "tests/test_navigation.py"
+      ],
+      "acceptance_criteria": [
+        "Chỉ rõ cách đặt B từng điểm, nhiều cụm và M′, ví dụ ID 9 với B=0.75"
+      ],
+      "evidence": [
+        "155 tests đạt, Chrome kiểm tra Giám sát và Hướng dẫn"
+      ],
+      "completion_commit": "df3e7142a9b87135e9727ec2565f79a04c32ac3e",
+      "completed_at": "2026-12-20T00:12:47+07:00",
+      "sequence": 31
     }
   ],
   "phases": [
@@ -956,7 +980,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_DOC-005",
+  "workflow_state": "verified_through_APP-007",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -995,6 +1019,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "Project 1 APP-006 → DOC-005, WIP = 1"
+    "authorized_scope": "Project 1 APP-007, WIP = 1"
   }
 }
