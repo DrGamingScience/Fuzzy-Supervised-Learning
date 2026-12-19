@@ -21,6 +21,7 @@
 \usepackage{float}
 \usepackage{tikz}
 \usepackage{tcolorbox}
+\tcbuselibrary{skins}
 \usepackage{fancyvrb}
 \usepackage[hidelinks]{hyperref}
 
@@ -34,6 +35,7 @@
 \definecolor{rowalt}{HTML}{F7FAFC}     % Whisper-light zebra tint for dense numeric tables
 \definecolor{softbg}{HTML}{F4F8FB}     % Soft editorial tint for abstract / conclusion
 \definecolor{codebg}{HTML}{F8FAFC}     % Clean light background for procedure code
+\definecolor{mathbg}{HTML}{FAFBFD}     % Ultra-light surface for formula declaration cards
 
 \color{ink}
 
@@ -64,6 +66,25 @@
   arc=0pt, outer arc=0pt,
   left=9pt, right=8pt, top=6pt, bottom=6pt,
   before skip=4pt, after skip=6pt
+}
+
+% --- Quiet Academic Formula Card (Hairline Border + Muted Left Accent, No Dark Banner) ---
+\newtcolorbox{formulacard}[1]{
+  enhanced,
+  colback=mathbg,
+  colframe=rulegray,
+  boxrule=0.45pt,
+  borderline west={1.8pt}{0pt}{accent},
+  arc=1.5pt, outer arc=1.5pt,
+  left=8pt, right=8pt, top=4pt, bottom=4pt,
+  before skip=4pt, after skip=5pt,
+  colbacktitle=headbg,
+  coltitle=primary,
+  fonttitle=\small\bfseries,
+  titlerule=0.35pt,
+  toptitle=3pt, bottomtitle=3pt,
+  before upper={\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}},
+  title={#1}
 }
 
 % --- Academic Algorithm / Procedure Block (Open Top & Bottom Rules, No Side Box) ---
@@ -211,7 +232,9 @@ Cả hai bài báo đều giải bài toán tối ưu xen kẽ (\emph{Alternatin
 \subsection{Bài báo 1 (Nền tảng): Endo et al. (2009) --- Cận dưới độ thuộc \texorpdfstring{$B$}{B}}
 \textbf{Ý tưởng chính:} Endo và cộng sự đưa thông tin bán giám sát qua ma trận tiên nghiệm $B = (b_{ik})$ với $b_{ik} \in [0, 1]$ và $\sum_{k=1}^C b_{ik} \le 1$. Ràng buộc $u_{ik} \ge b_{ik}$ đảm bảo điểm giám sát giữ ít nhất mức độ thuộc $b_{ik}$; phần còn lại $r_i = 1 - \sum_{j=1}^C b_{ij}$ (\emph{phần dư}) được phân phối lại cho các cụm theo 3 biến thể khác nhau:
 
-\begin{enumerate}
+\begin{formulacard}{Hệ công thức 1 --- Endo et al. (2009): sSFCM ($m>1$), sSFCM ($m=1$) và eSFCM}
+\small
+\begin{enumerate}[leftmargin=1.3em, itemsep=3pt, topsep=1pt]
   \item \textbf{sSFCM ($m > 1$)} [Công thức (4), (6)] --- \emph{chia phần dư theo tỷ lệ FCM, trọng số tâm $|u_{ik}-b_{ik}|^m$:}
   \begin{equation}
   J_{\text{sS}} = \sum_{i=1}^{N}\sum_{k=1}^{C} |u_{ik} - b_{ik}|^m d_{ik}^2, \quad
@@ -232,6 +255,7 @@ Cả hai bài báo đều giải bài toán tối ưu xen kẽ (\emph{Alternatin
   v_k = \frac{\sum_{i=1}^{N} u_{ik} x_i}{\sum_{i=1}^{N} u_{ik}}.
   \end{align}
 \end{enumerate}
+\end{formulacard}
 
 \noindent\textbf{Kỹ thuật ổn định số học trong \texttt{src/algorithms.py}:}
 \begin{itemize}
@@ -241,67 +265,63 @@ Cả hai bài báo đều giải bài toán tối ưu xen kẽ (\emph{Alternatin
 
 \subsection{Bài báo 2 (Cải tiến): Khang, Tran, Fowler (2021) --- sSMC-FCM đa hệ số \texorpdfstring{$M'$}{M'}}
 \textbf{Ý tưởng chính và Hàm mục tiêu:} Hạn chế của Endo (2009) là người dùng phải tự ước lượng giá trị số học cụ thể cho ma trận cận dưới $B$. Thầy Trần Đình Khang và cộng sự (Khang et al., 2021) đề xuất cách tiếp cận trực quan hơn: với tập giám sát $Y \subset \{1,\dots,N\}\times\{1,\dots,C\}$, người dùng chỉ cần chỉ định cụm đích $k$ cho mỗi điểm giám sát $i$. Thuật toán gán hệ số mờ hóa lớn hơn $M' \ge M > 1$ tại đúng ô $(i, k)$ và giữ hệ số chuẩn $M$ ở mọi ô còn lại:
+\begin{formulacard}{Hệ công thức 2 --- Khang et al. (2021): Hệ số mờ hóa $m_{ij}$, Hàm mục tiêu và Cập nhật tâm sSMC-FCM}
+\small
 \begin{equation}
-m_{ij} = \begin{cases} M', & \text{nếu } (i, j) \in Y \text{ (tức } j = k \text{ là cụm đích của điểm giám sát } i\text{)}, \\ M, & \text{trong mọi trường hợp còn lại.} \end{cases}
+m_{ij} = \begin{cases} M', & \text{nếu } (i, j) \in Y \text{ (tức } j = k \text{ là cụm đích của điểm giám sát } i\text{)}, \\ M, & \text{trong mọi trường hợp còn lại,} \end{cases}
 \end{equation}
-Hàm mục tiêu và công thức cập nhật tâm cụm thu được từ điều kiện dừng $\partial \mathcal{L}/\partial v_j = 0$ [Công thức (7), (10) trong Khang et al., 2021]:
 \begin{equation}
 J_{\text{sSMC}}(U, V) = \sum_{i=1}^{N}\sum_{j=1}^{C} u_{ij}^{m_{ij}} d_{ij}^2, \qquad
-v_j = \frac{\sum_{i=1}^{N} u_{ij}^{m_{ij}} x_i}{\sum_{i=1}^{N} u_{ij}^{m_{ij}}}.
+v_j = \frac{\sum_{i=1}^{N} u_{ij}^{m_{ij}} x_i}{\sum_{i=1}^{N} u_{ij}^{m_{ij}}} \qquad \text{[Công thức (7), (10)]}.
 \end{equation}
+\end{formulacard}
 Về trực giác, vì $u_{ik} \in (0, 1)$, số hạng $u_{ik}^{M'} d_{ik}^2$ nhỏ hơn $u_{ik}^{M} d_{ik}^2$ khi $M' > M$. Tuy nhiên, do ràng buộc tổng hàng $\sum_{j=1}^{C} u_{ij} = 1$, việc tăng hệ số mờ hóa tại cụm đích làm thay đổi cấu trúc hàm mục tiêu và hệ điều kiện tối ưu KKT, qua đó có thể làm tăng độ thuộc của điểm giám sát vào cụm đích; mức độ tác động cụ thể phụ thuộc vào phân bố khoảng cách $d_{ij}^2$ và các hệ số $(M, M')$.
 
 \subsubsection*{Phương pháp tính độ thuộc $U_{ij}$ (Lý thuyết tối ưu từ bài báo gốc)}
+{\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
 Xét hàm Lagrange cho bài toán tối ưu theo $U$ (giữ cố định tâm $V$):
 \begin{equation}
 \mathcal{L}(U, V, \lambda) = \sum_{i=1}^{N}\sum_{j=1}^{C} u_{ij}^{m_{ij}} d_{ij}^2 - \sum_{i=1}^{N} \lambda_i \Bigl(\sum_{j=1}^{C} u_{ij} - 1\Bigr).
 \end{equation}
-Điều kiện cần KKT $\frac{\partial \mathcal{L}}{\partial u_{ij}} = m_{ij} u_{ij}^{m_{ij}-1} d_{ij}^2 - \lambda_i = 0$ kết hợp ràng buộc $\sum_{j=1}^{C} u_{ij} = 1$ phân rã độc lập theo từng hàng $i \in \{1,\dots,N\}$. Trước hết, xét trường hợp suy biến $x_i$ trùng một hoặc nhiều tâm cụm ($\exists j: d_{ij}^2 = 0$): gán độ thuộc chia đều $1 / |\{l : d_{il}^2 = 0\}|$ cho các cụm trùng tâm và $0$ cho các cụm còn lại. Khi mọi $d_{ij}^2 > 0$, ta có hai trường hợp:
+Điều kiện cần KKT $\frac{\partial \mathcal{L}}{\partial u_{ij}} = m_{ij} u_{ij}^{m_{ij}-1} d_{ij}^2 - \lambda_i = 0$ kết hợp ràng buộc $\sum_{j=1}^{C} u_{ij} = 1$ phân rã độc lập theo từng hàng $i \in \{1,\dots,N\}$. Khi $x_i$ trùng một hoặc nhiều tâm cụm ($\exists j: d_{ij}^2 = 0$), gán độ thuộc chia đều $1 / |\{l : d_{il}^2 = 0\}|$ cho các cụm trùng tâm và $0$ cho các cụm còn lại. Khi mọi $d_{ij}^2 > 0$:
 
-\begin{itemize}
-  \item \textbf{Trường hợp 1 --- Điểm chưa giám sát $i$ (hoặc $M' = M$):} Mọi cụm trên hàng $i$ có cùng số mũ $m_{ij} = M$. Khử nhân tử Lagrange $\lambda_i$ trực tiếp cho nghiệm đóng giống FCM chuẩn [Công thức (15)]:
-  \begin{equation}
-  u_{ij} = \left(\sum_{l=1}^{C}\left(\frac{d_{ij}}{d_{il}}\right)^{\frac{2}{M-1}}\right)^{-1}, \qquad j = 1,\dots,C.
-  \end{equation}
+\noindent\textbf{Trường hợp 1 --- Điểm chưa giám sát $i$ (hoặc $M' = M$):} Mọi cụm trên hàng $i$ có cùng số mũ $m_{ij} = M$; khử $\lambda_i$ cho nghiệm đóng giống FCM chuẩn [Công thức (15)]:
+\begin{equation}
+u_{ij} = \left(\sum_{l=1}^{C}\left(\frac{d_{ij}}{d_{il}}\right)^{\frac{2}{M-1}}\right)^{-1}, \qquad j = 1,\dots,C.
+\end{equation}}
 
-  \item \textbf{Trường hợp 2 --- Điểm giám sát $i$ với cụm đích $k$ ($M' > M$):} Vì số mũ ở cụm $k$ khác với các cụm $j \neq k$, điều kiện dừng KKT dẫn đến hệ phương trình phi tuyến ghép cặp [Công thức (16)]:
-  \begin{equation}
-  \begin{cases}
-    M'\, u_{ik}^{M'-1} d_{ik}^2 = M\, u_{ij}^{M-1} d_{ij}^2 = \lambda_i, & \forall j \neq k, \\
-    \displaystyle\sum_{j=1}^{C} u_{ij} = 1.
-  \end{cases}
+\begin{formulacard}{Hệ công thức 3 --- Trường hợp 2: Điểm giám sát $i$ với cụm đích $k$ ($M' > M$) [Công thức (16)--(20)]}
+\small
+Điều kiện dừng KKT tạo thành hệ phương trình phi tuyến ghép cặp [Công thức (16)]:
+\begin{equation}\label{eq:ssmc_kkt}
+M'\, u_{ik}^{M'-1} d_{ik}^2 = M\, u_{ij}^{M-1} d_{ij}^2 = \lambda_i \quad (\forall j \neq k), \qquad
+\sum_{j=1}^{C} u_{ij} = 1.
+\end{equation}
+Thầy Trần Đình Khang và cộng sự [Công thức (17)--(20), Mệnh đề~1] giải chính xác hệ~\eqref{eq:ssmc_kkt} qua 4 bước:
+\begin{enumerate}[leftmargin=1.35em, itemsep=1.5pt, topsep=2pt]
+  \item \emph{Chuẩn hóa khoảng cách} theo khoảng cách nhỏ nhất trên hàng $i$: đặt $d_{\min} = \min_{1 \le j \le C} d_{ij}$ và $\tilde{d}_{ij} = d_{ij} / d_{\min}$ [Công thức (17)].
+  \item \emph{Tính biến phụ $\mu_{ij}$ cho mọi cụm không giám sát ($j \neq k$):} $\mu_{ij} = \bigl(M\, \tilde{d}_{ij}^2\bigr)^{-\frac{1}{M-1}}$ [Công thức (18)].
+  \item \emph{Giải phương trình một ẩn theo $\mu_{ik} > 0$:} đặt $S = \sum_{j \neq k} \mu_{ij}$, tìm $\mu_{ik}$ thỏa [Công thức (19)]:
+  \begin{equation}\label{eq:ssmc_mu}
+  \mu_{ik}\bigl(\mu_{ik} + S\bigr)^{\frac{M'-M}{M'-1}} = \left(\frac{1}{M'\, \tilde{d}_{ik}^2}\right)^{\frac{1}{M'-1}}.
   \end{equation}
-  Hệ (9) không có nghiệm biểu diễn đóng sơ cấp. Thầy Trần Đình Khang và cộng sự [Công thức (17)--(20), Mệnh đề~1] chứng minh có thể giải chính xác qua 4 bước:
-  \begin{enumerate}
-    \item \emph{Chuẩn hóa khoảng cách} theo khoảng cách nhỏ nhất trên hàng $i$: đặt $d_{\min} = \min_{1 \le j \le C} d_{ij}$ và $\tilde{d}_{ij} = d_{ij} / d_{\min}$ [Công thức (17)].
-    \item \emph{Tính biến phụ $\mu_{ij}$ cho mọi cụm không giám sát ($j \neq k$):}
-    \begin{equation}
-    \mu_{ij} = \left(\frac{1}{M\, \tilde{d}_{ij}^2}\right)^{\frac{1}{M-1}}, \qquad \forall j \neq k \qquad \text{[Công thức (18)]}.
-    \end{equation}
-    \item \emph{Giải phương trình một ẩn theo $\mu_{ik} > 0$:} đặt $S = \sum_{j \neq k} \mu_{ij}$, tìm $\mu_{ik}$ thỏa [Công thức (19)]:
-    \begin{equation}
-    \mu_{ik}\bigl(\mu_{ik} + S\bigr)^{\frac{M'-M}{M'-1}} = \left(\frac{1}{M'\, \tilde{d}_{ik}^2}\right)^{\frac{1}{M'-1}}.
-    \end{equation}
-    Do $S > 0$ và $b = \frac{M'-M}{M'-1} \in (0, 1)$, vế trái $g(\mu_{ik}) = \mu_{ik}(\mu_{ik}+S)^b$ có đạo hàm $g'(\mu_{ik}) = (\mu_{ik}+S)^{b-1}\bigl((1+b)\mu_{ik} + S\bigr) > 0$ với mọi $\mu_{ik} > 0$, đồng thời $g(0^+) = 0$ và $\lim_{\mu_{ik}\to+\infty} g(\mu_{ik}) = +\infty$, nên tồn tại duy nhất một nghiệm dương $\mu_{ik}$.
-    \item \emph{Chuẩn hóa tổng hàng về $1$:} thu ma trận độ thuộc $u_{ij} = \mu_{ij} / \sum_{l=1}^{C} \mu_{il}$ với mọi $j = 1,\dots,C$ [Công thức (20)].
-  \end{enumerate}
-\end{itemize}
+  Do $S > 0$ và $b = \frac{M'-M}{M'-1} \in (0, 1)$, vế trái $g(\mu_{ik}) = \mu_{ik}(\mu_{ik}+S)^b$ có đạo hàm $g'(\mu_{ik}) = (\mu_{ik}+S)^{b-1}\bigl((1+b)\mu_{ik} + S\bigr) > 0$ với mọi $\mu_{ik} > 0$, đồng thời $g(0^+) = 0$ và $\lim_{\mu_{ik}\to+\infty} g(\mu_{ik}) = +\infty$, nên tồn tại duy nhất một nghiệm dương $\mu_{ik}$.
+  \item \emph{Chuẩn hóa tổng hàng về $1$:} thu ma trận độ thuộc $u_{ij} = \mu_{ij} / \sum_{l=1}^{C} \mu_{il}$ với mọi $j = 1,\dots,C$ [Công thức (20)].
+\end{enumerate}
+\end{formulacard}
 
 \subsubsection*{Biến đổi tọa độ logit và Cài đặt số học ổn định trong \texttt{src/algorithms.py}}
-Nếu giải trực tiếp phương trình (11) theo biến không bị chặn $\mu_{ik} \in (0, +\infty)$ bằng cách dò tăng dần từ $0$, phép tính dễ gặp tràn số (\emph{overflow/underflow}) khi $M'$ lớn hoặc khi tỷ số khoảng cách giữa các cụm chênh lệch nhiều, đồng thời tốc độ hội tụ chậm ở độ chính xác cao. Để khắc phục mà vẫn bảo toàn chính xác nghiệm của hệ KKT (9)--(11), đồ án đổi biến sang chính độ thuộc cụm đích $q = u_{ik} = \frac{\mu_{ik}}{\mu_{ik}+S} \in (0,1)$. Từ $\mu_{ik} = S\frac{q}{1-q}$ và $\mu_{ik}+S = \frac{S}{1-q}$, thay vào (11) (lũy thừa $M'-1$ hai vế) thu được phương trình tương đương:
-\begin{equation}
-\frac{q^{M'-1}}{(1-q)^{M-1}} = \frac{1}{M'\,\tilde{d}_{ik}^2\,S^{M-1}}.
-\end{equation}
-Tiếp theo, thực hiện phép biến đổi logit $z = \log\bigl(\tfrac{q}{1-q}\bigr) \in \mathbb{R}$ (nên $\log q = -\operatorname{logaddexp}(0,-z)$ và $\log(1-q) = -\operatorname{logaddexp}(0,z)$), đồng thời tính toàn bộ $\log\mu_{ij}$ và $\log S = \operatorname{logsumexp}_{j\neq k}(\log\mu_{ij})$ trong miền logarit. Lấy logarit hai vế của (12) cho phương trình một ẩn trơn trên toàn $\mathbb{R}$:
-\begin{equation}
-f(z) = -(M'-1)\,\operatorname{logaddexp}(0, -z) + (M-1)\,\operatorname{logaddexp}(0, z) + \text{const} = 0,
-\end{equation}
-với $\text{const} = \log M' + \log\tilde{d}_{ik}^2 + (M-1)\log S$. Vì $f'(z) = (M'-1)(1-q) + (M-1)q > 0$, hàm $f(z)$ đơn điệu tăng chặt trên $\mathbb{R}$, cho phép lập khoảng chặn nghiệm $[-B_z, B_z]$ với $B_z = \frac{|\text{const}|}{\min(M-1, M'-1)} + 2$ và giải bằng phương pháp Brent (\texttt{scipy.optimize.brentq}, $\text{xtol}=10^{-12}$, $\text{maxiter}=200$). Sau khi hậu kiểm phần dư KKT $|f(z^*)|$, toàn bộ hàng $U_i$ được khôi phục trực tiếp qua hàm sigmoid $\operatorname{expit}(z) = (1 + e^{-z})^{-1}$:
-\begin{equation}
-u_{ik} = \operatorname{expit}(z^*), \qquad
-u_{ij} = \operatorname{expit}(-z^*)\cdot \exp(\log\mu_{ij} - \log S) \quad (\forall j \neq k),
-\end{equation}
-và chuẩn hóa lại $u_{i\cdot} / \sum_{l=1}^{C} u_{il}$. Thủ tục cài đặt rút gọn trực tiếp từ \texttt{src/algorithms.py} được trình bày trong Thủ tục~1.
+Nếu giải trực tiếp phương trình~\eqref{eq:ssmc_mu} theo biến không bị chặn $\mu_{ik} \in (0, +\infty)$ bằng cách dò tăng dần từ $0$, phép tính dễ gặp tràn số (\emph{overflow/underflow}) khi $M'$ lớn hoặc khi tỷ số khoảng cách giữa các cụm chênh lệch nhiều, đồng thời tốc độ hội tụ chậm ở độ chính xác cao. Để khắc phục mà vẫn bảo toàn chính xác nghiệm của hệ KKT~\eqref{eq:ssmc_kkt}--\eqref{eq:ssmc_mu}, đồ án đổi biến sang chính độ thuộc cụm đích $q = u_{ik} = \frac{\mu_{ik}}{\mu_{ik}+S} \in (0,1)$. Từ $\mu_{ik} = S\frac{q}{1-q}$ và $\mu_{ik}+S = \frac{S}{1-q}$, thay vào~\eqref{eq:ssmc_mu} (lũy thừa $M'-1$ hai vế) rồi chuyển sang tọa độ logit và tính toàn bộ $\log\mu_{ij}$, $\log S = \operatorname{logsumexp}_{j\neq k}(\log\mu_{ij})$ trong miền logarit:
+\begin{formulacard}{Hệ công thức 4 --- Biến đổi tọa độ logit và khôi phục hàng $U_i$ trong \texttt{src/algorithms.py}}
+\small
+Đặt $q = u_{ik} = \frac{\mu_{ik}}{\mu_{ik}+S} \in (0, 1)$ và tọa độ logit $z = \log\bigl(\tfrac{q}{1-q}\bigr) \in \mathbb{R}$, với $\text{const} = \log M' + \log\tilde{d}_{ik}^2 + (M-1)\log S$:
+\begin{align}
+\frac{q^{M'-1}}{(1-q)^{M-1}} &= \frac{1}{M'\,\tilde{d}_{ik}^2\,S^{M-1}}, \\
+f(z) &= -(M'-1)\,\operatorname{logaddexp}(0, -z) + (M-1)\,\operatorname{logaddexp}(0, z) + \text{const} = 0, \\
+u_{ik} &= \operatorname{expit}(z^*), \qquad u_{ij} = \operatorname{expit}(-z^*)\cdot \exp(\log\mu_{ij} - \log S) \quad (\forall j \neq k). \label{eq:ssmc_recover}
+\end{align}
+\end{formulacard}
+Vì $f'(z) = (M'-1)(1-q) + (M-1)q > 0$, hàm $f(z)$ đơn điệu tăng chặt trên $\mathbb{R}$, cho phép lập khoảng chặn nghiệm $[-B_z, B_z]$ với $B_z = \frac{|\text{const}|}{\min(M-1, M'-1)} + 2$ và giải bằng phương pháp Brent (\texttt{scipy.optimize.brentq}, $\text{xtol}=10^{-12}$, $\text{maxiter}=200$). Sau khi hậu kiểm phần dư KKT $|f(z^*)|$, hàng $U_i$ được khôi phục theo~\eqref{eq:ssmc_recover} và chuẩn hóa lại $u_{i\cdot} / \sum_{l=1}^{C} u_{il}$. Thủ tục cài đặt rút gọn trực tiếp từ \texttt{src/algorithms.py} được trình bày trong Thủ tục~1.
 
 \begin{procedureblock}
 \noindent{\small\textbf{\color{primary}Thủ tục 1:} Tính ma trận độ thuộc $U$ và cập nhật một hàng $U_i$ cho điểm giám sát trong sSMC-FCM (\texttt{src/algorithms.py}).}\vspace{-2pt}
