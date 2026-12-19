@@ -121,6 +121,12 @@ def render_metrics(experiment, name):
     )
     if experiment.reference is None:
         st.info('Dữ liệu hiện tại không có cột nhãn tham chiếu, nên chỉ tính 5 chỉ số hình học nội tại (ARI/Jaccard để N/A).')
+    with st.expander('Cách đọc các chỉ số'):
+        st.write('Silhouette, CH, Dunn và PBM càng lớn càng tốt khi đánh giá độ tách biệt '
+                 'và độ gọn của cụm. Davies–Bouldin càng nhỏ càng tốt.')
+        st.write('ARI đo mức đồng thuận với nhãn thật sau hiệu chỉnh ngẫu nhiên. '
+                 'Jaccard so sánh các cặp điểm cùng cụm. Cả hai đạt 1 khi khớp hoàn toàn '
+                 'trong trường hợp xác định.')
     rows = []
     for scope, metrics in experiment.reports[name].items():
         for metric, value in metrics.items():
@@ -185,6 +191,8 @@ def render_comparison(experiment, names):
         'Cùng dữ liệu gốc và tâm đầu. B và M′ không có quy đổi tương đương. '
         'Không xếp hạng bằng J giữa các thuật toán.'
     )
+    st.caption('FCM tính trên mọi điểm. Các thuật toán khác loại điểm có chỉ dẫn tương ứng '
+               'ở cột chưa giám sát. Chỉ so sánh trực tiếp khi tập đánh giá trùng nhau.')
     table = comparison_table(experiment)
     columns = [
         'algorithm', 'n_iter', 'elapsed_seconds', 'stop_reason',
@@ -338,6 +346,14 @@ def render_truth_comparison(
 def render_snapshot(experiment, names, revision, feature_names=None, label_names=None):
     name = st.selectbox('Kết quả đang xem', list(experiment.results), format_func=names.get, key='result_algorithm')
     result = experiment.results[name]
+    ari = experiment.reports[name]['all']['ari'].value
+    with st.container(border=True):
+        columns = st.columns(5)
+        columns[0].metric('Số điểm', len(experiment.X))
+        columns[1].metric('Số cụm', result.membership.shape[1])
+        columns[2].metric('Số vòng', result.n_iter)
+        columns[3].metric('ARI toàn bộ', '—' if ari is None else f'{ari:.4f}')
+        columns[4].metric('Trạng thái', 'Hội tụ' if result.stop_reason == 'epsilon' else 'Hết vòng')
     iteration = st.slider('Vòng lặp', 0, result.n_iter, value=result.n_iter, key=f'iteration_{revision}_{name}')
     snap = result.history[iteration]
     st.caption(

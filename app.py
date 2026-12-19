@@ -277,48 +277,49 @@ with st.sidebar:
         nc_kwargs['value'] = int(default_c)
     n_clusters = int(st.number_input('Số cụm C', **nc_kwargs))
 
-    m = 2.0
-    mp = 4.0
-    lam = 1.0
-    if compare or algorithm in ('fcm', 'ssfcm', 'ssmc'):
-        m = st.number_input('m / M', min_value=1.000001, value=2.0, step=0.1, key='m')
-    if algorithm == 'ssfcm1':
-        m = 1.0
-        st.caption('m = 1: phần dư vào cụm gần nhất; hòa chọn cụm ID nhỏ nhất.')
-    if compare or algorithm in ('ssfcm', 'ssfcm1', 'esfcm'):
-        levels = [0.0, 0.3, 0.6]
-        prior_lv = st.session_state.get('prior_level', 0.3)
-        st.selectbox(
-            'Preset B cho ID 9, 10 → cụm 1' if data_source == 'paper_20' else 'Mức B mặc định',
-            levels,
-            index=levels.index(prior_lv) if prior_lv in levels else 1,
-            key='level',
+    with st.expander('Thiết lập nâng cao'):
+        m = 2.0
+        mp = 4.0
+        lam = 1.0
+        if compare or algorithm in ('fcm', 'ssfcm', 'ssmc'):
+            m = st.number_input('m / M', min_value=1.000001, value=2.0, step=0.1, key='m')
+        if algorithm == 'ssfcm1':
+            m = 1.0
+            st.caption('m = 1: phần dư vào cụm gần nhất; hòa chọn cụm ID nhỏ nhất.')
+        if compare or algorithm in ('ssfcm', 'ssfcm1', 'esfcm'):
+            levels = [0.0, 0.3, 0.6]
+            prior_lv = st.session_state.get('prior_level', 0.3)
+            st.selectbox(
+                'Preset B cho ID 9, 10 → cụm 1' if data_source == 'paper_20' else 'Mức B mặc định',
+                levels,
+                index=levels.index(prior_lv) if prior_lv in levels else 1,
+                key='level',
+            )
+            st.caption('B là cận dưới độ thuộc; B = 0 nghĩa là không có chỉ dẫn ở ô đó.')
+        if compare or algorithm == 'esfcm':
+            lam = st.number_input('lambda', min_value=0.000001, value=1.0, step=0.1, key='lambda')
+        if compare or algorithm == 'ssmc':
+            def apply_mp_preset():
+                st.session_state['m_prime'] = float(st.session_state['m_prime_preset'])
+            st.selectbox('Preset M′', [4.0, 8.0], key='m_prime_preset', on_change=apply_mp_preset)
+            mp = st.number_input('M′ nhập tay', min_value=1.000001, value=4.0, step=1.0, key='m_prime')
+            st.caption('M′ ≥ M; M′ = M thu về FCM. M′ là số mũ ở ô được chỉ dẫn, khác B.')
+
+        epsilon = st.number_input('epsilon (dịch chuyển tâm)', min_value=1e-12, value=1e-7, format='%.8g', key='epsilon', help='Dừng khi mọi tâm dịch chuyển không quá ngưỡng này.')
+        max_iter = st.number_input('Giới hạn vòng', min_value=1, max_value=10000, value=500, key='max_iter')
+
+        can_use_demo_centers = (data_source == 'paper_20' and n_clusters == 2 and preprocess_method == 'none')
+        init_choices = (
+            ['Tâm demo cố định', 'Lấy mẫu theo seed', 'Tự nhập bảng tâm']
+            if can_use_demo_centers
+            else ['Lấy mẫu theo seed', 'Tự nhập bảng tâm']
         )
-        st.caption('B là cận dưới độ thuộc; B = 0 nghĩa là không có chỉ dẫn ở ô đó.')
-    if compare or algorithm == 'esfcm':
-        lam = st.number_input('lambda', min_value=0.000001, value=1.0, step=0.1, key='lambda')
-    if compare or algorithm == 'ssmc':
-        def apply_mp_preset():
-            st.session_state['m_prime'] = float(st.session_state['m_prime_preset'])
-        st.selectbox('Preset M′', [4.0, 8.0], key='m_prime_preset', on_change=apply_mp_preset)
-        mp = st.number_input('M′ nhập tay', min_value=1.000001, value=4.0, step=1.0, key='m_prime')
-        st.caption('M′ ≥ M; M′ = M thu về FCM. M′ là số mũ ở ô được chỉ dẫn, khác B.')
-
-    epsilon = st.number_input('epsilon (dịch chuyển tâm)', min_value=1e-12, value=1e-7, format='%.8g', key='epsilon')
-    max_iter = st.number_input('Giới hạn vòng', min_value=1, max_value=10000, value=500, key='max_iter')
-
-    can_use_demo_centers = (data_source == 'paper_20' and n_clusters == 2 and preprocess_method == 'none')
-    init_choices = (
-        ['Tâm demo cố định', 'Lấy mẫu theo seed', 'Tự nhập bảng tâm']
-        if can_use_demo_centers
-        else ['Lấy mẫu theo seed', 'Tự nhập bảng tâm']
-    )
-    init_mode = st.selectbox('Khởi tạo', init_choices, key='init_mode')
-    seed = st.number_input('Seed', min_value=0, max_value=2**32 - 1, value=42, key='seed')
-    if can_use_demo_centers:
-        st.caption('Tâm demo: (2.7, 5), (9.1, 5), do dự án chọn. Dừng khi max dịch chuyển Euclid của tâm ≤ epsilon.')
-    else:
-        st.caption('Dừng khi max dịch chuyển Euclid của tâm ≤ epsilon.')
+        init_mode = st.selectbox('Khởi tạo', init_choices, key='init_mode')
+        seed = st.number_input('Seed', min_value=0, max_value=2**32 - 1, value=42, key='seed', help='Cùng seed giúp lặp lại cách lấy mẫu.')
+        if can_use_demo_centers:
+            st.caption('Tâm demo: (2.7, 5), (9.1, 5), do dự án chọn. Dừng khi max dịch chuyển Euclid của tâm ≤ epsilon.')
+        else:
+            st.caption('Dừng khi max dịch chuyển Euclid của tâm ≤ epsilon.')
 
 # Đồng bộ kích thước ma trận giám sát nếu người dùng đổi số cụm C
 if (
@@ -362,10 +363,47 @@ st.caption(
     f'{PREPROCESSING_METHODS[preprocess_method]}'
 )
 
-# ---------------------------------------------------------------------------
-# PHẦN 1: Dữ liệu & Che nhãn (Blur)
-# ---------------------------------------------------------------------------
-with st.expander('1. Dữ liệu và nhóm tham chiếu (Che nhãn trước khi chạy)', expanded=(data_source != 'paper_20')):
+
+def load_demo():
+    # Đặt lại cấu hình trước khi Streamlit tạo widget ở lượt chạy kế tiếp.
+    st.session_state.update(
+        data_source='paper_20', preprocess_method='none', mode='Chạy một thuật toán',
+        algorithm='ssfcm', n_clusters=2, m=2.0, level=0.6, prior_level=0.6,
+        epsilon=1e-7, max_iter=500, init_mode='Tâm demo cố định',
+        active_dataset_identity=None, supervision_mode='Bảng danh sách gọn', start_demo=True,
+    )
+
+
+demo = st.session_state.pop('start_demo', False)
+opening_results = demo or st.session_state.get('run', False)
+# Streamlit 1.51 giữ tab cũ nếu chỉ đổi default. Tạo lại khối khi bấm chạy.
+if opening_results:
+    st.session_state['tab_offset'] = not st.session_state.get('tab_offset', False)
+host = st.container() if st.session_state.get('tab_offset', False) else st
+data_tab, supervision_tab, results_tab, compare_tab, guide_tab = host.tabs(
+    ['Dữ liệu', 'Giám sát', 'Kết quả', 'So sánh', 'Hướng dẫn'],
+    default='Kết quả' if opening_results else 'Dữ liệu',
+)
+with guide_tab:
+    st.subheader('Thử phân cụm 20 điểm')
+    st.write('Demo thay thiết lập hiện tại bằng sSFCM (m = 2), B = 0.6 cho điểm 9 và 10 vào cụm 1. '
+             'Tải ZIP trước nếu muốn giữ kết quả cũ.')
+    st.button('Chạy demo 20 điểm', key='demo', on_click=load_demo)
+    st.markdown('''
+**1. Chọn dữ liệu** ở thanh bên. Với file riêng, chọn các cột số làm đặc trưng.
+Tách cột nhãn nếu có. Dùng Z-score khi các đặc trưng khác đơn vị.
+
+**2. Chọn thuật toán.** FCM là mốc so sánh. Với sSFCM hoặc eSFCM, nhập cận dưới B
+trong Giám sát. Với sSMC-FCM, chọn cụm đích và đặt M′ trong Thiết lập nâng cao.
+
+**3. Chạy thuật toán** rồi xem Kết quả. Kéo thanh vòng lặp để xem tâm và độ thuộc U.
+Trong demo, U1 của điểm 9 và 10 xấp xỉ 0.6938. Chuyển sang FCM và chạy lại để thấy U1 giảm còn 0.1887.
+
+**4. So sánh và lưu.** Chọn So sánh cả năm ở thanh bên, chạy lại và mở So sánh.
+Tải ZIP ở cuối Kết quả để lưu bảng CSV và cấu hình JSON.
+''')
+
+with data_tab:
     data_table = pd.DataFrame(X, columns=list(bundle.feature_names))
     data_table.insert(0, 'ID điểm', range(1, n_samples + 1))
     current_B_preview = st.session_state['supervision_matrix_B']
@@ -435,166 +473,169 @@ with st.expander('1. Dữ liệu và nhóm tham chiếu (Che nhãn trước khi 
         'ID điểm/cụm hiển thị từ 1.'
     )
 
-# ---------------------------------------------------------------------------
-# PHẦN 2: Chỉ dẫn giám sát & Điền trước Membership Grade (Ma trận U/B)
-# ---------------------------------------------------------------------------
-st.subheader('2. Chỉ dẫn giám sát (Điền trước độ thuộc B / Cụm đích)')
-st.caption(
-    'B là ma trận cận dưới độ thuộc (N × C) cho sSFCM/eSFCM (mỗi ô ∈ [0, 1], tổng hàng ≤ 1); '
-    'sSMC-FCM dùng cụm đích và M′. FCM bỏ qua thông tin giám sát.'
-)
 
-# Công cụ tự động Che nhãn (Blur) & Tiết lộ một phần nhãn thật
-if reference is not None and data_source != 'paper_20':
-    with st.container(border=True):
-        st.markdown('**Che nhãn tự động (Label Masking / Blur) từ nhãn thật**')
-        mc1, mc2, mc3, mc4 = st.columns([1, 1.1, 1, 1.2])
-        reveal_pct = mc1.number_input(
-            'Tỷ lệ tiết lộ (%)', min_value=0, max_value=100, value=15, step=5, key='mask_reveal_pct'
-        )
-        mask_strategy = mc2.selectbox(
-            'Cách chọn điểm tiết lộ',
-            ['stratified', 'random'],
-            format_func=lambda s: 'Phân tầng đều theo lớp' if s == 'stratified' else 'Ngẫu nhiên',
-            key='mask_strategy',
-        )
-        mask_b_val = mc3.number_input(
-            'Giá trị B tiết lộ', min_value=0.0, max_value=1.0, value=0.6, step=0.1, key='mask_b_val'
-        )
-        if mc4.button('Áp dụng che nhãn', key='apply_label_mask', width='stretch'):
-            try:
-                B_masked, t_masked, rev_mask = mask_labels_for_supervision(
-                    reference,
-                    n_clusters=n_clusters,
-                    reveal_ratio=float(reveal_pct) / 100.0,
-                    membership_level=float(mask_b_val),
-                    seed=int(seed),
-                    strategy=mask_strategy,
-                )
-                _sync_supervision_state(B_masked, t_masked)
-                st.success(
-                    f'Đã tiết lộ {int(rev_mask.sum())}/{n_samples} điểm ({int(rev_mask.sum()) / n_samples * 100:.1f}%); '
-                    f'che nhãn {n_samples - int(rev_mask.sum())} điểm để thuật toán tự đoán.'
-                )
-            except ValueError as exc:
-                st.error(str(exc))
-
-ctrl1, ctrl2 = st.columns([2.2, 1])
-supervision_mode = ctrl1.radio(
-    'Kiểu chỉnh sửa giám sát',
-    ['Bảng danh sách gọn', 'Ma trận độ thuộc N × C (điền trực tiếp U/B)'],
-    horizontal=True,
-    key='supervision_mode',
-)
-reset = ctrl2.button('Khôi phục preset', key='reset_supervision', width='stretch')
-if reset:
-    if data_source == 'paper_20':
-        B_rst = np.zeros((n_samples, n_clusters), dtype=float)
-        B_rst[8:10, 0] = level
-        t_rst = np.full(n_samples, -1, dtype=int)
-        t_rst[8:10] = 0
-        _sync_supervision_state(B_rst, t_rst)
+with supervision_tab:
+    if not compare and algorithm == 'fcm':
+        st.info('FCM bỏ qua chỉ dẫn. Bạn có thể chuẩn bị nhãn cho lần so sánh hoặc chạy ngay.')
+    elif not compare and algorithm == 'ssmc':
+        st.info('Chọn cụm đích cho mỗi điểm. sSMC-FCM dùng M′ và bỏ qua giá trị B.')
     else:
-        _sync_supervision_state(
-            np.zeros((n_samples, n_clusters), dtype=float),
-            np.full(n_samples, -1, dtype=int),
-        )
-
-supervision_error = None
-B = np.zeros((n_samples, n_clusters), dtype=float)
-targets = np.full(n_samples, -1, dtype=int)
-
-if supervision_mode == 'Bảng danh sách gọn':
-    if 'supervision_rows' not in st.session_state:
-        st.session_state['supervision_rows'] = _default_supervision_rows(data_source, level)
-        st.session_state['editor_revision'] = st.session_state.get('editor_revision', 0) + 1
-    editor_key = f"supervision_editor_{st.session_state['editor_revision']}"
-    rows = st.data_editor(
-        st.session_state['supervision_rows'],
-        key=editor_key,
-        num_rows='dynamic',
-        hide_index=True,
-        width='stretch',
-        disabled=['membership'] if algorithm == 'ssmc' and not compare else [],
-        column_config={
-            'enabled': st.column_config.CheckboxColumn('Bật', default=True),
-            'point_id': st.column_config.NumberColumn('ID điểm', min_value=1, max_value=n_samples, step=1, required=True),
-            'target_cluster': st.column_config.NumberColumn('Cụm đích', min_value=1, max_value=n_clusters, step=1, required=True),
-            'membership': st.column_config.NumberColumn('B (độ thuộc)', min_value=0.0, max_value=1.0, step=0.1, required=True),
-        },
-    )
-    if compare or algorithm != 'fcm':
-        try:
-            B, targets = supervision_from_rows(
-                rows, n_samples, n_clusters, use_membership=(compare or algorithm != 'ssmc')
+        st.caption('Nhập cận dưới B, tổng mỗi hàng ≤ 1. U là kết quả sau khi chạy. '
+                   'Cụm đích chỉ dùng cho sSMC-FCM.')
+    # Công cụ tự động Che nhãn (Blur) & Tiết lộ một phần nhãn thật
+    if reference is not None and data_source != 'paper_20':
+        with st.container(border=True):
+            st.markdown('**Che nhãn tự động (Label Masking / Blur) từ nhãn thật**')
+            mc1, mc2, mc3, mc4 = st.columns([1, 1.1, 1, 1.2])
+            reveal_pct = mc1.number_input(
+                'Tỷ lệ tiết lộ (%)', min_value=0, max_value=100, value=15, step=5, key='mask_reveal_pct'
             )
-            st.session_state['supervision_matrix_B'] = B.copy()
-            st.session_state['supervision_matrix_targets'] = targets.copy()
-        except ValueError as exc:
-            supervision_error = str(exc)
-            st.error(supervision_error)
-else:
-    st.caption(
-        'Điền trực tiếp các ô membership grade B1..BC trước khi chạy (có thể điền nhiều cụm trên cùng 1 hàng miễn tổng hàng ≤ 1).'
-    )
-    fcol1, fcol2 = st.columns([1.4, 2.0])
-    matrix_filter = fcol1.selectbox(
-        'Hiển thị dòng trong ma trận',
-        ['Chỉ hiện điểm đang giám sát + chọn thêm', 'Hiện toàn bộ N điểm'],
-        index=1 if n_samples <= 40 else 0,
-        key='matrix_filter',
-    )
-    base_B = st.session_state.get('supervision_matrix_base_B', st.session_state['supervision_matrix_B'])
-    base_t = st.session_state.get('supervision_matrix_base_targets', st.session_state['supervision_matrix_targets'])
-    active_ids = [i + 1 for i in range(n_samples) if base_B[i].max() > 0 or base_t[i] >= 0]
-
-    if matrix_filter == 'Hiện toàn bộ N điểm':
-        shown_ids = list(range(1, n_samples + 1))
-    else:
-        extra_ids = fcol2.multiselect(
-            'Chọn thêm ID điểm cần điền độ thuộc',
-            list(range(1, n_samples + 1)),
-            default=active_ids[:15] if len(active_ids) > 15 else active_ids,
-            key='matrix_extra_ids',
-        )
-        shown_ids = sorted(set(active_ids) | set(extra_ids))
-        if not shown_ids:
-            shown_ids = list(range(1, min(11, n_samples + 1)))
-
-    matrix_df = matrix_frame_from_supervision(base_B, base_t, point_ids=shown_ids)
-    col_cfg = {
-        'ID điểm': st.column_config.NumberColumn('ID điểm', disabled=True),
-        'Cụm đích': st.column_config.NumberColumn('Cụm đích (sSMC)', min_value=1, max_value=n_clusters, step=1),
-    }
-    for k in range(n_clusters):
-        col_cfg[f'B{k + 1}'] = st.column_config.NumberColumn(
-            f'B{k + 1}', min_value=0.0, max_value=1.0, step=0.05, format='%.4f'
-        )
-    matrix_key = f"matrix_editor_{st.session_state.get('matrix_revision', 0)}"
-    edited_matrix = st.data_editor(
-        matrix_df,
-        key=matrix_key,
-        hide_index=True,
-        width='stretch',
-        column_config=col_cfg,
-    )
-    if compare or algorithm != 'fcm':
-        try:
-            B_sub, t_sub = supervision_from_matrix(
-                edited_matrix, n_samples, n_clusters, use_membership=(compare or algorithm != 'ssmc')
+            mask_strategy = mc2.selectbox(
+                'Cách chọn điểm tiết lộ',
+                ['stratified', 'random'],
+                format_func=lambda s: 'Phân tầng đều theo lớp' if s == 'stratified' else 'Ngẫu nhiên',
+                key='mask_strategy',
             )
-            # Giữ nguyên các điểm không hiển thị trong bộ lọc, cập nhật phần đã chỉnh sửa
-            B = base_B.copy()
-            targets = base_t.copy()
-            for pid in shown_ids:
-                idx = pid - 1
-                B[idx] = B_sub[idx]
-                targets[idx] = t_sub[idx]
-            st.session_state['supervision_matrix_B'] = B.copy()
-            st.session_state['supervision_matrix_targets'] = targets.copy()
-        except ValueError as exc:
-            supervision_error = str(exc)
-            st.error(supervision_error)
+            mask_b_val = mc3.number_input(
+                'Giá trị B tiết lộ', min_value=0.0, max_value=1.0, value=0.6, step=0.1, key='mask_b_val'
+            )
+            if mc4.button('Áp dụng che nhãn', key='apply_label_mask', width='stretch'):
+                try:
+                    B_masked, t_masked, rev_mask = mask_labels_for_supervision(
+                        reference,
+                        n_clusters=n_clusters,
+                        reveal_ratio=float(reveal_pct) / 100.0,
+                        membership_level=float(mask_b_val),
+                        seed=int(seed),
+                        strategy=mask_strategy,
+                    )
+                    _sync_supervision_state(B_masked, t_masked)
+                    st.success(
+                        f'Đã tiết lộ {int(rev_mask.sum())}/{n_samples} điểm ({int(rev_mask.sum()) / n_samples * 100:.1f}%); '
+                        f'che nhãn {n_samples - int(rev_mask.sum())} điểm để thuật toán tự đoán.'
+                    )
+                except ValueError as exc:
+                    st.error(str(exc))
+
+
+    editor = st.expander('Chuẩn bị chỉ dẫn cho lần so sánh') if not compare and algorithm == 'fcm' else st.container()
+    with editor:
+        ctrl1, ctrl2 = st.columns([2.2, 1])
+        supervision_mode = ctrl1.radio(
+            'Kiểu chỉnh sửa giám sát',
+            ['Bảng danh sách gọn', 'Ma trận độ thuộc N × C (điền trực tiếp U/B)'],
+            horizontal=True,
+            key='supervision_mode',
+        )
+        reset = ctrl2.button('Khôi phục preset', key='reset_supervision', width='stretch')
+        if reset:
+            if data_source == 'paper_20':
+                B_rst = np.zeros((n_samples, n_clusters), dtype=float)
+                B_rst[8:10, 0] = level
+                t_rst = np.full(n_samples, -1, dtype=int)
+                t_rst[8:10] = 0
+                _sync_supervision_state(B_rst, t_rst)
+            else:
+                _sync_supervision_state(
+                    np.zeros((n_samples, n_clusters), dtype=float),
+                    np.full(n_samples, -1, dtype=int),
+                )
+
+        supervision_error = None
+        B = np.zeros((n_samples, n_clusters), dtype=float)
+        targets = np.full(n_samples, -1, dtype=int)
+
+        if supervision_mode == 'Bảng danh sách gọn':
+            if 'supervision_rows' not in st.session_state:
+                st.session_state['supervision_rows'] = _default_supervision_rows(data_source, level)
+                st.session_state['editor_revision'] = st.session_state.get('editor_revision', 0) + 1
+            editor_key = f"supervision_editor_{st.session_state['editor_revision']}"
+            rows = st.data_editor(
+                st.session_state['supervision_rows'],
+                key=editor_key,
+                num_rows='dynamic',
+                hide_index=True,
+                width='stretch',
+                disabled=['membership'] if algorithm == 'ssmc' and not compare else [],
+                column_config={
+                    'enabled': st.column_config.CheckboxColumn('Bật', default=True),
+                    'point_id': st.column_config.NumberColumn('ID điểm', min_value=1, max_value=n_samples, step=1, required=True),
+                    'target_cluster': st.column_config.NumberColumn('Cụm đích', min_value=1, max_value=n_clusters, step=1, required=True),
+                    'membership': st.column_config.NumberColumn('B (độ thuộc)', min_value=0.0, max_value=1.0, step=0.1, required=True),
+                },
+            )
+            if compare or algorithm != 'fcm':
+                try:
+                    B, targets = supervision_from_rows(
+                        rows, n_samples, n_clusters, use_membership=(compare or algorithm != 'ssmc')
+                    )
+                    st.session_state['supervision_matrix_B'] = B.copy()
+                    st.session_state['supervision_matrix_targets'] = targets.copy()
+                except ValueError as exc:
+                    supervision_error = str(exc)
+                    st.error(supervision_error)
+        else:
+            st.caption(
+                'Điền trực tiếp các ô membership grade B1..BC trước khi chạy (có thể điền nhiều cụm trên cùng 1 hàng miễn tổng hàng ≤ 1).'
+            )
+            fcol1, fcol2 = st.columns([1.4, 2.0])
+            matrix_filter = fcol1.selectbox(
+                'Hiển thị dòng trong ma trận',
+                ['Chỉ hiện điểm đang giám sát + chọn thêm', 'Hiện toàn bộ N điểm'],
+                index=1 if n_samples <= 40 else 0,
+                key='matrix_filter',
+            )
+            base_B = st.session_state.get('supervision_matrix_base_B', st.session_state['supervision_matrix_B'])
+            base_t = st.session_state.get('supervision_matrix_base_targets', st.session_state['supervision_matrix_targets'])
+            active_ids = [i + 1 for i in range(n_samples) if base_B[i].max() > 0 or base_t[i] >= 0]
+
+            if matrix_filter == 'Hiện toàn bộ N điểm':
+                shown_ids = list(range(1, n_samples + 1))
+            else:
+                extra_ids = fcol2.multiselect(
+                    'Chọn thêm ID điểm cần điền độ thuộc',
+                    list(range(1, n_samples + 1)),
+                    default=active_ids[:15] if len(active_ids) > 15 else active_ids,
+                    key='matrix_extra_ids',
+                )
+                shown_ids = sorted(set(active_ids) | set(extra_ids))
+                if not shown_ids:
+                    shown_ids = list(range(1, min(11, n_samples + 1)))
+
+            matrix_df = matrix_frame_from_supervision(base_B, base_t, point_ids=shown_ids)
+            col_cfg = {
+                'ID điểm': st.column_config.NumberColumn('ID điểm', disabled=True),
+                'Cụm đích': st.column_config.NumberColumn('Cụm đích (sSMC)', min_value=1, max_value=n_clusters, step=1),
+            }
+            for k in range(n_clusters):
+                col_cfg[f'B{k + 1}'] = st.column_config.NumberColumn(
+                    f'B{k + 1}', min_value=0.0, max_value=1.0, step=0.05, format='%.4f'
+                )
+            matrix_key = f"matrix_editor_{st.session_state.get('matrix_revision', 0)}"
+            edited_matrix = st.data_editor(
+                matrix_df,
+                key=matrix_key,
+                hide_index=True,
+                width='stretch',
+                column_config=col_cfg,
+            )
+            if compare or algorithm != 'fcm':
+                try:
+                    B_sub, t_sub = supervision_from_matrix(
+                        edited_matrix, n_samples, n_clusters, use_membership=(compare or algorithm != 'ssmc')
+                    )
+                    # Giữ nguyên các điểm không hiển thị trong bộ lọc, cập nhật phần đã chỉnh sửa
+                    B = base_B.copy()
+                    targets = base_t.copy()
+                    for pid in shown_ids:
+                        idx = pid - 1
+                        B[idx] = B_sub[idx]
+                        targets[idx] = t_sub[idx]
+                    st.session_state['supervision_matrix_B'] = B.copy()
+                    st.session_state['supervision_matrix_targets'] = targets.copy()
+                except ValueError as exc:
+                    supervision_error = str(exc)
+                    st.error(supervision_error)
 
 # Tự nhập bảng tâm khởi tạo nếu người dùng chọn
 centers_error = None
@@ -628,17 +669,21 @@ elif init_mode == 'Tự nhập bảng tâm':
 any_input_error = (supervision_error is not None) or (centers_error is not None)
 signature = None if any_input_error else request_signature(X, configs, initial_centers, B, targets, reference)
 
-n_sup_active = int(((B.max(axis=1) > 0) | (targets >= 0)).sum()) if (compare or algorithm != 'fcm') else 0
-run_col1, run_col2 = st.columns([1.2, 2.8])
-run_clicked = run_col1.button(
-    'Chạy thuật toán', type='primary', key='run', disabled=any_input_error, width='stretch'
-)
-run_col2.caption(
-    f'Đang giám sát: **{n_sup_active}/{n_samples}** điểm • '
-    f'Chưa giám sát (bị che): **{n_samples - n_sup_active}/{n_samples}** điểm'
-)
 
-if run_clicked:
+with st.sidebar:
+    run_clicked = st.button('Chạy thuật toán', type='primary', key='run',
+                            disabled=any_input_error, width='stretch')
+    if any_input_error:
+        st.error('Kiểm tra lại bảng giám sát hoặc tâm khởi tạo.')
+    elif compare:
+        st.caption(f'Có B ở {(B.max(axis=1) > 0).sum()} điểm · Có cụm đích ở {(targets >= 0).sum()} điểm')
+    elif algorithm == 'fcm':
+        st.caption('FCM dùng toàn bộ dữ liệu và bỏ qua chỉ dẫn.')
+    else:
+        count = (targets >= 0).sum() if algorithm == 'ssmc' else (B.max(axis=1) > 0).sum()
+        st.caption(f'Đã chỉ dẫn {count}/{n_samples} điểm')
+
+if run_clicked or demo:
     try:
         with st.spinner('Đang phân cụm…'):
             experiment = run_experiment(X, configs, initial_centers, B, targets, reference)
@@ -663,33 +708,40 @@ if 'experiment' in st.session_state:
     )
     if signature != st.session_state['result_signature']:
         st.warning('Cấu hình hiện tại đã đổi. Kết quả bên dưới thuộc lần chạy trước; bấm Chạy để cập nhật.')
-    st.subheader('3. Kết quả và diễn biến')
-    name = render_snapshot(
-        experiment,
-        NAMES,
-        st.session_state['run_revision'],
-        feature_names=meta['feature_names'],
-        label_names=meta['label_names'],
-    )
-    for warning in experiment.results[name].warnings:
-        st.warning(warning)
-    if name == 'ssmc' and meta.get('is_paper', False):
-        st.caption('Đối chiếu nguồn: Table 3 (2021), M′=4, ID 17/19 in 0.11; công thức tại tâm công bố cho 0.10452.')
-    render_metrics(experiment, name)
-    if experiment.reference is not None:
-        render_truth_comparison(experiment, name, meta['feature_names'], meta['label_names'])
+    with results_tab:
+        st.subheader('Kết quả và diễn biến')
+        name = render_snapshot(
+            experiment,
+            NAMES,
+            st.session_state['run_revision'],
+            feature_names=meta['feature_names'],
+            label_names=meta['label_names'],
+        )
+        for warning in experiment.results[name].warnings:
+            st.warning(warning)
+        if name == 'ssmc' and meta.get('is_paper', False):
+            st.caption('Đối chiếu nguồn: Table 3 (2021), M′=4, ID 17/19 in 0.11; công thức tại tâm công bố cho 0.10452.')
+        render_metrics(experiment, name)
+        if experiment.reference is not None:
+            render_truth_comparison(experiment, name, meta['feature_names'], meta['label_names'])
+        with st.expander('Cấu hình của kết quả đang xem'):
+            st.json(dict(
+                dữ_liệu=meta['dataset_name'],
+                cấu_hình=asdict(experiment.results[name].config),
+                tâm_khởi_tạo=experiment.initial_centers.tolist(),
+            ))
+        st.download_button(
+            'Tải ZIP của lần chạy đang hiển thị',
+            data=st.session_state['export_bytes'],
+            file_name='ket_qua_phan_cum.zip',
+            mime='application/zip',
+            key='download_results',
+        )
+
     if len(experiment.results) > 1:
-        render_comparison(experiment, NAMES)
-    with st.expander('Cấu hình của kết quả đang xem'):
-        st.json(dict(
-            dữ_liệu=meta['dataset_name'],
-            cấu_hình=asdict(experiment.results[name].config),
-            tâm_khởi_tạo=experiment.initial_centers.tolist(),
-        ))
-    st.download_button(
-        'Tải ZIP của lần chạy đang hiển thị',
-        data=st.session_state['export_bytes'],
-        file_name='ket_qua_phan_cum.zip',
-        mime='application/zip',
-        key='download_results',
-    )
+        with compare_tab:
+            render_comparison(experiment, NAMES)
+else:
+    results_tab.info('Bấm Chạy thuật toán ở thanh bên hoặc thử demo trong Hướng dẫn.')
+if 'experiment' not in st.session_state or len(st.session_state['experiment'].results) == 1:
+    compare_tab.info('Chọn So sánh cả năm ở thanh bên rồi bấm Chạy thuật toán.')
