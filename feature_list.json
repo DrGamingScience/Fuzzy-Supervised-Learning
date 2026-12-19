@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "project": "Semi-supervised fuzzy clustering demo",
-  "updated_on": "2026-11-09",
+  "updated_on": "2026-12-19",
   "display_policy": {
     "features": "Giữ thứ tự kế hoạch từ đầu: sequence bắt đầu 0 và tăng dần. Không đổi vị trí khi feature hoàn thành.",
     "completed_at": "Thời điểm hoàn thành thực tế theo ISO 8601; task chưa DONE để null. Không dùng trường này để sắp xếp feature.",
@@ -858,6 +858,29 @@
       "completion_commit": null,
       "completed_at": null,
       "sequence": 28
+    },
+    {
+      "id": "APP-006",
+      "phase": "Project 1",
+      "title": "Năm tab, demo, cấu hình nâng cao và kết quả",
+      "status": "verified",
+      "passes": true,
+      "depends_on": [],
+      "files": [
+        "app.py",
+        "src/ui.py",
+        "tests/test_navigation.py",
+        "docs/superpowers/plans/2026-12-19-ui.md"
+      ],
+      "acceptance_criteria": [
+        "Năm tab, demo, cấu hình nâng cao và kết quả"
+      ],
+      "evidence": [
+        "python -m pytest -p no:cacheprovider -o addopts= -q (basetemp riêng) đạt 154 tests. Chrome demo ARI 1, Iris đủ bảng so sánh, tự mở Kết quả."
+      ],
+      "completion_commit": "b6c852dcab8d1b5715ac0d96dc010c7e6f34b6fe",
+      "completed_at": "2026-12-19T22:47:14+07:00",
+      "sequence": 29
     }
   ],
   "phases": [
@@ -900,7 +923,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_DOC-002",
+  "workflow_state": "verified_through_APP-006",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -939,6 +962,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "CORE-001 → DOC-002; dừng trước LATER-001 theo yêu cầu mới ngày 09/11/2026"
+    "authorized_scope": "Project 1 APP-006 → DOC-005, WIP = 1"
   }
 }

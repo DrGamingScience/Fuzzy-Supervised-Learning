@@ -2,7 +2,7 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
-- Repo: `D:\Project1\Fuzzy-Supervised-Learning`; branch `feat/interactive-clustering-app` (tách từ `main` tại `af8f4e3`).
+- Repo: `D:\Downloads\Semi-supervised-learning`; branch `feat/interactive-clustering-app` (tách từ `main` tại `af8f4e3`).
 - Khởi động: bấm đúp `run_app.bat` hoặc `.\.venv\Scripts\python.exe -m streamlit run app.py` (`http://127.0.0.1:8501`).
 - Checkpoints đã commit tuần tự (WIP = 1):
   - `APP-001` (`dab50ed`): nạp đa định dạng CSV/Excel/TSV/JSON, bộ mẫu có nhãn (20 điểm, Iris, Wine, Tổng hợp), tiền xử lý (Gốc/Z-score/Min-Max), che nhãn (Label Masking/Blur) — `tests/test_datasets.py` PASS.
@@ -13,7 +13,15 @@
   - `DOC-004` (`efe4a92`, `f757d2f`, `8818162`, cập nhật phiên 036): hoàn thiện báo cáo final (15 trang, 0 cảnh báo XeLaTeX) gồm: bổ sung chi tiết tính $U_{ij}$ + Thủ tục 1 từ `src/algorithms.py` (Mục 2.2), Giảng viên hướng dẫn Thầy Trần Đình Khang, theme xanh đá trầm dịu mắt, 4 khối `formulacard` tinh giản (viền mảnh + dải nhấn trái + tiêu đề nền xanh xám nhạt, không thanh tiêu đề đậm), sửa toàn bộ 7 điểm review khoa học và bổ sung `docs/HUONG_DAN_SU_DUNG_VA_DEMO.md`.
 - Kiểm thử: 152/152 tests PASS; XeLaTeX biên dịch sạch 2 pass ra 15 trang PDF, 0 cảnh báo. Không tự push.
 
+- APP-006 (b6c852d) — Năm tab, demo, cấu hình nâng cao và kết quả. python -m pytest -p no:cacheprovider -o addopts= -q (basetemp riêng) đạt 154 tests. Chrome demo ARI 1, Iris đủ bảng so sánh, tự mở Kết quả. Tiếp theo DOC-005.
+
 ## Nhật ký Phiên
+
+### Phiên 037
+
+- 2026-12-19T22:47:14+07:00 · feat/interactive-clustering-app · 9e99ea5 sạch → b6c852d sạch.
+- APP-006 (b6c852d) — Năm tab, demo, cấu hình nâng cao và kết quả. python -m pytest -p no:cacheprovider -o addopts= -q (basetemp riêng) đạt 154 tests. Chrome demo ARI 1, Iris đủ bảng so sánh, tự mở Kết quả.
+- Tệp app.py, src/ui.py, tests/test_navigation.py, docs/superpowers/plans/2026-12-19-ui.md. Tiếp theo DOC-005.
 
 ### Phiên 036
 
