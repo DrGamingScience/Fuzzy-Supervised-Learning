@@ -1096,6 +1096,20 @@
         "completion_commit": "bb591c2ac7877cda17e3aacc8b6433b23bd53ffd",
         "completed_at": "2026-12-21T15:45:11+07:00",
         "sequence": 39
+      },
+      {
+        "id": "DOC-011",
+        "phase": "Project 1",
+        "title": "Cập nhật học hàm và học vị giảng viên hướng dẫn trên bìa",
+        "status": "verified",
+        "passes": true,
+        "depends_on": ["DOC-010"],
+        "files": ["reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex", "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf"],
+        "acceptance_criteria": ["Dòng giảng viên hướng dẫn ghi PGS TS Trần Đình Khang."],
+        "evidence": ["XeLaTeX hai lượt, xem trang bìa qua Poppler. PDF giữ 17 trang. Văn bản trích xuất chỉ khác dòng giảng viên hướng dẫn."],
+        "completion_commit": "6b41c067dab19c8109d0fe2b1cb2c4cf7beab425",
+        "completed_at": "2026-12-21T15:54:05+07:00",
+        "sequence": 40
     }
   ],
   "phases": [
@@ -1138,7 +1152,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_DOC-010",
+  "workflow_state": "verified_through_DOC-011",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -1177,6 +1191,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "DOC-010 cập nhật hình và hướng dẫn báo cáo, commit local"
+    "authorized_scope": "DOC-011 cập nhật thông tin giảng viên trên bìa, commit local"
   }
 }

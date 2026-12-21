@@ -2,6 +2,8 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- DOC-011 (6b41c06) đã xác minh. Bìa ghi PGS TS Trần Đình Khang, PDF 17 trang.
+
 - DOC-010 (bb591c2) đã xác minh. Hình 5–10 và hướng dẫn cập nhật ở trang in 11–14.
 
 - APP-008 (b971652) đã xác minh. Hai tab con trong Giám sát, ẩn B khi chạy riêng sSMC-FCM. 157 kiểm thử đạt.
@@ -36,6 +38,13 @@
 - DOC-006 (7f230cf) — Mục 3.1 bổ sung công thức bảy chỉ số đánh giá. PDF 17 trang, công thức ở trang in 5–6.
 
 ## Nhật ký Phiên
+
+### Phiên 048
+
+- DOC-011, WIP = 1. INIT main 6f30c0f, PDF nền 17 trang, XeLaTeX 25.12. Giữ nguyên hai thư mục chưa theo dõi.
+- EXE đổi dòng giảng viên hướng dẫn trên bìa, biên dịch hai lượt. Xem bản render bìa và dùng pdftotext -layout xác nhận chỉ có thay đổi đã yêu cầu. git diff --check đạt.
+- COMMIT 6b41c06. Đóng nhiệm vụ.
+
 
 ### Phiên 047
 
