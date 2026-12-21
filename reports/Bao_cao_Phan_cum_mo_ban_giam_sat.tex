@@ -32,17 +32,12 @@
 \makeatother
 \usepackage[hidelinks]{hyperref}
 
-% Chữ và tiêu đề màu đen, đường kẻ và nền dùng thang xám.
+% Chữ và đường kẻ màu đen trên nền trắng.
 \colorlet{ink}{black}
 \colorlet{primary}{black}
 \colorlet{accent}{black}
 \colorlet{muted}{black}
-\definecolor{rulegray}{gray}{0.78}
-\definecolor{headbg}{gray}{0.92}
-\definecolor{rowalt}{gray}{0.97}
-\definecolor{softbg}{gray}{0.95}
-\definecolor{codebg}{gray}{0.97}
-\definecolor{mathbg}{gray}{0.98}
+\colorlet{rulegray}{black}
 
 \color{ink}
 
@@ -67,7 +62,7 @@
 
 % --- Editorial Callout (Open Left Accent Bar, No Heavy Frame) ---
 \newtcolorbox{academicsummary}{
-  colback=softbg,
+  colback=white,
   colframe=primary,
   leftrule=2.2pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
   arc=0pt, outer arc=0pt,
@@ -78,14 +73,14 @@
 % --- Quiet Academic Formula Card (Hairline Border + Muted Left Accent, No Dark Banner) ---
 \newtcolorbox{formulacard}[1]{
   enhanced,
-  colback=mathbg,
+  colback=white,
   colframe=rulegray,
   boxrule=0.45pt,
   borderline west={1.8pt}{0pt}{accent},
   arc=1.5pt, outer arc=1.5pt,
   left=8pt, right=8pt, top=4pt, bottom=4pt,
   before skip=4pt, after skip=5pt,
-  colbacktitle=headbg,
+  colbacktitle=white,
   coltitle=primary,
   fonttitle=\small\bfseries,
   titlerule=0.35pt,
@@ -96,7 +91,7 @@
 
 % --- Academic Algorithm / Procedure Block (Open Top & Bottom Rules, No Side Box) ---
 \newtcolorbox{procedureblock}{
-  colback=codebg,
+  colback=white,
   colframe=primary,
   toprule=0.9pt, bottomrule=0.9pt, leftrule=0pt, rightrule=0pt,
   arc=0pt, outer arc=0pt,
@@ -214,7 +209,6 @@ Khi hai nhóm có hình dạng khác nhau, khoảng cách đến tâm có thể 
 \footnotesize
 \begin{tabularx}{\textwidth}{>{\leavevmode\ttfamily\color{primary}}L{2.80cm} Y >{\ttfamily}L{4.02cm}}
 \toprule
-\rowcolor{headbg}
 \textcolor{primary}{\normalfont\bfseries Module} & \textcolor{primary}{\bfseries Chức năng chính đã cài đặt} & \textcolor{primary}{\normalfont\bfseries Bộ test kiểm chứng} \\
 \midrule
 src/data.py \newline src/datasets.py & Bộ 20 điểm bài báo, bộ mẫu Iris (150$\times$4), Wine (178$\times$13), sinh dữ liệu tổng hợp; đọc file CSV/Excel/TSV/JSON, tiền xử lý (Gốc/Z-score/Min-Max) và cơ chế che nhãn (\texttt{mask\_labels\_for\_supervision}). & test\_data.py \newline test\_datasets.py \\
@@ -384,7 +378,6 @@ Vendramin, Campello và Hruschka (2010) khảo sát 40 tiêu chí đánh giá t�
 \footnotesize
 \begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{primary}}L{2.85cm} C{1.4cm} Y}
 \toprule
-\rowcolor{headbg}
 \textcolor{primary}{\bfseries Chỉ số (Metric)} & \textcolor{primary}{\bfseries Chiều tốt} & \textcolor{primary}{\bfseries Ý nghĩa và cơ sở lựa chọn} \\
 \midrule
 Silhouette (SWC) & Lớn ($\uparrow$) & So sánh độ gắn kết nội cụm với khoảng cách tới cụm lân cận gần nhất, miền $[-1,1]$. Thuộc nhóm biến thể đạt tương quan cao nhất với phân hoạch chuẩn trong khảo sát 2010. \\
@@ -476,7 +469,6 @@ Với mỗi thuật toán, đồ án so sánh giá trị mục tiêu của bư�
 \footnotesize
 \begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{primary}}L{3.1cm} L{3.3cm} L{3.1cm} Y}
 \toprule
-\rowcolor{headbg}
 \textcolor{primary}{\bfseries Bảng / Trường hợp} & \textcolor{primary}{\bfseries Kết quả mã (\texttt{src})} & \textcolor{primary}{\bfseries Số liệu bài báo} & \textcolor{primary}{\bfseries Đánh giá \& Giải thích} \\
 \midrule
 FCM ($m=2$), sSFCM ($B=0.3, 0.6$) & $U_{9,1} = 0.1887 / 0.4517 / 0.6938$ & Endo 2009 Table II: $0.19 / 0.45 / 0.69$ & Khớp 20/20 hàng (sai số $\le 0.005$). \\
@@ -533,20 +525,15 @@ Với hai khoảng cách dương bằng nhau, $M=2$, $M'=4$ và đích là cụm
 \footnotesize
 \begin{tabular}{>{\color{primary}}l c c c c c c c c c}
 \toprule
-\rowcolor{headbg}
 \textcolor{primary}{\bfseries Thuật toán \& Cấu hình} & \textcolor{primary}{\bfseries Vòng} & \textcolor{primary}{$\mathbf{U_{9,1}}$} & \textcolor{primary}{\bfseries Sil ($\uparrow$)} & \textcolor{primary}{\bfseries CH ($\uparrow$)} & \textcolor{primary}{\bfseries DB ($\downarrow$)} & \textcolor{primary}{\bfseries Dunn ($\uparrow$)} & \textcolor{primary}{\bfseries PBM ($\uparrow$)} & \textcolor{primary}{\bfseries ARI All} & \textcolor{primary}{\bfseries Jac All} \\
 \midrule
 FCM ($m=2$) & 17 & 0.1887 & 0.4605 & 21.07 & 0.7466 & 0.1741 & 24.77 & 0.6208 & 0.6727 \\
-\rowcolor{rowalt}
 sSFCM $m=2$ ($B=0.3$) & 17 & 0.4517 & 0.4605 & 21.07 & 0.7466 & 0.1741 & 24.77 & 0.6208 & 0.6727 \\
 sSFCM $m=2$ ($B=0.6$) & 16 & \textbf{0.6938} & 0.4135 & 16.94 & 0.8953 & 0.2051 & 18.90 & \textbf{1.0000} & \textbf{1.0000} \\
-\rowcolor{rowalt}
 sSFCM $m=1$ ($B=0.3$) & 2 & 0.3000 & 0.4605 & 21.07 & 0.7466 & 0.1741 & 24.77 & 0.6208 & 0.6727 \\
 sSFCM $m=1$ ($B=0.6$) & 2 & \textbf{0.6000} & 0.4135 & 16.94 & 0.8953 & 0.2051 & 18.90 & \textbf{1.0000} & \textbf{1.0000} \\
-\rowcolor{rowalt}
 eSFCM ($B=0.3, \lambda=1$) & 3 & 0.3000 & 0.4605 & 21.07 & 0.7466 & 0.1741 & 24.77 & 0.6208 & 0.6727 \\
 eSFCM ($B=0.6, \lambda=1$) & 3 & \textbf{0.6000} & 0.4135 & 16.94 & 0.8953 & 0.2051 & 18.90 & \textbf{1.0000} & \textbf{1.0000} \\
-\rowcolor{rowalt}
 sSMC-FCM ($M=2, M'=4$) & 17 & 0.4287 & 0.4605 & 21.07 & 0.7466 & 0.1741 & 24.77 & 0.6208 & 0.6727 \\
 sSMC-FCM ($M=2, M'=8$) & 16 & \textbf{0.6045} & 0.4135 & 16.94 & 0.8953 & 0.2051 & 18.90 & \textbf{1.0000} & \textbf{1.0000} \\
 \bottomrule
@@ -590,14 +577,11 @@ Khi $\lambda=0.05$, sau 43 vòng, hai tâm là $(4.7717,5)$ và $(8.2465,5)$. Ca
 \footnotesize
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
-\rowcolor{headbg}
 Thuật toán & ARI toàn bộ trung bình & ARI nhỏ nhất / lớn nhất & Số vòng trung bình \\
 \midrule
 FCM ($m=2$) & 0.6208 & 0.6208 / 0.6208 & 26.6 \\
-\rowcolor{rowalt}
 sSFCM ($m=2$) & 0.7978 & 0.6208 / 1.0000 & 28.1 \\
 sSFCM ($m=1$) & 0.7464 & 0.3304 / 1.0000 & 5.2 \\
-\rowcolor{rowalt}
 eSFCM ($\lambda=1$) & 0.7851 & 0.6208 / 1.0000 & 7.5 \\
 sSMC-FCM & \textbf{0.8104} & 0.6208 / 1.0000 & 27.1 \\
 \bottomrule
@@ -689,42 +673,33 @@ Tỷ lệ tiết lộ đặt ở $15\%$, làm tròn theo từng lớp. Iris (4 c
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{>{\leavevmode\bfseries\color{primary}}l l c c c c c}
 \toprule
-\rowcolor{headbg}
 \textcolor{primary}{\bfseries Dữ liệu} & \textcolor{primary}{\bfseries Thuật toán} & \textcolor{primary}{\bfseries Sil ($\uparrow$)} & \textcolor{primary}{\bfseries ARI chưa GS ($\uparrow$)} & \textcolor{primary}{\bfseries Jac chưa GS ($\uparrow$)} & \textcolor{primary}{\bfseries Acc hậu kiểm} & \textcolor{primary}{\bfseries ARI toàn bộ ($\uparrow$)} \\
 \midrule
 \multicolumn{7}{l}{\textit{\color{accent} (A) Khởi tạo tâm ngẫu nhiên cùng seed cho cả 5 thuật toán (30 seeds)}} \\
 \midrule
 Iris & FCM ($m=2$) & $0.5495 \pm 0.0000$ & $0.7285 \pm 0.0240$ & $0.6935 \pm 0.0228$ & $89.3\% \pm 1.2\%$ & $\mathbf{0.7294 \pm 0.0000}$ \\
-\rowcolor{rowalt}
 (126/150) & sSFCM ($m=2$) & $0.3688 \pm 0.1146$ & $0.7330 \pm 0.0270$ & $0.6979 \pm 0.0260$ & $89.5\% \pm 1.3\%$ & $0.5573 \pm 0.1387$ \\
  & sSFCM ($m=1$) & $0.3724 \pm 0.1059$ & $0.6819 \pm 0.1035$ & $0.6595 \pm 0.0742$ & $83.9\% \pm 12.9\%$ & $0.5306 \pm 0.1376$ \\
-\rowcolor{rowalt}
  & eSFCM ($\lambda=1.0$) & $0.3965 \pm 0.0973$ & $\mathbf{0.7447 \pm 0.0344}$ & $\mathbf{0.7094 \pm 0.0336}$ & $\mathbf{90.1\% \pm 1.6\%}$ & $0.6067 \pm 0.1245$ \\
  & sSMC-FCM ($M'=8$) & $0.4822 \pm 0.0415$ & $0.7351 \pm 0.0261$ & $0.7000 \pm 0.0252$ & $89.6\% \pm 1.3\%$ & $0.6778 \pm 0.0647$ \\
 \midrule
 Wine (Z) & FCM ($m=2$) & $0.2849 \pm 0.0000$ & $\mathbf{0.8953 \pm 0.0146}$ & $\mathbf{0.8699 \pm 0.0171}$ & $\mathbf{96.6\% \pm 0.5\%}$ & $\mathbf{0.8975 \pm 0.0000}$ \\
-\rowcolor{rowalt}
 (151/178) & sSFCM ($m=2$) & $0.1938 \pm 0.0429$ & $0.8883 \pm 0.0171$ & $0.8618 \pm 0.0198$ & $96.3\% \pm 0.6\%$ & $0.6534 \pm 0.1176$ \\
  & sSFCM ($m=1$) & $0.1932 \pm 0.0467$ & $0.8666 \pm 0.1012$ & $0.8433 \pm 0.0832$ & $94.7\% \pm 8.0\%$ & $0.6451 \pm 0.1392$ \\
-\rowcolor{rowalt}
  & eSFCM ($\lambda=0.2$) & $0.2227 \pm 0.0536$ & $0.8267 \pm 0.0739$ & $0.7966 \pm 0.0775$ & $94.0\% \pm 2.8\%$ & $0.7026 \pm 0.1826$ \\
  & sSMC-FCM ($M'=8$) & $0.1938 \pm 0.0427$ & $0.8877 \pm 0.0178$ & $0.8612 \pm 0.0205$ & $96.3\% \pm 0.6\%$ & $0.6528 \pm 0.1147$ \\
 \midrule
 \multicolumn{7}{l}{\textit{\color{accent} (B) Khởi tạo tâm căn chỉnh từ trung bình điểm đã tiết lộ mỗi lớp (30 seeds)}} \\
 \midrule
 Iris & FCM ($m=2$) & $0.5495 \pm 0.0000$ & $0.7285 \pm 0.0240$ & $0.6935 \pm 0.0228$ & $89.3\% \pm 1.2\%$ & $0.7294 \pm 0.0000$ \\
-\rowcolor{rowalt}
 (126/150) & sSFCM ($m=2$) & $0.5366 \pm 0.0072$ & $0.7330 \pm 0.0270$ & $0.6979 \pm 0.0260$ & $89.5\% \pm 1.3\%$ & $0.7690 \pm 0.0243$ \\
  & sSFCM ($m=1$) & $0.5384 \pm 0.0073$ & $0.7198 \pm 0.0221$ & $0.6857 \pm 0.0209$ & $88.8\% \pm 1.1\%$ & $0.7569 \pm 0.0201$ \\
-\rowcolor{rowalt}
  & eSFCM ($\lambda=1.0$) & $0.5299 \pm 0.0071$ & $\mathbf{0.7397 \pm 0.0303}$ & $\mathbf{0.7035 \pm 0.0295}$ & $\mathbf{89.9\% \pm 1.4\%}$ & $\mathbf{0.7753 \pm 0.0272}$ \\
  & sSMC-FCM ($M'=8$) & $0.5368 \pm 0.0072$ & $0.7340 \pm 0.0256$ & $0.6988 \pm 0.0246$ & $89.6\% \pm 1.2\%$ & $0.7699 \pm 0.0231$ \\
 \midrule
 Wine (Z) & FCM ($m=2$) & $0.2849 \pm 0.0000$ & $\mathbf{0.8953 \pm 0.0146}$ & $\mathbf{0.8699 \pm 0.0171}$ & $\mathbf{96.6\% \pm 0.5\%}$ & $0.8975 \pm 0.0000$ \\
-\rowcolor{rowalt}
 (151/178) & sSFCM ($m=2$) & $0.2843 \pm 0.0011$ & $0.8883 \pm 0.0171$ & $0.8618 \pm 0.0198$ & $96.3\% \pm 0.6\%$ & $0.9048 \pm 0.0147$ \\
  & sSFCM ($m=1$) & $0.2843 \pm 0.0011$ & $0.8934 \pm 0.0216$ & $0.8678 \pm 0.0250$ & $96.5\% \pm 0.7\%$ & $\mathbf{0.9091 \pm 0.0185}$ \\
-\rowcolor{rowalt}
  & eSFCM ($\lambda=0.2$) & $0.2843 \pm 0.0012$ & $0.8927 \pm 0.0156$ & $0.8668 \pm 0.0182$ & $96.5\% \pm 0.5\%$ & $0.9085 \pm 0.0134$ \\
  & sSMC-FCM ($M'=8$) & $0.2840 \pm 0.0011$ & $0.8800 \pm 0.0212$ & $0.8524 \pm 0.0242$ & $96.0\% \pm 0.7\%$ & $0.8977 \pm 0.0182$ \\
 \bottomrule
