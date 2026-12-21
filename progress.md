@@ -2,6 +2,8 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- DOC-010 (bb591c2) đã xác minh. Hình 5–10 và hướng dẫn cập nhật ở trang in 11–14.
+
 - APP-008 (b971652) đã xác minh. Hai tab con trong Giám sát, ẩn B khi chạy riêng sSMC-FCM. 157 kiểm thử đạt.
 
 - DOC-009 (e0efb23) đã xác minh. PDF 17 trang, bảng và khung nền trắng, chữ và đường kẻ đen.
@@ -34,6 +36,13 @@
 - DOC-006 (7f230cf) — Mục 3.1 bổ sung công thức bảy chỉ số đánh giá. PDF 17 trang, công thức ở trang in 5–6.
 
 ## Nhật ký Phiên
+
+### Phiên 047
+
+- DOC-010, WIP = 1. INIT main 6e20eaa, PDF nền 17 trang. TeX Mục 6.2 có phần hướng dẫn đã chuẩn bị. Hai thư mục chưa theo dõi giữ nguyên. Phạm vi TeX/PDF và ảnh app trong reports/assets.
+- EXE chạy Streamlit local cổng 8512, chụp 7 ảnh bằng Edge/Playwright. Biên dịch XeLaTeX hai lượt, render và xem các trang in 11–14. pdftotext -layout xác nhận trang khác chỉ là 11–14. git diff --check đạt.
+- COMMIT bb591c2. Đóng nhiệm vụ, không push.
+
 
 ### Phiên 046
 

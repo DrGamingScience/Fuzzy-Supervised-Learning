@@ -1082,6 +1082,20 @@
       "completion_commit": "b971652d2417d0c919153d3a87b1c137025f3b7c",
       "completed_at": "2026-12-21T15:26:49+07:00",
       "sequence": 38
+      },
+      {
+        "id": "DOC-010",
+        "phase": "Project 1",
+        "title": "Cập nhật ảnh và hướng dẫn thao tác trong Mục 6.2",
+        "status": "verified",
+        "passes": true,
+        "depends_on": ["APP-008"],
+        "files": ["reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex", "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf", "reports/assets/app_01_data_blur.png", "reports/assets/app_02_matrix_editor.png", "reports/assets/app_03_results_snapshot.png", "reports/assets/app_04_truth_comparison.png", "reports/assets/app_05_upload_mode.png", "reports/assets/app_06_metrics_charts.png", "reports/assets/app_07_iris_supervision.png"],
+        "acceptance_criteria": ["Chụp giao diện local hiện tại, sửa đúng hình và hướng dẫn Mục 6.2, kiểm tra mép ảnh và chú thích trong PDF."],
+        "evidence": ["Chụp 7 ảnh bằng Edge qua Playwright trên Streamlit local, xem PDF 17 trang sau hai lượt XeLaTeX. pdftotext -layout chỉ khác trang in 11–14. git diff --check đạt."],
+        "completion_commit": "bb591c2ac7877cda17e3aacc8b6433b23bd53ffd",
+        "completed_at": "2026-12-21T15:45:11+07:00",
+        "sequence": 39
     }
   ],
   "phases": [
@@ -1124,7 +1138,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_APP-008",
+  "workflow_state": "verified_through_DOC-010",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -1163,6 +1177,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "APP-008 tối giản giao diện giám sát, commit local"
+    "authorized_scope": "DOC-010 cập nhật hình và hướng dẫn báo cáo, commit local"
   }
 }
