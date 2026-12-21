@@ -1013,6 +1013,33 @@
       "completion_commit": "fd8093fbf091890f5150fc7f2f6b6d7c871c7e36",
       "completed_at": "2026-12-21T10:48:21+07:00",
       "sequence": 34
+    },
+    {
+      "id": "AUD-001",
+      "phase": "Project 1",
+      "title": "Rà soát độc lập, sửa chặn nghiệm và hiệu chỉnh báo cáo",
+      "status": "verified",
+      "passes": true,
+      "depends_on": ["DOC-007"],
+      "files": [
+        "reports/AUDIT.md",
+        "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex",
+        "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf",
+        "src/algorithms.py",
+        "tests/test_numerics.py",
+        "tests/test_server.py"
+      ],
+      "acceptance_criteria": [
+        "Chặn nghiệm có chứng minh, kiểm tra KKT ở M′=50 và hồi quy toàn bộ.",
+        "Đối chiếu Bảng 6, sửa sai khác eSFCM, kiểm tra PDF và lệnh cài đặt."
+      ],
+      "evidence": [
+        "156/156 pytest, test server riêng 3/3. Bảng 6 khớp 600 dòng với atol=1e-10.",
+        "XeLaTeX hai lượt, xem 17 trang và kiểm tra trích xuất lệnh bằng pdftotext."
+      ],
+      "completion_commit": "5d120b1b024805b024927efee7c4a004ac2e4ee5",
+      "completed_at": "2026-12-21T15:11:58+07:00",
+      "sequence": 35
     }
   ],
   "phases": [
@@ -1055,7 +1082,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_DOC-007",
+  "workflow_state": "verified_through_AUD-001",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -1094,6 +1121,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "REL-001 merge, dọn và push main"
+    "authorized_scope": "AUD-001 kiểm toán và chỉnh sửa báo cáo, commit local"
   }
 }

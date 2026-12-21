@@ -2,9 +2,11 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- AUD-001 (5d120b1) đã xác minh. Audit tại reports/AUDIT.md, PDF 17 trang, 156 kiểm thử đạt. Không có task đang mở.
+
 - DOC-007 (fd8093f) đã xác minh. Báo cáo 17 trang, tái lập Bảng 6 bằng `python -m reports.table6` từ thư mục gốc.
 
-- Repo: `D:\Downloads\Semi-supervised-learning`; branch `main`.
+- Repo: `D:\Fuzzy-Supervised-Learning`; branch `main`.
 - Khởi động: bấm đúp `run_app.bat` hoặc `.\.venv\Scripts\python.exe -m streamlit run app.py` (`http://127.0.0.1:8501`).
 - Checkpoints đã commit tuần tự (WIP = 1):
   - `APP-001` (`dab50ed`): nạp đa định dạng CSV/Excel/TSV/JSON, bộ mẫu có nhãn (20 điểm, Iris, Wine, Tổng hợp), tiền xử lý (Gốc/Z-score/Min-Max), che nhãn (Label Masking/Blur) — `tests/test_datasets.py` PASS.
@@ -26,6 +28,13 @@
 - DOC-006 (7f230cf) — Mục 3.1 bổ sung công thức bảy chỉ số đánh giá. PDF 17 trang, công thức ở trang in 5–6.
 
 ## Nhật ký Phiên
+
+### Phiên 043
+
+- AUD-001, WIP = 1. INIT main 9c30f39. Chỉ có scripts/ và src/fuzzy_supervised_learning.egg-info/ chưa theo dõi từ trước. Venv 3.11.9, baseline pytest tests/test_numerics.py tests/test_paper.py đạt 24/24. Phản ví dụ Brent thất bại do chặn nghiệm (product). Lỗi kiểm tra đóng cổng trước đó chưa đủ bằng chứng quy cho ứng dụng.
+- EXE theo reports/AUDIT.md. Sửa src/algorithms.py, tests/test_numerics.py, tests/test_server.py và TeX/PDF báo cáo. Kiểm tra cây tiến trình server Windows bằng cách dừng cả launcher và con của test. Không đổi tiêu chí đóng cổng.
+- python -B -m pytest -p no:cacheprovider đạt 156/156, tests/test_server.py chạy riêng ba lần đều đạt. reports.table6.measurements() và pandas.assert_frame_equal đối chiếu 600 dòng trong bộ nhớ, chênh lệch lớn nhất 1,42e-14. XeLaTeX hai lượt, pdftoppm xem 17 trang, kiểm tra lại trang chỉnh bố cục, pdftotext xác nhận hai lệnh cài đặt dùng dấu trừ ASCII. Chưa thử trên máy mới.
+- COMMIT 5d120b1. git diff --check đạt, status còn hai thư mục có sẵn. Đóng phạm vi đã giao, không push.
 
 ### Phiên 042
 
