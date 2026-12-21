@@ -2,6 +2,8 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- APP-008 (b971652) đã xác minh. Hai tab con trong Giám sát, ẩn B khi chạy riêng sSMC-FCM. 157 kiểm thử đạt.
+
 - DOC-009 (e0efb23) đã xác minh. PDF 17 trang, bảng và khung nền trắng, chữ và đường kẻ đen.
 
 - DOC-008 (c9b0e94) đã xác minh. PDF 17 trang, chữ đen và nền xám, giữ màu hình nhúng.
@@ -32,6 +34,11 @@
 - DOC-006 (7f230cf) — Mục 3.1 bổ sung công thức bảy chỉ số đánh giá. PDF 17 trang, công thức ở trang in 5–6.
 
 ## Nhật ký Phiên
+
+### Phiên 046
+
+- APP-008 INIT, main 44fe2d2. TeX đã sửa và scripts/, src/fuzzy_supervised_learning.egg-info/ chưa theo dõi từ trước. Phạm vi app.py, hướng dẫn, AppTest và hồ sơ. Tách tạo từ nhãn thật và chỉnh chỉ dẫn, dùng chung cấu hình, ẩn B khi chạy riêng sSMC-FCM. Python .venv, baseline test_navigation.py và test_interactive_app.py đạt 6 ca. Nghiệm thu bằng AppTest, pytest và git diff --check.
+- EXE và COMMIT b971652. DOC-009 đã được commit riêng trong lúc thực hiện. AppTest kiểm tra hai tab, B=0.4 cho ID 9, tạo 24 chỉ dẫn Iris và sửa Cụm đích qua hai kiểu nhập. pytest -p no:cacheprovider -o addopts= -q đạt 157/157. git diff --check đạt.
 
 ### Phiên 045
 

@@ -1068,6 +1068,20 @@
         "completion_commit": "e0efb23d2b0023f753e83fb417a395b16252a74a",
         "completed_at": "2026-12-21T15:17:55+07:00",
         "sequence": 37
+    },
+    {
+      "id": "APP-008",
+      "phase": "Project 1",
+      "title": "Tối giản giao diện giám sát",
+      "status": "verified",
+      "passes": true,
+      "depends_on": ["APP-007"],
+      "files": ["app.py", "docs/HUONG_DAN_SU_DUNG_VA_DEMO.md", "tests/test_navigation.py", "tests/test_interactive_app.py"],
+      "acceptance_criteria": ["Tách tạo từ nhãn thật và chỉnh chỉ dẫn dùng chung cấu hình. Chạy riêng sSMC-FCM chỉ hiện các trường giám sát liên quan."],
+      "evidence": ["pytest 157/157. AppTest đối chiếu B=0.4 cho ID 9, 24 điểm Iris được tiết lộ và cụm đích sửa tay ở cả hai kiểu nhập."],
+      "completion_commit": "b971652d2417d0c919153d3a87b1c137025f3b7c",
+      "completed_at": "2026-12-21T15:26:49+07:00",
+      "sequence": 38
     }
   ],
   "phases": [
@@ -1110,7 +1124,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_DOC-009",
+  "workflow_state": "verified_through_APP-008",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -1149,6 +1163,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "DOC-009 bỏ nền xám, commit local"
+    "authorized_scope": "APP-008 tối giản giao diện giám sát, commit local"
   }
 }
