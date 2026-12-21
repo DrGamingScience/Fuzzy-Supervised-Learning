@@ -22,7 +22,14 @@
 \usepackage{tikz}
 \usepackage{tcolorbox}
 \tcbuselibrary{skins}
+% Báo cáo không bật PDF tagging. Tắt tích hợp tagging của fancyvrb khi nạp
+% gói để tương thích với XeLaTeX trên MiKTeX 25.12.
+\makeatletter
+\let\ReportUseTaggingSocket\UseTaggingSocket
+\let\UseTaggingSocket\@undefined
 \usepackage{fancyvrb}
+\let\UseTaggingSocket\ReportUseTaggingSocket
+\makeatother
 \usepackage[hidelinks]{hyperref}
 
 % --- Refined Muted Slate-Blue Academic Palette (Easy on the Eyes) ---
@@ -362,20 +369,20 @@ def _ssmc_row(d2, k, config):
 % =========================================================================
 % SECTION 3: METRICS SELECTION
 % =========================================================================
-\section{Lý do chọn và Ý nghĩa của 5 + 2 Metrics từ Vendramin et al. (2010)}
+\section{Lựa chọn và cách tính các chỉ số đánh giá}
 
-Vendramin, Campello và Hruschka (2010) khảo sát toàn diện 40 tiêu chí đánh giá tương đối (31 dạng tối ưu hóa, 9 dạng hiệu số). Dựa trên kết quả thực nghiệm của chính khảo sát này, đồ án tuyển chọn 5 chỉ số hình học nội tại (đánh giá trên nhãn cứng $\arg\max U$) và 2 chỉ số ngoại tại theo cặp (Bảng~\ref{tab:metrics}).
+Vendramin, Campello và Hruschka (2010) khảo sát 40 tiêu chí đánh giá tương đối (31 dạng tối ưu hóa, 9 dạng hiệu số). Đồ án chọn 5 chỉ số hình học nội tại từ khảo sát này và sử dụng thêm 2 chỉ số ngoại tại theo cặp để đối chiếu với nhãn tham chiếu (Bảng~\ref{tab:metrics}).
 
 \begin{table}[H]
 \centering
-\caption{Bộ 7 chỉ số đánh giá được lựa chọn từ khảo sát Vendramin et al. (2010) và ý nghĩa diễn giải.}
+\caption{Bảy chỉ số đánh giá và cách diễn giải.}
 \label{tab:metrics}
 \renewcommand{\arraystretch}{1.24}
 \footnotesize
 \begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{primary}}L{2.85cm} C{1.4cm} Y}
 \toprule
 \rowcolor{headbg}
-\textcolor{primary}{\bfseries Chỉ số (Metric)} & \textcolor{primary}{\bfseries Chiều tốt} & \textcolor{primary}{\bfseries Đo cái gì \& Cơ sở lựa chọn từ Survey Vendramin et al. (2010)} \\
+\textcolor{primary}{\bfseries Chỉ số (Metric)} & \textcolor{primary}{\bfseries Chiều tốt} & \textcolor{primary}{\bfseries Ý nghĩa và cơ sở lựa chọn} \\
 \midrule
 Silhouette (SWC) & Lớn ($\uparrow$) & So sánh độ gắn kết nội cụm với khoảng cách tới cụm lân cận gần nhất, miền $[-1,1]$. Thuộc nhóm biến thể đạt tương quan cao nhất với phân hoạch chuẩn trong khảo sát 2010. \\
 \addlinespace[3pt]
@@ -392,9 +399,68 @@ ARI \& Jaccard theo cặp & Lớn ($\uparrow$) & Đánh giá ngoài so với nh�
 \end{tabularx}
 \end{table}
 
+\subsection{Cách tính các chỉ số đánh giá}
+Tại vòng cuối, điểm $x_i$ nhận nhãn cứng $\widehat y_i=\arg\max_j U_{ij}$, ưu tiên ID cụm nhỏ nhất khi bằng nhau. Gọi $C_j$ là tập điểm của cụm cứng thứ $j$, $k$ là số cụm cứng có điểm, $n_j=|C_j|$ và $N=\sum_j n_j$. Ký hiệu $c_j$ là trung bình các điểm trong $C_j$, $\bar x$ là trung bình toàn bộ dữ liệu và $d(x,y)=\lVert x-y\rVert_2$. Các tâm $c_j$ được tính lại từ nhãn cứng.
+
+\subsubsection*{Năm chỉ số hình học nội tại}
+\noindent\textbf{Silhouette.} Với $x_i\in C_r$, đặt $a_i$ là khoảng cách trung bình tới các điểm khác trong $C_r$ và $b_i$ là khoảng cách trung bình nhỏ nhất tới một cụm khác.
+\[
+  a_i=\frac{\sum_{x_\ell\in C_r,\,\ell\ne i}d(x_i,x_\ell)}{n_r-1},
+  \qquad b_i=\min_{j\ne r}\frac{1}{n_j}\sum_{x\in C_j}d(x_i,x),
+  \qquad \mathrm{Sil}=\frac{1}{N}\sum_{i=1}^{N}s_i,
+  \quad s_i=\frac{b_i-a_i}{\max(a_i,b_i)}.
+\]
+Đặt $s_i=0$ nếu cụm của $x_i$ chỉ có một điểm hoặc nếu $a_i=b_i=0$. Giá trị gần $1$ cho thấy điểm gần cụm của mình hơn các cụm lân cận.
+
+\noindent\textbf{Calinski--Harabasz (CH).} So sánh tổng bình phương giữa cụm $S_B$ với tổng bình phương nội cụm $S_W$, có hiệu chỉnh theo số cụm và số điểm.
+\[
+  S_B=\sum_{j=1}^{k} n_j d(c_j,\bar x)^2,
+  \qquad S_W=\sum_{j=1}^{k}\sum_{x\in C_j}d(x,c_j)^2,
+  \qquad \mathrm{CH}=\frac{S_B/(k-1)}{S_W/(N-k)}.
+\]
+
+\newpage
+\noindent\textbf{Davies--Bouldin (DB).} Gọi $S_j$ là khoảng cách trung bình từ điểm trong $C_j$ tới tâm $c_j$. Với mỗi cụm, lấy tỷ số lớn nhất khi so với các cụm khác rồi tính trung bình.
+\[
+  S_j=\frac{1}{n_j}\sum_{x\in C_j}d(x,c_j),
+  \qquad \mathrm{DB}=\frac{1}{k}\sum_{j=1}^{k}\max_{\ell\ne j}
+         \frac{S_j+S_\ell}{d(c_j,c_\ell)}.
+\]
+DB thấp khi các cụm gọn và cách xa nhau.
+
+\noindent\textbf{Dunn gốc.} Lấy khoảng cách nhỏ nhất giữa các điểm khác cụm chia cho đường kính lớn nhất trong các cụm.
+\[
+  \mathrm{Dunn}=
+  \frac{\min_{j<\ell}\ \min_{x\in C_j,\,y\in C_\ell}d(x,y)}
+       {\max_j\ \max_{x,y\in C_j}d(x,y)}.
+\]
+
+\noindent\textbf{PBM.} Gọi $E_1$ là tổng khoảng cách tới tâm chung, $E_k$ là tổng khoảng cách tới tâm của cụm chứa từng điểm, và $D_k$ là khoảng cách lớn nhất giữa hai tâm cụm.
+\begin{align*}
+  E_1 &= \sum_{i=1}^{N}d(x_i,\bar x),
+  & E_k &= \sum_{j=1}^{k}\sum_{x\in C_j}d(x,c_j), \\
+  D_k &= \max_{j<\ell} d(c_j,c_\ell),
+  & \mathrm{PBM} &= \left(\frac{E_1}{E_k}\frac{D_k}{k}\right)^2 .
+\end{align*}
+
+Năm chỉ số nội tại yêu cầu $2\le k<N$. Chương trình ghi chỉ số tương ứng là không xác định nếu $S_W=0$ (CH), có hai tâm trùng nhau (DB), đường kính lớn nhất bằng $0$ (Dunn) hoặc $E_k=0$ (PBM).
+
+\subsubsection*{Hai chỉ số ngoại tại theo cặp}
+Xét từng cặp điểm không thứ tự trong tập đánh giá. Gọi $a$ là số cặp cùng cụm ở cả hai phân hoạch, $b$ là số cặp cùng nhóm tham chiếu nhưng khác cụm dự đoán, $c$ là số cặp khác nhóm tham chiếu nhưng cùng cụm dự đoán, và $d$ là số cặp khác nhóm ở cả hai phân hoạch. Với $T=a+b+c+d$, hai chỉ số được tính như sau.
+\[
+  E=\frac{(a+b)(a+c)}{T},\qquad
+  \mathrm{ARI}=\frac{a-E}{\tfrac{1}{2}[(a+b)+(a+c)]-E},
+  \qquad
+  \mathrm{Jaccard}=\frac{a}{a+b+c}.
+\]
+ARI hiệu chỉnh số cặp cùng cụm theo kỳ vọng ngẫu nhiên $E$ khi cố định số cặp cùng cụm của mỗi phân hoạch. ARI có thể âm. Jaccard đo tỷ lệ giao trên hợp của hai tập cặp cùng cụm, có giá trị từ $0$ đến $1$. Cả hai bằng $1$ khi hai phân hoạch trùng nhau. Với hai phân hoạch tương đương suy biến, chương trình quy ước ARI bằng $1$ nếu mẫu số bằng $0$. Khi cả hai tập cặp cùng cụm đều rỗng, Jaccard bằng $1$.
+
+Chương trình tính ARI và Jaccard trên toàn bộ dữ liệu và tính lại trên tập chưa cung cấp chỉ dẫn cho thuật toán. Trong thực nghiệm ở Mục~6.3, cả năm thuật toán dùng cùng tập bị che nhãn để so sánh. Thiếu nhãn tham chiếu hoặc tập đánh giá có dưới hai điểm thì hai chỉ số không xác định. Phần cài đặt nằm trong \texttt{src/metrics.py}.
+
 % =========================================================================
 % SECTION 4: VERIFICATION AGAINST PAPERS
 % =========================================================================
+\clearpage
 \section{Kiểm chứng tính chính xác so với hai bài báo gốc}
 
 Mã nguồn khớp trong dung sai làm tròn của bài báo ($0.005$ cho bảng $U$ in 2 chữ số; $0.001$ cho tâm $V$ in 3 chữ số) trên hầu hết các bảng công bố của Endo (2009) và Khang (2021), đồng thời tối ưu đúng hàm mục tiêu khi đối chiếu độc lập bằng \texttt{SciPy SLSQP} (sai số $\le 2\times 10^{-7}$). Quá trình kiểm chứng cũng ghi nhận minh bạch 3 sai khác từ chính số liệu in trong bài báo gốc (Bảng~\ref{tab:verify}).
