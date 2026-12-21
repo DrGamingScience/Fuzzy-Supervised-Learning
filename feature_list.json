@@ -989,6 +989,30 @@
       "completion_commit": "7f230cfedffb608537c2d6bb3b61bc99f006e8cc",
       "completed_at": "2026-12-21T10:31:45+07:00",
       "sequence": 33
+    },
+    {
+      "id": "DOC-007",
+      "phase": "Project 1",
+      "title": "Hiệu chỉnh công thức sSMC-FCM và tái lập Bảng 6",
+      "status": "verified",
+      "passes": true,
+      "depends_on": ["DOC-006"],
+      "files": [
+        "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex",
+        "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf",
+        "reports/table6.py",
+        "reports/table6.csv"
+      ],
+      "acceptance_criteria": [
+        "Công thức (10) khớp (19) bài gốc, làm rõ nhóm tham chiếu, kết luận và hạn chế.",
+        "Tái lập Bảng 6 và giữ bố cục báo cáo."
+      ],
+      "evidence": [
+        "600 lượt chạy khớp 100 ô sau làm tròn. XeLaTeX hai lượt, 17 trang, 11 ảnh. pytest 155/155."
+      ],
+      "completion_commit": "fd8093fbf091890f5150fc7f2f6b6d7c871c7e36",
+      "completed_at": "2026-12-21T10:48:21+07:00",
+      "sequence": 34
     }
   ],
   "phases": [
@@ -1031,7 +1055,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_DOC-006",
+  "workflow_state": "verified_through_DOC-007",
   "workflow": {
     "wid_limit": 1,
     "stages": [

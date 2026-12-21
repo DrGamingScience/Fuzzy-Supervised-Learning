@@ -2,6 +2,8 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- DOC-007 (fd8093f) đã xác minh. Báo cáo 17 trang, tái lập Bảng 6 bằng `python -m reports.table6` từ thư mục gốc.
+
 - Repo: `D:\Downloads\Semi-supervised-learning`; branch `main`.
 - Khởi động: bấm đúp `run_app.bat` hoặc `.\.venv\Scripts\python.exe -m streamlit run app.py` (`http://127.0.0.1:8501`).
 - Checkpoints đã commit tuần tự (WIP = 1):
@@ -24,6 +26,14 @@
 - DOC-006 (7f230cf) — Mục 3.1 bổ sung công thức bảy chỉ số đánh giá. PDF 17 trang, công thức ở trang in 5–6.
 
 ## Nhật ký Phiên
+
+### Phiên 042
+
+- EXE và COMMIT fd8093f. Sửa phép chia và đạo hàm ở (10), làm rõ nhóm tham chiếu, cập nhật giao thức, nhận xét và giới hạn. reports/table6.py và reports/table6.csv tái lập 600 lượt, đối chiếu độc lập bằng statistics.mean và pstdev khớp 100 ô Bảng 6 sau làm tròn. XeLaTeX hai lượt, PyMuPDF 17 trang và 11 ảnh, kiểm tra trực quan công thức, bảng, kết luận. git diff --check đạt.
+- pytest -p no:cacheprovider -o addopts= -q chạy đồng thời với thực nghiệm gặp một AppTest quá 3 giây. Chạy lại riêng cùng lệnh đạt 155/155. Đóng DOC-007.
+
+- DOC-007 INIT, 21/12/2026, main 794cbd4. Có sẵn scripts/ và src/fuzzy_supervised_learning.egg-info/ chưa theo dõi. Python .venv, NumPy 2.3.5, SciPy 1.16.3, sklearn 1.7.2. Baseline pytest -q tests/test_metrics.py tests/test_paper.py đạt 30 ca.
+- Phạm vi TeX/PDF, mã và CSV Bảng 6, hồ sơ. Đối chiếu (10) với (19) bài gốc, chạy python -m reports.table6, kiểm tra 600 kết quả, sửa nhận xét và bổ sung hạn chế, hướng phát triển. Nghiệm thu bằng pytest, XeLaTeX hai lượt, so sánh PDF và git diff --check.
 
 ### Phiên 041
 
