@@ -615,29 +615,33 @@ Bấm đúp run\_app.bat và giữ cửa sổ lệnh mở. Truy cập http://127
 
 \subsection{Chạy thử và sử dụng dữ liệu riêng}
 
-Mở Hướng dẫn và chọn Chạy demo 20 điểm. Trong Kết quả, kiểm tra U1 của điểm 9 và 10 ở vòng cuối, xấp xỉ 0.6938 với sSFCM (m = 2, B = 0.6). Chọn FCM ở thanh bên và bấm Chạy thuật toán. U1 giảm còn khoảng 0.1887. Demo thay cấu hình hiện tại, nên lưu ZIP trước khi thử.
+Mở Hướng dẫn và chọn Chạy demo 20 điểm. Trong Kết quả, kiểm tra U1 của điểm 9 và 10 ở vòng cuối, xấp xỉ 0.6938 với sSFCM (m = 2, B = 0.6). Chọn FCM ở thanh bên và bấm Chạy thuật toán. U1 giảm còn khoảng 0.1887. Demo thay cấu hình hiện tại, nên lưu ZIP trước khi thử. Với bộ 20 điểm, mở Giám sát $\to$ Chỉnh chỉ dẫn để dùng Khôi phục preset hoặc sửa chỉ dẫn bằng tay.
 
 
 Bước 1. Chọn nguồn tải tệp. Với CSV có tiêu đề x1,x2,label, chọn label làm nhãn và chỉ dùng x1, x2 làm đặc trưng. Loại cột ID. Dùng nhiều dòng và chọn Z-score nếu các cột khác đơn vị. Có thể tải tệp mẫu trong ứng dụng.
 
 
-\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_05_upload_mode.png}\caption{Chọn nguồn tải file để lấy mẫu CSV hoặc Excel và mở dữ liệu trên máy.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_05_upload_mode.png}\caption{Màn hình tải tệp dữ liệu với nút tải mẫu CSV, Excel và vùng chọn tệp trên máy.}\end{figure}
 
-Bước 2. Chọn Iris và chế độ So sánh cả năm. Trong Giám sát, đặt tỷ lệ tiết lộ 15\%, chọn phân tầng đều theo lớp, đặt B = 0.6 rồi bấm Áp dụng che nhãn. Kiểm tra lại biểu đồ ở Dữ liệu với tùy chọn che nhãn được bật.
+Bước 2. Chọn Iris và chế độ So sánh cả năm. Mở Giám sát $\to$ Tạo từ nhãn thật, đặt tỷ lệ tiết lộ 15\%, chọn Phân tầng đều theo lớp, đặt B = 0.6 rồi bấm Áp dụng che nhãn. Mở Chỉnh chỉ dẫn để kiểm tra hoặc sửa các điểm vừa được tiết lộ. Có thể xem biểu đồ che nhãn trong Dữ liệu.
 
 
-\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_01_data_blur.png}\caption{Tab Dữ liệu hiển thị hình chiếu PCA của Iris và bảng đặc trưng.}\end{figure}
+\newpage
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth,height=8cm,keepaspectratio]{assets/app_01_data_blur.png}\caption{Hình chiếu PCA của Iris trong tab Dữ liệu. Điểm được tiết lộ có màu theo lớp, các điểm bị che có màu xám.}\end{figure}
 
-\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_02_matrix_editor.png}\caption{Tab Giám sát cho phép sửa B và cụm đích theo từng ID.}\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\textwidth,height=4.2cm,keepaspectratio]{assets/app_07_iris_supervision.png}\par\smallskip
+\includegraphics[width=0.98\textwidth,height=6.2cm,keepaspectratio]{assets/app_02_matrix_editor.png}
+\caption{Hai tab con của Giám sát. Trên, tạo chỉ dẫn cho Iris theo tỷ lệ tiết lộ. Dưới, chỉnh cụm đích hoặc khôi phục preset cho bộ 20 điểm khi chạy riêng sSMC-FCM. Bảng không hiện cột B.}\end{figure}
 
-Bước 3. Với sSFCM và eSFCM, nhập các cận dưới B từ 0 đến 1, tổng mỗi hàng $\leq$ 1. Nếu nút chạy bị khóa, kiểm tra hàng báo lỗi và bảng tâm. sSMC-FCM dùng cụm đích và M′. FCM bỏ qua chỉ dẫn. Mở Thiết lập nâng cao để đổi tham số, tâm khởi tạo hoặc giới hạn vòng.
+Bước 3. Với sSFCM và eSFCM, nhập cận dưới B từ 0 đến 1 trong Chỉnh chỉ dẫn, tổng mỗi hàng $\leq$ 1. Khi chạy riêng sSMC-FCM, giao diện ẩn ô B. Chọn Cụm đích trong Chỉnh chỉ dẫn và đặt $M'$ trong Thiết lập nâng cao. FCM bỏ qua chỉ dẫn. Nếu nút chạy bị khóa, kiểm tra hàng báo lỗi và bảng tâm.
 
 
 \newpage
 Bấm Chạy thuật toán ở thanh bên. Trong Kết quả, chọn thuật toán và kéo thanh Vòng lặp để xem lại tâm và ma trận $U$. Các chỉ số tổng hợp phản ánh vòng cuối. Với dữ liệu nhiều chiều, có thể chọn PCA hoặc hai đặc trưng.
 
 
-\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_03_results_snapshot.png}\caption{Kết quả sSFCM trên Iris, các chỉ số cuối và thanh chọn vòng lặp.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth,height=12cm,keepaspectratio]{assets/app_03_results_snapshot.png}\caption{Kết quả sSFCM ($m>1$) trên Iris, các chỉ số cuối và thanh chọn vòng lặp.}\end{figure}
 
 Bước 4. Xem hậu kiểm ở cuối Kết quả, sau đó tải ZIP để lưu cấu hình JSON và các bảng CSV. Nếu đã thay đổi thiết lập, hãy chạy lại trước khi tải. Khi thiếu nhãn thật, ứng dụng vẫn tính các chỉ số hình học nhưng không có ARI và Jaccard.
 
@@ -648,9 +652,10 @@ Accuracy được tính sau khi gióng nhãn bằng thuật toán Hungarian trê
 Tab So sánh hiển thị cả năm thuật toán sau khi chạy chế độ tương ứng. Chỉ so sánh trực tiếp các chỉ số trên cùng tập điểm. Trong giao diện, FCM tính trên mọi điểm, còn các thuật toán khác loại điểm có chỉ dẫn tương ứng ở cột chưa giám sát. Bảng 6 dùng chung tập điểm bị che cho cả năm thuật toán.
 
 
-\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_04_truth_comparison.png}\caption{Hậu kiểm Iris và nút tải ZIP ở cuối tab Kết quả.}\end{figure}
+\newpage
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth,height=10.45cm,keepaspectratio]{assets/app_04_truth_comparison.png}\caption{Hậu kiểm Iris và nút Tải ZIP của lần chạy đang hiển thị ở cuối tab Kết quả.}\end{figure}
 
-\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{assets/app_06_metrics_charts.png}\caption{Tab So sánh hiển thị bảng chỉ số và biểu đồ theo nhóm.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth,height=10.45cm,keepaspectratio]{assets/app_06_metrics_charts.png}\caption{Tab So sánh hiển thị bảng chỉ số và các biểu đồ nội tại, ngoại tại của năm thuật toán.}\end{figure}
 
 \subsection{Thực nghiệm che nhãn trên Iris và Wine với 30 seed}
 Tỷ lệ tiết lộ đặt ở $15\%$, làm tròn theo từng lớp. Iris (4 chiều) tiết lộ $24/150=16\%$, Wine (13 chiều, Z-score) tiết lộ $27/178\approx15.17\%$. Cả hai có 3 lớp, $B=0.6$, $M'=8$, $\lambda=1$ (Iris) hoặc $0.2$ (Wine).
