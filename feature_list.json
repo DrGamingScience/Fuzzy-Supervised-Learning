@@ -1124,6 +1124,20 @@
         "completion_commit": "9e9de7590a1dec4a1ded213f7f0c8188474d3626",
         "completed_at": "2026-12-21T15:58:20+07:00",
         "sequence": 41
+      },
+      {
+        "id": "DOC-013",
+        "phase": "Project 1",
+        "title": "Căn chữ đầu trang với đường kẻ",
+        "status": "verified",
+        "passes": true,
+        "depends_on": ["DOC-012"],
+        "files": ["reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex", "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf"],
+        "acceptance_criteria": ["Hạ chữ đầu trang 2,5 pt, giữ đường kẻ và bố cục."],
+        "evidence": ["XeLaTeX hai lượt, PDF 18 trang, pdftotext -layout giống từng byte. Đối chiếu ảnh render đầu trang trước và sau."],
+        "completion_commit": "aff5afbac1ced81ac8dd63826dca68ced636f2e1",
+        "completed_at": "2026-12-21T16:01:51+07:00",
+        "sequence": 42
     }
   ],
   "phases": [
@@ -1166,7 +1180,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_DOC-012",
+  "workflow_state": "verified_through_DOC-013",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -1205,6 +1219,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "DOC-012 thêm mục lục báo cáo, commit local"
+    "authorized_scope": "DOC-013 căn chữ đầu trang, commit local"
   }
 }

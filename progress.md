@@ -2,6 +2,8 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- DOC-013 (aff5afb) đã xác minh. Hạ chữ đầu trang 2,5 pt, PDF 18 trang.
+
 - DOC-012 (9e9de75) đã xác minh. PDF 18 trang, có mục lục ngay sau bìa.
 
 - DOC-011 (6b41c06) đã xác minh. Bìa ghi PGS TS Trần Đình Khang, PDF 17 trang.
@@ -40,6 +42,13 @@
 - DOC-006 (7f230cf) — Mục 3.1 bổ sung công thức bảy chỉ số đánh giá. PDF 17 trang, công thức ở trang in 5–6.
 
 ## Nhật ký Phiên
+
+### Phiên 050
+
+- DOC-013, WIP = 1. INIT main 7058b69, PDF nền 18 trang. Phạm vi TeX/PDF, hạ chữ đầu trang 2,5 pt.
+- EXE XeLaTeX hai lượt. So sánh ảnh render đầu trang và pdftotext -layout, giữ đường kẻ và nội dung. git diff --check đạt.
+- COMMIT aff5afb. Đóng nhiệm vụ.
+
 
 ### Phiên 049
 
