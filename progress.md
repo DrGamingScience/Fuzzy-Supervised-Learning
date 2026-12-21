@@ -2,6 +2,8 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- DOC-012 (9e9de75) đã xác minh. PDF 18 trang, có mục lục ngay sau bìa.
+
 - DOC-011 (6b41c06) đã xác minh. Bìa ghi PGS TS Trần Đình Khang, PDF 17 trang.
 
 - DOC-010 (bb591c2) đã xác minh. Hình 5–10 và hướng dẫn cập nhật ở trang in 11–14.
@@ -38,6 +40,13 @@
 - DOC-006 (7f230cf) — Mục 3.1 bổ sung công thức bảy chỉ số đánh giá. PDF 17 trang, công thức ở trang in 5–6.
 
 ## Nhật ký Phiên
+
+### Phiên 049
+
+- DOC-012, WIP = 1. INIT main cf012c4, PDF nền 17 trang, XeLaTeX 25.12. Phạm vi TeX/PDF, thêm mục lục và giữ số trang phần nội dung.
+- EXE XeLaTeX ba lượt. Poppler render trang mục lục, pdfinfo kiểm tra đích liên kết và pdftotext -layout xác nhận các trang cũ giống từng byte sau khi bỏ trang mới. git diff --check đạt.
+- COMMIT 9e9de75. Đóng nhiệm vụ.
+
 
 ### Phiên 048
 

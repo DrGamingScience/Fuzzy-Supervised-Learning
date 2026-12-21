@@ -1110,6 +1110,20 @@
         "completion_commit": "6b41c067dab19c8109d0fe2b1cb2c4cf7beab425",
         "completed_at": "2026-12-21T15:54:05+07:00",
         "sequence": 40
+      },
+      {
+        "id": "DOC-012",
+        "phase": "Project 1",
+        "title": "Thêm mục lục tự động vào báo cáo",
+        "status": "verified",
+        "passes": true,
+        "depends_on": ["DOC-011"],
+        "files": ["reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex", "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf"],
+        "acceptance_criteria": ["Mục lục nằm ngay sau bìa, có mục và tiểu mục kèm số trang và liên kết."],
+        "evidence": ["XeLaTeX ba lượt, PDF 18 trang. Xem ảnh render mục lục, kiểm tra đích liên kết qua pdfinfo. Kết quả pdftotext -layout từng trang cũ giữ nguyên."],
+        "completion_commit": "9e9de7590a1dec4a1ded213f7f0c8188474d3626",
+        "completed_at": "2026-12-21T15:58:20+07:00",
+        "sequence": 41
     }
   ],
   "phases": [
@@ -1152,7 +1166,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_DOC-011",
+  "workflow_state": "verified_through_DOC-012",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -1191,6 +1205,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "DOC-011 cập nhật thông tin giảng viên trên bìa, commit local"
+    "authorized_scope": "DOC-012 thêm mục lục báo cáo, commit local"
   }
 }
