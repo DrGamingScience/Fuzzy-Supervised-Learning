@@ -44,7 +44,14 @@ def test_streamlit_starts_serves_and_stops(tmp_path):
                 assert response.status == 200
                 assert b"<html" in response.read().lower()
         finally:
-            server.terminate()
+            # Trên Windows, python.exe của venv có thể chỉ là launcher.
+            if os.name == "nt" and server.poll() is None:
+                subprocess.run(
+                    ["taskkill", "/PID", str(server.pid), "/T", "/F"],
+                    check=True, timeout=10, creationflags=subprocess.CREATE_NO_WINDOW,
+                )
+            else:
+                server.terminate()
             try:
                 server.wait(timeout=10)
             except subprocess.TimeoutExpired:

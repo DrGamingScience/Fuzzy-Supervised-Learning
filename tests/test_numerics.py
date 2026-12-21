@@ -52,3 +52,14 @@ def test_near_one_fuzzifier_and_multiple_zero_centers():
     V=np.array([[0.,0],[0,0]])
     U=update_membership(X,V,Config(m=np.nextafter(1.,2.)))
     np.testing.assert_allclose(U,0.5)
+
+
+def test_ssmc_large_target_exponent_root_outside_old_bracket():
+    # Hằng số log bằng 0 nhưng nghiệm nằm ngoài [-2, 2].
+    X = np.array([[0.], [2.]])
+    V = np.array([[1.], [5.]])
+    config = Config('ssmc', m=2, m_prime=50)
+    row = update_membership(X, V, config, targets=np.array([0, -1]))[0]
+    assert np.all(row > 0)
+    assert row.sum() == pytest.approx(1, abs=1e-12)
+    assert 50 * row[0]**49 == pytest.approx(2 * 25 * row[1], abs=1e-10)

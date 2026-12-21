@@ -188,7 +188,8 @@ def _ssmc_row(d2, k, config):
     def equation(z):
         return (-(config.m_prime-1)*np.logaddexp(0,-z)
                 +(config.m-1)*np.logaddexp(0,z)+constant)
-    bound=abs(constant)/min(config.m-1,config.m_prime-1)+2
+    # Đạo hàm f bị chặn dưới bởi min(M-1, M'-1), nên |z*| <= |f(0)| / min.
+    bound=abs(equation(0.0))/min(config.m-1,config.m_prime-1)+2
     if not np.isfinite(bound):
         raise ValueError('Không lập được khoảng chặn nghiệm; tham số quá cực đoan.')
     z=brentq(equation,-bound,bound,xtol=config.root_tol,rtol=4*np.finfo(float).eps,maxiter=200)
