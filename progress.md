@@ -2,6 +2,8 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- DOC-009 (e0efb23) đã xác minh. PDF 17 trang, bảng và khung nền trắng, chữ và đường kẻ đen.
+
 - DOC-008 (c9b0e94) đã xác minh. PDF 17 trang, chữ đen và nền xám, giữ màu hình nhúng.
 
 - AUD-001 (5d120b1) đã xác minh. Audit tại reports/AUDIT.md, PDF 17 trang, 156 kiểm thử đạt. Không có task đang mở.
@@ -30,6 +32,13 @@
 - DOC-006 (7f230cf) — Mục 3.1 bổ sung công thức bảy chỉ số đánh giá. PDF 17 trang, công thức ở trang in 5–6.
 
 ## Nhật ký Phiên
+
+### Phiên 045
+
+- DOC-009, WIP = 1. INIT main 44fe2d2 và PDF nền 17 trang. Hai thư mục chưa theo dõi đã có sẵn. Phạm vi TeX/PDF, bỏ tô xám và giữ bố cục.
+- EXE XeLaTeX hai lượt, pdftotext -layout giống từng byte. Poppler render 17 trang, xem bảng và khung ở trang in 1, 4, 15. git diff --check đạt.
+- COMMIT e0efb23. Đóng nhiệm vụ.
+
 
 ### Phiên 044
 

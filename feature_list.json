@@ -1054,6 +1054,20 @@
         "completion_commit": "c9b0e9496c9cd0598bb6f3e63646ec6b343fd3ad",
         "completed_at": "2026-12-21T15:15:53+07:00",
         "sequence": 36
+      },
+      {
+        "id": "DOC-009",
+        "phase": "Project 1",
+        "title": "Bỏ nền xám trong báo cáo",
+        "status": "verified",
+        "passes": true,
+        "depends_on": ["DOC-008"],
+        "files": ["reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex", "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf"],
+        "acceptance_criteria": ["Bảng và khung nền trắng, chữ và đường kẻ đen."],
+        "evidence": ["XeLaTeX hai lượt, PDF 17 trang. pdftotext -layout giống từng byte. Poppler render và kiểm tra trang in 1, 4, 15."],
+        "completion_commit": "e0efb23d2b0023f753e83fb417a395b16252a74a",
+        "completed_at": "2026-12-21T15:17:55+07:00",
+        "sequence": 37
     }
   ],
   "phases": [
@@ -1096,7 +1110,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_DOC-008",
+  "workflow_state": "verified_through_DOC-009",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -1135,6 +1149,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "DOC-008 thống nhất màu chữ báo cáo, commit local"
+    "authorized_scope": "DOC-009 bỏ nền xám, commit local"
   }
 }
