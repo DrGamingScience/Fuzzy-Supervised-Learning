@@ -45,6 +45,43 @@ def test_wine_zscore_and_pca_visualization():
     assert exp.results['ssfcm'].membership.shape == (178, 3)
 
 
+def test_ssmc_label_masking_and_manual_target():
+    app = AppTest.from_file(APP).run(timeout=20)
+    app.selectbox(key='data_source').select('iris').run(timeout=20)
+    app.selectbox(key='algorithm').select('ssmc').run(timeout=20)
+    assert all(widget.key != 'mask_b_val' for widget in app.number_input)
+    app.button(key='apply_label_mask').click().run(timeout=20)
+    targets = app.session_state['supervision_matrix_targets']
+    revealed = np.flatnonzero(targets >= 0)
+    assert len(revealed) == 24
+
+    point = revealed[0]
+    target = (int(targets[point]) + 1) % 3
+    key = f"supervision_editor_{app.session_state['editor_revision']}"
+    app.session_state[key] = {
+        'edited_rows': {0: {'target_cluster': target + 1}},
+        'added_rows': [],
+        'deleted_rows': [],
+    }
+    app.button(key='run').click().run(timeout=20)
+    assert not app.exception and not app.error
+    assert app.session_state['experiment'].targets[point] == target
+
+    app.radio(key='supervision_mode').set_value(
+        'Ma trận độ thuộc N × C (điền trực tiếp U/B)'
+    ).run(timeout=20)
+    app.selectbox(key='matrix_filter').select('Hiện toàn bộ N điểm').run(timeout=20)
+    key = f"matrix_editor_{app.session_state['matrix_revision']}"
+    app.session_state[key] = {
+        'edited_rows': {int(point): {'Cụm đích': target + 1}},
+        'added_rows': [],
+        'deleted_rows': [],
+    }
+    app.button(key='run').click().run(timeout=20)
+    assert not app.exception and not app.error
+    assert app.session_state['experiment'].targets[point] == target
+
+
 def test_matrix_supervision_multi_cell_and_sum_validation():
     app = AppTest.from_file(APP).run(timeout=20)
     app.selectbox(key='algorithm').select('ssfcm').run(timeout=20)

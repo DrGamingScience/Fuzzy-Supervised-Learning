@@ -37,7 +37,7 @@ Tài liệu này hướng dẫn nhanh cách khởi chạy, thao tác toàn bộ 
    - Ô tích **Che nhãn (Blur)** để thể hiện góc nhìn của thuật toán (ẩn nhãn thật).
    - Bảng tọa độ tách riêng nhãn tham chiếu khỏi ma trận $X$.
 3. **tab Giám sát — Chỉ dẫn giám sát (`B` / Cụm đích):**
-   - Hộp **Che nhãn tự động (Label Masking / Blur)** (khi dữ liệu có nhãn thật ngoài bộ 20 điểm): chọn `Tỷ lệ tiết lộ (%)`, `Phân tầng đều theo lớp` / `Ngẫu nhiên`, `Giá trị B tiết lộ`, rồi bấm **`Áp dụng che nhãn`**.
+   - Tab con **Tạo từ nhãn thật** (khi dữ liệu có nhãn thật ngoài bộ 20 điểm): chọn `Tỷ lệ tiết lộ (%)`, `Phân tầng đều theo lớp` / `Ngẫu nhiên`, `Giá trị B tiết lộ`, rồi bấm **`Áp dụng che nhãn`**. Với sSMC-FCM, tab này tạo cụm đích và M′ được đặt trong Thiết lập nâng cao.
    - Hai kiểu chỉnh sửa: **`Bảng danh sách gọn`** và **`Ma trận độ thuộc N × C (điền trực tiếp U/B)`** (điền thẳng vào các ô `B1..BC`, tự kiểm tra từng ô $\in [0,1]$ và tổng hàng $\le 1$).
 4. **Tab Kết quả và Xuất ZIP:**
    - Thanh trượt **`Vòng lặp`** xem lại $U$, tâm cụm ($\times$), điểm giám sát ($\diamond$) và đường hội tụ $J$ ở mọi vòng mà không chạy lại thuật toán.
@@ -52,7 +52,7 @@ Tài liệu này hướng dẫn nhanh cách khởi chạy, thao tác toàn bộ 
 **Ví dụ mẫu — đặt điểm 9 vào cụm 1 với B = 0.75**
 
 1. Ở thanh bên, chọn **Bộ 20 điểm bài báo → Chạy một thuật toán → sSFCM (m > 1)**. Giữ tâm demo. Chọn preset trước nếu cần, vì đổi preset sẽ thay các dòng đã sửa.
-2. Mở **Giám sát → Bảng danh sách gọn**. Tìm dòng ID 9 có sẵn. Nhấp đúp vào ô **B (độ thuộc)**, gõ `0.75` rồi nhấn **Enter**. Bỏ dấu **Bật** ở ID 10 nếu chỉ muốn giám sát điểm 9.
+2. Mở **Giám sát → Chỉnh chỉ dẫn → Bảng danh sách gọn**. Tìm dòng ID 9 có sẵn. Nhấp đúp vào ô **B (độ thuộc)**, gõ `0.75` rồi nhấn **Enter**. Bỏ dấu **Bật** ở ID 10 nếu chỉ muốn giám sát điểm 9.
 
 | Bật | ID điểm | Cụm đích | B (độ thuộc) |
 | :--- | ---: | ---: | ---: |
@@ -64,7 +64,7 @@ Tài liệu này hướng dẫn nhanh cách khởi chạy, thao tác toàn bộ 
 
 #### Một điểm có chỉ dẫn cho nhiều cụm
 
-Chọn **Giám sát → Ma trận độ thuộc N × C**. Chọn **Hiện toàn bộ N điểm** hoặc thêm ID cần sửa trong bộ lọc trước khi nhập. Ví dụ, tại ID 9, đặt **B1 = 0.60** và **B2 = 0.25**, các ô B khác bằng 0. Tổng bằng 0.85, thuật toán phân bổ 0.15 còn lại. Nếu tổng vượt 1, giảm một ô rồi nhấn Enter.
+Chọn **Giám sát → Chỉnh chỉ dẫn → Ma trận độ thuộc N × C**. Chọn **Hiện toàn bộ N điểm** hoặc thêm ID cần sửa trong bộ lọc trước khi nhập. Ví dụ, tại ID 9, đặt **B1 = 0.60** và **B2 = 0.25**, các ô B khác bằng 0. Tổng bằng 0.85, thuật toán phân bổ 0.15 còn lại. Nếu tổng vượt 1, giảm một ô rồi nhấn Enter.
 
 #### Chọn đúng loại chỉ dẫn
 
@@ -98,8 +98,8 @@ Chọn **Giám sát → Ma trận độ thuộc N × C**. Chọn **Hiện toàn 
 1. Đổi **Nguồn dữ liệu:** `Iris chuẩn (150 điểm, 4 chiều, 3 lớp)`, giữ nguyên `Giữ nguyên tọa độ gốc`, **Chế độ:** `So sánh cả năm`, **Số cụm C:** `3`, **Preset M′:** `8.0`.
 2. Tại tab Dữ liệu: bật/tắt ô **Che nhãn (Blur)** trên biểu đồ **PCA 2D** (`PC1 92.5%`, `PC2 5.3%`) để minh họa việc ẩn nhãn thật khỏi thuật toán.
 3. Tại tab Giám sát:
-   - Trong hộp **Che nhãn tự động**, chọn `15%`, `Phân tầng đều theo lớp`, `B = 0.6`, bấm **`Áp dụng che nhãn`** (tiết lộ 24/150 điểm, che 126 điểm).
-   - Chuyển sang **`Ma trận độ thuộc N × C (điền trực tiếp U/B)`**, sửa thử một ô `B1`/`B2` (hoặc thử nhập tổng hàng $> 1$ để chứng minh hệ thống bắt lỗi và chặn chạy sai).
+   - Trong **Tạo từ nhãn thật**, chọn `15%`, `Phân tầng đều theo lớp`, `B = 0.6`, bấm **`Áp dụng che nhãn`** (tiết lộ 24/150 điểm, che 126 điểm).
+   - Mở **Chỉnh chỉ dẫn** rồi chọn **`Ma trận độ thuộc N × C (điền trực tiếp U/B)`**, sửa thử một ô `B1`/`B2` (hoặc thử nhập tổng hàng $> 1$ để chứng minh hệ thống bắt lỗi và chặn chạy sai).
 4. Bấm **`Chạy thuật toán`** → xem biểu đồ PCA 2D, thanh trượt vòng lặp, màn hình **Mở nhãn thật hậu kiểm**, mở tab So sánh để xem hai biểu đồ, rồi quay lại cuối Kết quả để tải ZIP.
 
 ### Kịch bản 3 — Nạp dữ liệu ngoài (1 phút): Chứng minh hoạt động trên bộ dữ liệu bất kỳ

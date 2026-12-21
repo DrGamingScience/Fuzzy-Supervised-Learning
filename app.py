@@ -390,7 +390,7 @@ with guide_tab:
 **Ví dụ mẫu — đặt điểm 9 vào cụm 1 với B = 0.75**
 
 1. Ở thanh bên, chọn **Bộ 20 điểm bài báo → Chạy một thuật toán → sSFCM (m > 1)**. Giữ tâm demo. Chọn preset trước nếu cần, vì đổi preset sẽ thay các dòng đã sửa.
-2. Mở **Giám sát → Bảng danh sách gọn**. Tìm dòng ID 9 có sẵn. Nhấp đúp vào ô **B (độ thuộc)**, gõ `0.75` rồi nhấn **Enter**. Bỏ dấu **Bật** ở ID 10 nếu chỉ muốn giám sát điểm 9.
+2. Mở **Giám sát → Chỉnh chỉ dẫn → Bảng danh sách gọn**. Tìm dòng ID 9 có sẵn. Nhấp đúp vào ô **B (độ thuộc)**, gõ `0.75` rồi nhấn **Enter**. Bỏ dấu **Bật** ở ID 10 nếu chỉ muốn giám sát điểm 9.
 
 | Bật | ID điểm | Cụm đích | B (độ thuộc) |
 | :--- | ---: | ---: | ---: |
@@ -402,7 +402,7 @@ with guide_tab:
 
 #### Một điểm có chỉ dẫn cho nhiều cụm
 
-Chọn **Giám sát → Ma trận độ thuộc N × C**. Chọn **Hiện toàn bộ N điểm** hoặc thêm ID cần sửa trong bộ lọc trước khi nhập. Ví dụ, tại ID 9, đặt **B1 = 0.60** và **B2 = 0.25**, các ô B khác bằng 0. Tổng bằng 0.85, thuật toán phân bổ 0.15 còn lại. Nếu tổng vượt 1, giảm một ô rồi nhấn Enter.
+Chọn **Giám sát → Chỉnh chỉ dẫn → Ma trận độ thuộc N × C**. Chọn **Hiện toàn bộ N điểm** hoặc thêm ID cần sửa trong bộ lọc trước khi nhập. Ví dụ, tại ID 9, đặt **B1 = 0.60** và **B2 = 0.25**, các ô B khác bằng 0. Tổng bằng 0.85, thuật toán phân bổ 0.15 còn lại. Nếu tổng vượt 1, giảm một ô rồi nhấn Enter.
 
 #### Chọn đúng loại chỉ dẫn
 
@@ -503,57 +503,64 @@ with data_tab:
 
 
 with supervision_tab:
+    can_generate_supervision = reference is not None and data_source != 'paper_20'
+    targets_only = algorithm == 'ssmc' and not compare
+    auto_tab, edit_tab = st.tabs(
+        ['Tạo từ nhãn thật', 'Chỉnh chỉ dẫn'],
+        default='Tạo từ nhãn thật' if can_generate_supervision else 'Chỉnh chỉ dẫn',
+    )
+
+with auto_tab:
+    if not can_generate_supervision:
+        st.info('Nguồn dữ liệu này dùng chỉ dẫn nhập tay. Mở tab Chỉnh chỉ dẫn.')
+    else:
+        mc1, mc2, *b_column, action_column = st.columns([1, 1.3, 1.2] if targets_only else [1, 1.3, 1, 1.2])
+        reveal_pct = mc1.number_input(
+            'Tỷ lệ tiết lộ (%)', min_value=0, max_value=100, value=15, step=5, key='mask_reveal_pct'
+        )
+        mask_strategy = mc2.selectbox(
+            'Cách chọn điểm tiết lộ',
+            ['stratified', 'random'],
+            format_func=lambda s: 'Phân tầng đều theo lớp' if s == 'stratified' else 'Ngẫu nhiên',
+            key='mask_strategy',
+        )
+        mask_b_val = st.session_state.get('mask_b_val', 0.6)
+        if targets_only:
+            # Giữ mức B đã nhập khi người dùng quay lại thuật toán dùng B.
+            st.session_state['mask_b_val'] = mask_b_val
+            st.caption('sSMC-FCM lấy cụm đích từ nhãn được tiết lộ. Chỉnh M′ trong Thiết lập nâng cao.')
+        else:
+            mask_b_val = b_column[0].number_input(
+                'Giá trị B tiết lộ', min_value=0.0, max_value=1.0, value=0.6, step=0.1, key='mask_b_val'
+            )
+        st.caption('Áp dụng lại sẽ thay bộ chỉ dẫn hiện tại. Xem và sửa bộ mới ở tab Chỉnh chỉ dẫn.')
+        if action_column.button('Áp dụng che nhãn', key='apply_label_mask', width='stretch'):
+            try:
+                B_masked, t_masked, rev_mask = mask_labels_for_supervision(
+                    reference,
+                    n_clusters=n_clusters,
+                    reveal_ratio=float(reveal_pct) / 100.0,
+                    membership_level=float(mask_b_val),
+                    seed=int(seed),
+                    strategy=mask_strategy,
+                )
+                _sync_supervision_state(B_masked, t_masked)
+                st.success(
+                    f'Đã tiết lộ {int(rev_mask.sum())}/{n_samples} điểm ({int(rev_mask.sum()) / n_samples * 100:.1f}%); '
+                    f'che nhãn {n_samples - int(rev_mask.sum())} điểm để thuật toán tự đoán.'
+                )
+            except ValueError as exc:
+                st.error(str(exc))
+
+with edit_tab:
     if not compare and algorithm == 'fcm':
         st.info('FCM bỏ qua chỉ dẫn. Để tự nhập B, chọn sSFCM (m > 1) ở thanh bên. Để nhập cụm đích và M′, chọn sSMC-FCM.')
-    elif not compare and algorithm == 'ssmc':
-        st.info('Chọn cụm đích cho mỗi điểm. sSMC-FCM dùng M′ và bỏ qua giá trị B.')
+    elif targets_only:
+        st.caption('Chọn Cụm đích cho mỗi điểm. Chỉnh M′ ở thanh bên → Thiết lập nâng cao.')
     else:
         st.caption('Nhập cận dưới B, tổng mỗi hàng ≤ 1. U là kết quả sau khi chạy. '
                    'Trong danh sách gọn, Cụm đích cho biết B áp dụng vào cụm nào.')
-    if compare or algorithm != 'fcm':
-        st.markdown('**Tự nhập chỉ dẫn cho từng điểm**')
-        if algorithm == 'ssmc' and not compare:
-            st.caption('Nhấp đúp vào Cụm đích, nhập số cụm rồi nhấn Enter. '
-                       'Đổi M′ ở thanh bên → Thiết lập nâng cao → M′ nhập tay.')
-        else:
-            st.info('Chọn Bảng danh sách gọn bên dưới. Nhấp đúp ô B (độ thuộc), gõ 0.75 rồi nhấn Enter. '
-                    'Bạn có thể nhập mức khác preset. Muốn đặt nhiều cận dưới cho một điểm, chọn Ma trận độ thuộc.')
-    # Công cụ tự động Che nhãn (Blur) & Tiết lộ một phần nhãn thật
-    if reference is not None and data_source != 'paper_20':
-        with st.container(border=True):
-            st.markdown('**Che nhãn tự động (Label Masking / Blur) từ nhãn thật**')
-            mc1, mc2, mc3, mc4 = st.columns([1, 1.1, 1, 1.2])
-            reveal_pct = mc1.number_input(
-                'Tỷ lệ tiết lộ (%)', min_value=0, max_value=100, value=15, step=5, key='mask_reveal_pct'
-            )
-            mask_strategy = mc2.selectbox(
-                'Cách chọn điểm tiết lộ',
-                ['stratified', 'random'],
-                format_func=lambda s: 'Phân tầng đều theo lớp' if s == 'stratified' else 'Ngẫu nhiên',
-                key='mask_strategy',
-            )
-            mask_b_val = mc3.number_input(
-                'Giá trị B tiết lộ', min_value=0.0, max_value=1.0, value=0.6, step=0.1, key='mask_b_val'
-            )
-            if mc4.button('Áp dụng che nhãn', key='apply_label_mask', width='stretch'):
-                try:
-                    B_masked, t_masked, rev_mask = mask_labels_for_supervision(
-                        reference,
-                        n_clusters=n_clusters,
-                        reveal_ratio=float(reveal_pct) / 100.0,
-                        membership_level=float(mask_b_val),
-                        seed=int(seed),
-                        strategy=mask_strategy,
-                    )
-                    _sync_supervision_state(B_masked, t_masked)
-                    st.success(
-                        f'Đã tiết lộ {int(rev_mask.sum())}/{n_samples} điểm ({int(rev_mask.sum()) / n_samples * 100:.1f}%); '
-                        f'che nhãn {n_samples - int(rev_mask.sum())} điểm để thuật toán tự đoán.'
-                    )
-                except ValueError as exc:
-                    st.error(str(exc))
-
-
+        st.caption('Nhấp đúp ô B (độ thuộc), nhập mức như 0.75 rồi nhấn Enter.')
     editor = st.expander('Chuẩn bị chỉ dẫn cho lần so sánh') if not compare and algorithm == 'fcm' else st.container()
     with editor:
         ctrl1, ctrl2 = st.columns([2.2, 1])
@@ -594,18 +601,19 @@ with supervision_tab:
                 num_rows='dynamic',
                 hide_index=True,
                 width='stretch',
-                disabled=['membership'] if algorithm == 'ssmc' and not compare else [],
                 column_config={
                     'enabled': st.column_config.CheckboxColumn('Bật', default=True),
                     'point_id': st.column_config.NumberColumn('ID điểm', min_value=1, max_value=n_samples, step=1, required=True),
                     'target_cluster': st.column_config.NumberColumn('Cụm đích', min_value=1, max_value=n_clusters, step=1, required=True),
-                    'membership': st.column_config.NumberColumn('B (độ thuộc)', min_value=0.0, max_value=1.0, step=0.1, required=True),
+                    'membership': None if targets_only else st.column_config.NumberColumn(
+                        'B (độ thuộc)', min_value=0.0, max_value=1.0, step=0.1, required=True
+                    ),
                 },
             )
             if compare or algorithm != 'fcm':
                 try:
                     B, targets = supervision_from_rows(
-                        rows, n_samples, n_clusters, use_membership=(compare or algorithm != 'ssmc')
+                        rows, n_samples, n_clusters, use_membership=not targets_only
                     )
                     st.session_state['supervision_matrix_B'] = B.copy()
                     st.session_state['supervision_matrix_targets'] = targets.copy()
@@ -615,7 +623,7 @@ with supervision_tab:
         else:
             st.caption(
                 'Chọn ID trong bộ lọc, rồi điền Cụm đích (sSMC).'
-                if algorithm == 'ssmc' and not compare else
+                if targets_only else
                 'Chọn ID trong bộ lọc trước khi sửa. Ví dụ B1 = 0.60, B2 = 0.25, các ô B khác bằng 0. '
                 'Tổng mỗi hàng tối đa 1. Nhấn Enter sau khi nhập từng ô.'
             )
@@ -649,7 +657,7 @@ with supervision_tab:
                 'Cụm đích': st.column_config.NumberColumn('Cụm đích (sSMC)', min_value=1, max_value=n_clusters, step=1),
             }
             for k in range(n_clusters):
-                col_cfg[f'B{k + 1}'] = st.column_config.NumberColumn(
+                col_cfg[f'B{k + 1}'] = None if targets_only else st.column_config.NumberColumn(
                     f'B{k + 1}', min_value=0.0, max_value=1.0, step=0.05, format='%.4f'
                 )
             matrix_key = f"matrix_editor_{st.session_state.get('matrix_revision', 0)}"
@@ -663,7 +671,7 @@ with supervision_tab:
             if compare or algorithm != 'fcm':
                 try:
                     B_sub, t_sub = supervision_from_matrix(
-                        edited_matrix, n_samples, n_clusters, use_membership=(compare or algorithm != 'ssmc')
+                        edited_matrix, n_samples, n_clusters, use_membership=not targets_only
                     )
                     # Giữ nguyên các điểm không hiển thị trong bộ lọc, cập nhật phần đã chỉnh sửa
                     B = base_B.copy()
