@@ -125,6 +125,7 @@
 % =========================================================================
 % COVER PAGE
 % =========================================================================
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \begin{tikzpicture}[remember picture, overlay]
   \draw[primary, line width=1.2pt]
@@ -179,7 +180,13 @@ Mã số sinh viên & 202416203 \\
 \vspace*{0.8cm}
 \end{titlepage}
 
-\setcounter{page}{1}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\renewcommand{\contentsname}{Mục lục}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
 
 % =========================================================================
 % SECTION 1: INTRODUCTION, MOTIVATION & ARCHITECTURE
