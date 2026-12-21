@@ -2,6 +2,8 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- DOC-008 (c9b0e94) đã xác minh. PDF 17 trang, chữ đen và nền xám, giữ màu hình nhúng.
+
 - AUD-001 (5d120b1) đã xác minh. Audit tại reports/AUDIT.md, PDF 17 trang, 156 kiểm thử đạt. Không có task đang mở.
 
 - DOC-007 (fd8093f) đã xác minh. Báo cáo 17 trang, tái lập Bảng 6 bằng `python -m reports.table6` từ thư mục gốc.
@@ -28,6 +30,13 @@
 - DOC-006 (7f230cf) — Mục 3.1 bổ sung công thức bảy chỉ số đánh giá. PDF 17 trang, công thức ở trang in 5–6.
 
 ## Nhật ký Phiên
+
+### Phiên 044
+
+- DOC-008, WIP = 1. INIT main 4729b92, hai thư mục chưa theo dõi đã có sẵn. XeLaTeX 25.12, PDF nền 17 trang. Phạm vi TeX/PDF, tiêu chí đồng nhất màu chữ và giữ nội dung.
+- EXE XeLaTeX hai lượt, pdftotext -layout giống từng byte, pdftoppm render 17 trang và kiểm tra các trang đại diện. git diff --check đạt.
+- COMMIT c9b0e94. Kết thúc yêu cầu đã giao.
+
 
 ### Phiên 043
 

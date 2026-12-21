@@ -1040,6 +1040,20 @@
       "completion_commit": "5d120b1b024805b024927efee7c4a004ac2e4ee5",
       "completed_at": "2026-12-21T15:11:58+07:00",
       "sequence": 35
+      },
+      {
+        "id": "DOC-008",
+        "phase": "Project 1",
+        "title": "Thống nhất màu chữ của báo cáo",
+        "status": "verified",
+        "passes": true,
+        "depends_on": ["AUD-001"],
+        "files": ["reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex", "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf"],
+        "acceptance_criteria": ["Chữ đen, nền và đường kẻ thang xám. Giữ màu của hình nhúng và nội dung PDF."],
+        "evidence": ["XeLaTeX hai lượt, PDF 17 trang. pdftotext -layout cho tệp giống từng byte trước và sau. Render Poppler và xem các trang đại diện. git diff --check đạt."],
+        "completion_commit": "c9b0e9496c9cd0598bb6f3e63646ec6b343fd3ad",
+        "completed_at": "2026-12-21T15:15:53+07:00",
+        "sequence": 36
     }
   ],
   "phases": [
@@ -1082,7 +1096,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_AUD-001",
+  "workflow_state": "verified_through_DOC-008",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -1121,6 +1135,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "AUD-001 kiểm toán và chỉnh sửa báo cáo, commit local"
+    "authorized_scope": "DOC-008 thống nhất màu chữ báo cáo, commit local"
   }
 }
