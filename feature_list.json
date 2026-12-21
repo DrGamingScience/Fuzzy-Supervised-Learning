@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "project": "Semi-supervised fuzzy clustering demo",
-  "updated_on": "2026-12-20",
+  "updated_on": "2026-12-21",
   "display_policy": {
     "features": "Giữ thứ tự kế hoạch từ đầu: sequence bắt đầu 0 và tăng dần. Không đổi vị trí khi feature hoàn thành.",
     "completed_at": "Thời điểm hoàn thành thực tế theo ISO 8601; task chưa DONE để null. Không dùng trường này để sắp xếp feature.",
@@ -964,6 +964,31 @@
       "completion_commit": "12bdaaa44b2966041819cd6e6277cff9986774a6",
       "completed_at": "2026-12-20T00:17:29+07:00",
       "sequence": 32
+    },
+    {
+      "id": "DOC-006",
+      "phase": "Project 1",
+      "title": "Bổ sung công thức các chỉ số đánh giá trong báo cáo",
+      "status": "verified",
+      "passes": true,
+      "depends_on": [
+        "DOC-005"
+      ],
+      "files": [
+        "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.tex",
+        "reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf"
+      ],
+      "acceptance_criteria": [
+        "Mục 3.1 sau Bảng 2 trình bày bảy công thức, định nghĩa biến, phạm vi và quy ước phù hợp src/metrics.py.",
+        "PDF xuất lại, các trang bổ sung và trang chuyển mục đọc rõ."
+      ],
+      "evidence": [
+        "XeLaTeX hai lượt đạt. PyMuPDF kiểm tra 17 trang, 11 hình nhúng và không có tham chiếu chưa giải quyết. Đã xem trực quan trang PDF 6–8.",
+        "git diff --check đạt. Không chạy lại kiểm thử ứng dụng vì thay đổi thuộc báo cáo."
+      ],
+      "completion_commit": "7f230cfedffb608537c2d6bb3b61bc99f006e8cc",
+      "completed_at": "2026-12-21T10:31:45+07:00",
+      "sequence": 33
     }
   ],
   "phases": [
@@ -1006,7 +1031,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_REL-001",
+  "workflow_state": "verified_through_DOC-006",
   "workflow": {
     "wid_limit": 1,
     "stages": [

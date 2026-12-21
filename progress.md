@@ -21,7 +21,15 @@
 
 - REL-001 (12bdaaa) — main đã tích hợp 784d29a và dọn nội dung thừa. 155/155 tests đạt.
 
+- DOC-006 (7f230cf) — Mục 3.1 bổ sung công thức bảy chỉ số đánh giá. PDF 17 trang, công thức ở trang in 5–6.
+
 ## Nhật ký Phiên
+
+### Phiên 041
+
+- DOC-006 ngày 21/12/2026. INIT trên main tại 135e663. Có sẵn hai thư mục chưa theo dõi là `scripts/` và `src/fuzzy_supervised_learning.egg-info/`. Phạm vi là báo cáo TeX/PDF và hồ sơ. Nghiệm thu bằng đối chiếu `src/metrics.py`, XeLaTeX, PyMuPDF và `git diff --check`.
+- Baseline MiKTeX 25.12 gặp lỗi tương thích fancyvrb. Kiểm tra lại trên bản sao sau điều chỉnh nạp gói, xuất được 15 trang. Dùng điều chỉnh này để tái lập bản PDF mới.
+- EXE và COMMIT 7f230cf. XeLaTeX hai lượt đạt, còn các cảnh báo dàn dòng có sẵn ngoài Mục 3. PyMuPDF xác nhận 17 trang, 11 hình nhúng và không có tham chiếu chưa giải quyết. Đã xem trực quan trang PDF 6–8. Không chạy kiểm thử ứng dụng vì thay đổi thuộc báo cáo.
 
 ### Phiên 040
 
