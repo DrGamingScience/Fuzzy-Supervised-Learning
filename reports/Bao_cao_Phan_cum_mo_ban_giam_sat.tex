@@ -104,8 +104,10 @@
 % --- Header & Footer ---
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\itshape\color{muted} Đại học Bách khoa Hà Nội --- Báo cáo Đồ án Phân cụm Mờ Bán giám sát}
-\fancyhead[R]{\footnotesize\itshape\color{muted} Nguyễn Trí Hiếu --- MSSV: 202416203}
+% Hạ chữ đầu trang, giữ kích thước hộp để đường kẻ không dịch chuyển.
+\newcommand{\headertext}[1]{\raisebox{-2.5pt}[\height][\depth]{\footnotesize\itshape\color{muted}#1}}
+\fancyhead[L]{\headertext{Đại học Bách khoa Hà Nội --- Báo cáo Đồ án Phân cụm Mờ Bán giám sát}}
+\fancyhead[R]{\headertext{Nguyễn Trí Hiếu --- MSSV: 202416203}}
 \fancyfoot[L]{\footnotesize\color{muted} Endo et al. (2009) $\bullet$ Khang et al. (2021) $\bullet$ Vendramin et al. (2010)}
 \fancyfoot[R]{\footnotesize\bfseries\color{primary} Trang \thepage}
 \renewcommand{\headrulewidth}{0.35pt}
