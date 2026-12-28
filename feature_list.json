@@ -1138,6 +1138,34 @@
         "completion_commit": "aff5afbac1ced81ac8dd63826dca68ced636f2e1",
         "completed_at": "2026-12-21T16:01:51+07:00",
         "sequence": 42
+    },
+    {
+      "id": "APP-009",
+      "phase": "Project 1",
+      "title": "Đồng bộ chỉ dẫn tự động và làm rõ trạng thái bảng",
+      "status": "verified",
+      "passes": true,
+      "depends_on": [
+        "APP-008"
+      ],
+      "files": [
+        "app.py",
+        "tests/test_interactive_app.py",
+        "docs/HUONG_DAN_SU_DUNG_VA_DEMO.md"
+      ],
+      "acceptance_criteria": [
+        "Dữ liệu ngoài demo bắt đầu với 0 chỉ dẫn. Chọn thêm ID chỉ hiển thị dòng.",
+        "Đổi tỷ lệ, cách chọn hoặc mức B cập nhật bảng ngay. Nút áp dụng tạo bộ mặc định khi cần."
+      ],
+      "evidence": [
+        "Baseline main 8fbcab4, 5 AppTest đạt.",
+        "python -m pytest -p no:cacheprovider -o addopts= -q --ignore=tests/test_server.py: 156 đạt.",
+        "python -m pytest -p no:cacheprovider -o addopts= -q --basetemp <temp> tests/test_server.py: 1 đạt.",
+        "git diff --check đạt."
+      ],
+      "completion_commit": "9b4f9be39e759b63ef4786428b6708ef5ed5019c",
+      "completed_at": "2026-12-29T00:15:29+07:00",
+      "sequence": 43
     }
   ],
   "phases": [
@@ -1180,7 +1208,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_DOC-013",
+  "workflow_state": "verified_through_APP-009",
   "workflow": {
     "wid_limit": 1,
     "stages": [

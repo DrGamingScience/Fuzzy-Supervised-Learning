@@ -2,6 +2,8 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- APP-009 (9b4f9be) đã xác minh. Bảng cho biết số điểm có chỉ dẫn và cập nhật ngay khi đổi thiết lập tự động. 157 kiểm thử đạt.
+
 - DOC-013 (aff5afb) đã xác minh. Hạ chữ đầu trang 2,5 pt, PDF 18 trang.
 
 - DOC-012 (9e9de75) đã xác minh. PDF 18 trang, có mục lục ngay sau bìa.
@@ -42,6 +44,13 @@
 - DOC-006 (7f230cf) — Mục 3.1 bổ sung công thức bảy chỉ số đánh giá. PDF 17 trang, công thức ở trang in 5–6.
 
 ## Nhật ký Phiên
+
+### Phiên 051
+
+- APP-009, WIP = 1. INIT main 8fbcab4, cây làm việc sạch, Python 3.13.9 và Streamlit 1.51.0. Baseline `python -m pytest -p no:cacheprovider -o addopts= -q tests/test_interactive_app.py` đạt 5.
+- EXE: `app.py`, `tests/test_interactive_app.py`, `docs/HUONG_DAN_SU_DUNG_VA_DEMO.md`. Dữ liệu ngoài demo bắt đầu với 0 chỉ dẫn. Đổi tham số tạo tự động đồng bộ bảng. Chọn ID chỉ hiển thị dòng.
+- Nghiệm thu: 156 kiểm thử với `--ignore=tests/test_server.py`, 1 smoke test máy chủ với `--basetemp` riêng ngoài sandbox. `git diff --check` đạt.
+- COMMIT: 9b4f9be39e759b63ef4786428b6708ef5ed5019c. Cây làm việc sạch sau commit hồ sơ. Dừng, không push.
 
 ### Phiên 050
 
