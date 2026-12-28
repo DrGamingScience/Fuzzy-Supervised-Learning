@@ -1,6 +1,6 @@
 # Kịch bản bảo vệ đồ án phân cụm mờ bán giám sát
 
-Mốc tập đề xuất: **8 phút báo cáo + 6–7 phút demo**. Các đoạn trích là lời nói. Dòng in đậm là thao tác hoặc nội dung cần chỉ trên màn hình.
+Mốc tập đề xuất: **8 phút báo cáo**. Phần demo có bản **6–7 phút** và bản đầy đủ **10–12 phút**. Các đoạn trích là lời nói. Dòng in đậm là thao tác hoặc nội dung cần chỉ trên màn hình.
 
 ## Phần 1 · Trình bày báo cáo
 
@@ -66,7 +66,7 @@ Mốc tập đề xuất: **8 phút báo cáo + 6–7 phút demo**. Các đoạn
 >
 > Vì hai điểm đó được chỉ dẫn trực tiếp, em dùng Bảng 6 để bàn về các điểm chưa được chỉ dẫn. Bảng này so sánh cùng tập bị che qua 30 seed. Trên Iris với tâm căn chỉnh, eSFCM đạt ARI tập bị che trung bình khoảng 0,740 so với 0,729 của FCM. Trên Wine đã chuẩn hóa, FCM dẫn về ARI tập bị che trong cả hai kịch bản đã thử. Như vậy kết quả phụ thuộc vào dữ liệu, tâm khởi tạo và cách đưa chỉ dẫn. Sau đây em minh họa bằng dashboard.
 
-## Phần 2 · Demo dashboard
+## Phần 2 · Demo dashboard bản ngắn
 
 **Chuẩn bị:** Chạy `python -m streamlit run app.py` từ thư mục repo và mở `http://127.0.0.1:8501`. Mở sẵn báo cáo ở bảng 20 điểm và Bảng 6 để có hình dự phòng.
 
@@ -124,6 +124,76 @@ Mốc tập đề xuất: **8 phút báo cáo + 6–7 phút demo**. Các đoạn
 
 - **Iris:** Chọn Iris, C = 3, giữ tọa độ gốc, tiết lộ phân tầng 15% với B = 0,60. Dashboard chọn 24/150 điểm và che 126 điểm. Nói rằng Iris có 4 chiều và dùng PCA để vẽ. Dùng kết quả Bảng 6 để đối chiếu với Wine.
 - **File có sẵn:** Chọn **Tải file dữ liệu**, tải mẫu CSV Iris trên app rồi nạp lại. Chỉ bốn cột số vào X, chọn cột nhãn riêng và chạy. Nói rằng app nhận CSV, Excel, TSV và JSON, cùng quy trình giám sát và đánh giá như dữ liệu tích hợp.
+
+## Phần 3 · Demo đầy đủ 10–12 phút
+
+Dùng phần này thay cho bản demo ngắn. Chuẩn bị sẵn cửa sổ dashboard, PDF ở Bảng 6 và file mẫu CSV Iris nếu muốn minh họa tải file. Mỗi màn hình chỉ vào đúng cột hoặc nút cần nói.
+
+### Demo 1 · Dữ liệu đầu vào và một vòng lặp (1 phút 30 giây)
+
+**Bấm theo thứ tự:** Hướng dẫn → Chạy demo 20 điểm → Dữ liệu → Kết quả → Vòng lặp 0, 1, vòng cuối.
+
+> Em bắt đầu với bộ 20 điểm. Mỗi hàng có một ID, hai tọa độ x và y, và nhãn tham chiếu lưu riêng. Các tọa độ đi vào thuật toán. Nhãn tham chiếu dùng để đối chiếu, hoặc để tạo chỉ dẫn nếu em chọn tiết lộ.
+>
+> Sang Kết quả, em kéo về vòng 0. Hai dấu tâm ở đây là hai vị trí khởi tạo do đồ án chọn. Bảng U bên dưới là độ thuộc tính từ hai tâm đó. Em kéo sang vòng 1. App đã lấy trọng số từ bảng U vòng 0 để tính hai tâm mới, rồi dùng tâm mới tính lại U. Thanh trượt cho em xem lại các trạng thái mà không cần chạy lại thuật toán.
+>
+> Sang vòng cuối, em tìm ID 9 và 10. U1 của cả hai xấp xỉ 0,694. Vì U1 lớn hơn U2, app gán hai điểm vào cụm 1.
+
+### Demo 2 · Nhập chỉ dẫn và kiểm chứng ngay (1 phút 30 giây)
+
+**Chọn chạy riêng sSFCM (m > 1). Giữ Tâm demo cố định. Mở Giám sát → Chỉnh chỉ dẫn → Bảng danh sách gọn. Sửa B của ID 9, cụm đích 1, thành 0,75. Nhấn Enter, chạy lại và mở vòng cuối.**
+
+> Em sửa chỉ một ô B. Giá trị 0,75 có nghĩa là độ thuộc vào cụm 1 phải ít nhất bằng 0,75. Trước khi chạy, em dự đoán U1 của điểm 9 sẽ lớn hơn hoặc bằng 0,75. Bây giờ em chạy lại và kiểm tra đúng cột U1. Giá trị có thể cao hơn vì thuật toán còn phân bổ phần dư.
+>
+> Nếu em chuyển sang sSMC-FCM thì chỉ dẫn là cụm đích. Em chọn M phẩy trong Thiết lập nâng cao. Khi đó, chỉ ô cụm đích dùng số mũ riêng. Đây là chỗ nối với phần code Brent em vừa trình bày.
+
+**Chốt thao tác:** Trước khi sang màn hình sau, đặt lại B = 0,6 cho **cả ID 9 và 10**. Nếu đổi preset không làm mất giá trị vừa nhập tay, bấm **Khôi phục preset**, rồi kiểm tra lại hai dòng.
+
+### Demo 3 · Chạy cả năm và đọc bảng (2 phút)
+
+**Chọn So sánh cả năm, giữ tọa độ gốc và Tâm demo cố định, chọn M′ = 8. Chạy, mở So sánh.**
+
+> Bây giờ em giữ nguyên dữ liệu và tâm khởi tạo để đối chiếu các cách đưa chỉ dẫn. Hàng FCM là mốc không giám sát. Hàng sSFCM với m bằng 2 dùng B bằng 0,6. Hàng sSMC-FCM dùng M phẩy bằng 8 cho cặp được hướng dẫn.
+>
+> Đầu tiên em nhìn hai điểm biên. U1 của điểm 9 khoảng 0,189 ở FCM, 0,694 ở sSFCM và 0,605 ở sSMC-FCM. Cùng một điểm, hai cách đưa chỉ dẫn đều làm nó chuyển sang cụm 1 ở cấu hình này.
+>
+> Sau đó em đọc hai nhóm điểm số. Ở ngoại tại, ARI toàn bộ tăng từ 0,6208 lên 1 và Jaccard tăng từ 0,6727 lên 1. Ở nội tại, Silhouette giảm từ 0,4605 xuống 0,4135, còn DB tăng từ 0,7466 lên 0,8953. DB càng thấp càng tốt, nên hai chỉ số hình học này cùng cho thấy sự đánh đổi. Dunn lại tăng từ 0,1741 lên 0,2051 vì nó chỉ xét khe nhỏ nhất và đường kính lớn nhất. Mỗi chỉ số đang nhìn một khía cạnh của kết quả.
+>
+> ARI toàn bộ đạt 1 ở đây chủ yếu minh họa rằng chỉ dẫn đưa hai điểm đã biết về đúng nhóm. Để xem tác dụng trên những điểm chưa được tiết lộ, em chuyển sang Wine.
+
+**Nếu muốn chỉ lỗi trực tiếp:** Ở kết quả FCM, mở **Mở nhãn thật để đối chiếu (hậu kiểm)** rồi chỉ ID 9 và 10.
+
+### Demo 4 · Wine: che nhãn, đồng bộ bảng và đọc benchmark (2 phút 30 giây)
+
+**Chọn Wine, Z-score, 3 cụm và So sánh cả năm. Mở Giám sát → Tạo từ nhãn thật. Chọn Ngẫu nhiên, 15% và B = 0,60. Mở Chỉnh chỉ dẫn rồi chạy.**
+
+> Wine có 178 điểm và 13 đặc trưng. Em chuẩn hóa vì các đặc trưng có thang đo khác nhau. Trên biểu đồ, app chiếu 13 chiều xuống hai chiều PCA để dễ nhìn, còn thuật toán dùng đủ 13 đặc trưng đã chuẩn hóa.
+>
+> Vừa mở Wine thì bảng có 0 chỉ dẫn. Khi em chọn ngẫu nhiên 15%, dashboard tạo 27 chỉ dẫn từ nhãn được tiết lộ. Còn 151 điểm vẫn có tọa độ và vẫn được phân cụm. Nhãn của chúng được giữ lại để chấm. Em chuyển sang Chỉnh chỉ dẫn để thấy 27 dòng. Trong chế độ ma trận, chọn thêm một ID chỉ hiện dòng để nhập, và các ô B bằng 0 vẫn chưa tạo cận dưới dương.
+>
+> Sau khi chạy, em đọc cột nội tại để xem cụm có gọn và tách nhau không, rồi đọc ARI hoặc Jaccard để xem mức khớp với nhãn gốc. Nếu dashboard đang hiện độ chính xác toàn bộ và độ chính xác bị che, mẫu số lần lượt là 178 và 151. Em đọc số của lần chạy đang hiển thị thay vì lấy số trong báo cáo gán cho lần chạy này.
+
+**Chuyển sang Bảng 6 trong báo cáo.**
+
+> Bảng 6 tổng hợp 30 seed. Trong mỗi lần đối chiếu, cả năm phương pháp được chấm trên cùng các điểm bị che. Trên Iris với tâm căn chỉnh, ARI của eSFCM là 0,7397 so với 0,7285 của FCM; eSFCM thắng FCM ở 18 trên 30 seed trong kịch bản này. Trên Wine chuẩn hóa, FCM đạt 0,8953 và dẫn về ARI trung bình trên phần bị che trong cả hai kịch bản. Kết luận em rút ra là chỉ dẫn có ích ở một số cấu hình, nên cần đánh giá trên cùng tập bị che và qua nhiều seed.
+
+### Demo 5 · Đổi số cụm và giải thích Jaccard (1 phút)
+
+**Trở lại Wine. Chỉ chỗ đổi C từ 3 lên 4. Nếu chạy lại, kiểm tra tập điểm được chỉ dẫn giữ nguyên trước khi so hai lần.**
+
+> Wine có ba lớp tham chiếu. Nếu em yêu cầu bốn cụm, Jaccard vẫn tính được vì nó xét từng cặp. Ví dụ, nhãn gốc chia AB, CD; kết quả chia A, B, CD. Hai cặp được ít nhất một bên xếp chung là AB và CD, mà chỉ CD được cả hai bên xếp chung, nên Jaccard bằng 0,5.
+>
+> Nếu cụm mới tách một lớp tham chiếu ra làm hai, các cặp bị tách sẽ làm giảm mức khớp. Nếu một cụm trống và các điểm vẫn được chia như trước, Jaccard giữ nguyên. Khi mục tiêu là tìm nhóm con, em xem thêm Silhouette hoặc DB để mô tả hình học.
+
+### Demo 6 · Dữ liệu tự nhập, tải file và xuất kết quả (1 phút 30 giây)
+
+**Chọn Nhập / chỉnh bảng dữ liệu trực tiếp. Chọn chạy riêng FCM, C = 2, bỏ tích Dùng cột “label” làm nhãn tham chiếu. Giữ 8 dòng mẫu, thêm dòng thứ 9 với x = 4,2, y = 3,8, để nhãn trống. Nhấn Enter rồi chạy.**
+
+> Phần này minh họa dữ liệu do người dùng nhập. Em thêm một điểm ở giữa hai đám. Khi chạy, app hiện tâm, bảng U và nhóm dự đoán. Em tìm ID 9 để xem nó nghiêng về cụm nào. Bộ này không có nhãn tham chiếu được dùng, nên em đọc chỉ số hình học và quan sát bảng U.
+>
+> Ngoài nhập tay, app có thể sinh dữ liệu tổng hợp hoặc nạp CSV, Excel, TSV và JSON. Khi nạp file có nhãn, em chọn riêng cột nhãn tham chiếu và các cột số làm đặc trưng. Cuối cùng, trong Kết quả, em có thể tải ZIP để lưu cấu hình, dữ liệu, chỉ số và các snapshot vòng lặp.
+
+**Nếu còn thêm một phút:** Chọn **Tải file dữ liệu**, nạp file CSV Iris đã tải mẫu, chỉ bốn cột số và cột nhãn riêng rồi chạy. Nếu cần rút ngắn, giữ demo nhập tay và chỉ nói một câu về chức năng tải file.
 
 ## Câu hỏi dự phòng
 
