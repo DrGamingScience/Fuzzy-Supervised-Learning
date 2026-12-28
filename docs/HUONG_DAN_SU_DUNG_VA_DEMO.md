@@ -37,7 +37,8 @@ Tài liệu này hướng dẫn nhanh cách khởi chạy, thao tác toàn bộ 
    - Ô tích **Che nhãn (Blur)** để thể hiện góc nhìn của thuật toán (ẩn nhãn thật).
    - Bảng tọa độ tách riêng nhãn tham chiếu khỏi ma trận $X$.
 3. **tab Giám sát — Chỉ dẫn giám sát (`B` / Cụm đích):**
-   - Tab con **Tạo từ nhãn thật** (khi dữ liệu có nhãn thật ngoài bộ 20 điểm): chọn `Tỷ lệ tiết lộ (%)`, `Phân tầng đều theo lớp` / `Ngẫu nhiên`, `Giá trị B tiết lộ`, rồi bấm **`Áp dụng che nhãn`**. Với sSMC-FCM, tab này tạo cụm đích và M′ được đặt trong Thiết lập nâng cao.
+   - Tab con **Tạo từ nhãn thật** (khi dữ liệu có nhãn thật ngoài bộ 20 điểm): chọn `Tỷ lệ tiết lộ (%)`, `Phân tầng đều theo lớp` / `Ngẫu nhiên`, `Giá trị B tiết lộ`, Các thay đổi cập nhật ngay tab **Chỉnh chỉ dẫn**. Để dùng các giá trị mặc định ngay khi mở dữ liệu, bấm **`Áp dụng che nhãn`**. Với sSMC-FCM, tab này tạo cụm đích và M′ được đặt trong Thiết lập nâng cao.
+   - Dòng trạng thái cho biết số điểm đã có chỉ dẫn. Trong chế độ ma trận, chọn **Hiện điểm có chỉ dẫn hoặc ID đã chọn** để lọc bảng. Chọn thêm ID chỉ hiện dòng để nhập.
    - Hai kiểu chỉnh sửa: **`Bảng danh sách gọn`** và **`Ma trận độ thuộc N × C (điền trực tiếp U/B)`** (điền thẳng vào các ô `B1..BC`, tự kiểm tra từng ô $\in [0,1]$ và tổng hàng $\le 1$).
 4. **Tab Kết quả và Xuất ZIP:**
    - Thanh trượt **`Vòng lặp`** xem lại $U$, tâm cụm ($\times$), điểm giám sát ($\diamond$) và đường hội tụ $J$ ở mọi vòng mà không chạy lại thuật toán.
@@ -73,7 +74,7 @@ Chọn **Giám sát → Chỉnh chỉ dẫn → Ma trận độ thuộc N × C**
 - **So sánh cả năm** dùng cả B và cụm đích. Trong ma trận, nếu bỏ trống cụm đích và có B dương, ứng dụng chọn cụm có B lớn nhất. Xóa cả cụm đích và đưa các ô B về 0 để bỏ toàn bộ chỉ dẫn cho một điểm.
 - **FCM** bỏ qua chỉ dẫn. Chọn thuật toán bán giám sát trước khi nhập tay.
 
-**Tránh mất thay đổi.** Chọn kiểu nhập và áp dụng che nhãn tự động trước khi sửa tay. Giữ nguyên kiểu nhập cho đến khi chạy. Đổi kiểu nhập, khôi phục preset hoặc áp dụng lại che nhãn có thể thay các giá trị vừa nhập.
+**Tránh mất thay đổi.** Thiết lập che nhãn tự động trước khi sửa tay. Đổi thông số ở tab Tạo từ nhãn thật thay bộ chỉ dẫn hiện tại. Giữ nguyên kiểu nhập cho đến khi chạy. Đổi kiểu nhập, khôi phục preset hoặc áp dụng lại che nhãn có thể thay các giá trị vừa nhập.
 
 ### Xử lý lỗi thường gặp
 

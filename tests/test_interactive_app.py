@@ -12,12 +12,18 @@ def test_iris_label_masking_blur_and_compare_all_five():
     app = AppTest.from_file(APP).run(timeout=20)
     app.selectbox(key='data_source').select('iris').run(timeout=20)
     assert app.number_input(key='n_clusters').value == 3
+    app.radio(key='supervision_mode').set_value(
+        'Ma trận độ thuộc N × C (điền trực tiếp U/B)'
+    ).run(timeout=20)
+    assert any(caption.value == '0/150 điểm có chỉ dẫn' for caption in app.caption)
     app.number_input(key='mask_reveal_pct').set_value(20).run(timeout=20)
-    app.number_input(key='mask_b_val').set_value(0.7).run(timeout=20)
-    app.button(key='apply_label_mask').click().run(timeout=20)
-    assert not app.exception and not app.error
-    # 20% của 150 = 30 điểm tiết lộ, 120 điểm bị che nhãn
+    assert any(caption.value == '30/150 điểm có chỉ dẫn' for caption in app.caption)
     assert (app.session_state['supervision_matrix_targets'] >= 0).sum() == 30
+    app.selectbox(key='mask_strategy').select('random').run(timeout=20)
+    app.number_input(key='mask_b_val').set_value(0.7).run(timeout=20)
+    assert not app.exception and not app.error
+    B = app.session_state['supervision_matrix_B']
+    np.testing.assert_allclose(B[B > 0], np.full(30, 0.7))
 
     app.radio(key='mode').set_value('So sánh cả năm').run(timeout=20)
     app.button(key='run').click().run(timeout=30)
