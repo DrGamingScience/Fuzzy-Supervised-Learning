@@ -1,6 +1,6 @@
 # Kịch bản bảo vệ đồ án phân cụm mờ bán giám sát
 
-Mốc tập đề xuất: **8 phút báo cáo + 5–6 phút demo**. Các đoạn trích là lời nói. Dòng in đậm là thao tác hoặc nội dung cần chỉ trên màn hình.
+Mốc tập đề xuất: **8 phút báo cáo + 6–7 phút demo**. Các đoạn trích là lời nói. Dòng in đậm là thao tác hoặc nội dung cần chỉ trên màn hình.
 
 ## Phần 1 · Trình bày báo cáo
 
@@ -34,13 +34,21 @@ Mốc tập đề xuất: **8 phút báo cáo + 5–6 phút demo**. Các đoạn
 >
 **Mở Thủ tục 1 ở mục 2.2 hoặc `_ssmc_row()` trong `src/algorithms.py`. Chỉ ba đoạn: `logsumexp`, `brentq`, `expit`.**
 
-> Em tách theo từng điểm. Nếu điểm chưa được chỉ dẫn, tất cả số mũ trên hàng bằng M và em dùng công thức FCM. Nếu điểm có cụm đích, gọi q là độ thuộc vào cụm đích. Các cụm còn lại cùng dùng số mũ M, nên chúng chia phần 1 trừ q theo tỷ lệ khoảng cách kiểu FCM. Vì vậy, dù có nhiều cụm, code chỉ cần tìm một ẩn q.
+> Ở nhóm phương pháp 2009, khi biết tâm và cận dưới B, em có quy tắc trực tiếp để chia phần dư. Còn trong sSMC-FCM 2021, riêng ô cụm đích có số mũ M phẩy khác M. Vì các độ thuộc phải cộng lại bằng 1, các lũy thừa với số mũ khác nhau bị ghép trong cùng một phương trình. Công thức chuẩn hóa độ thuộc của FCM không còn áp dụng cho cả hàng đó.
+
+> Em giữ các tâm cố định và xử lý từng điểm. Nếu điểm chưa được chỉ dẫn, hoặc M phẩy bằng M, em dùng công thức FCM. Với điểm được chỉ dẫn, gọi q là độ thuộc vào cụm đích. Các cụm còn lại cùng số mũ M nên chia phần 1 trừ q theo tỷ lệ khoảng cách kiểu FCM. Vậy phần cần tìm bằng phương pháp số chỉ còn một ẩn q, dù có bao nhiêu cụm.
+
+> Ví dụ với hai cụm, M bằng 2 và M phẩy bằng 8, phương trình là 8 nhân bình phương khoảng cách đến cụm đích nhân q mũ 7, bằng 2 nhân bình phương khoảng cách đến cụm kia nhân 1 trừ q. Với khoảng cách dương, vế trái tăng từ 0, vế phải giảm về 0, nên có đúng một điểm cân bằng. Code tìm điểm cân bằng này.
+
+**Giải thích Brent trong 30–45 giây.** Chỉ lần lượt `logsumexp` → `brentq` → `expit`.
+
+> Trong code, em đổi từ q sang z bằng log của q chia 1 trừ q. Cách này cho phép tính trong miền log để ổn định hơn khi số mũ lớn hoặc khoảng cách chênh lệch nhiều. Em dùng logsumexp để tính tổng các trọng số phụ của những cụm còn lại trong miền log. Phương trình sau khi đổi biến vẫn tăng đơn điệu.
 >
-> Ví dụ với hai cụm, M bằng 2 và M phẩy bằng 8, phương trình cân bằng đạo hàm là 8 nhân bình phương khoảng cách đến cụm đích nhân q mũ 7, bằng 2 nhân bình phương khoảng cách đến cụm còn lại nhân 1 trừ q. Vế trái tăng, vế phải giảm, nên nếu hai khoảng cách đều dương thì chúng cắt nhau đúng một lần.
->
-> Trong code, em đổi sang z bằng log của q chia 1 trừ q. Em tính các tổng trong miền log bằng logsumexp để tránh tràn số hoặc mất số khi lấy lũy thừa. Sau đó em tạo khoảng có hai đầu trái dấu và dùng scipy brentq để tìm nghiệm. Cuối cùng, em kiểm tra phần dư của phương trình, đổi z về q bằng expit, phân phần còn lại cho các cụm khác và chuẩn hóa hàng.
->
-> Có một trường hợp em xử lý trước: nếu điểm trùng tâm, em chia đều độ thuộc cho các tâm trùng với điểm. Sau khi có U, em cập nhật tâm bằng trung bình có trọng số như FCM, với số mũ tương ứng của từng ô.
+> Em chọn hai đầu sao cho hàm có dấu âm ở một đầu và dương ở đầu kia. Brent giữ nghiệm trong khoảng đó. Nó thử bước nội suy để tiến nhanh và dùng chia đôi khi bước nội suy không phù hợp. Code kiểm tra phần dư sau khi tìm nghiệm, đổi z về q bằng expit, chia phần còn lại cho các cụm khác rồi chuẩn hóa hàng U.
+
+> Trường hợp điểm trùng tâm được xử lý trước: em chia đều độ thuộc giữa các tâm trùng điểm. Bước cập nhật tâm sau đó vẫn là trung bình có trọng số.
+
+**Công thức dự phòng nếu được hỏi về khoảng tìm nghiệm.** Hàm theo logit f(z) có đạo hàm ít nhất bằng s = min(M − 1, M′ − 1) > 0. Code dùng hai đầu ±[|f(0)|/s + 2], nên chúng bao nghiệm với hai dấu trái nhau. Dung sai tuyệt đối mặc định của Brent trong code là 10⁻¹².
 
 **Nếu thầy hỏi kiểm chứng thế nào:** Chỉ kiểm thử `tests/test_paper.py` và `tests/test_numerics.py`. Nói rằng project kiểm tra bảng tham chiếu, điều kiện tối ưu của hàng giám sát, tổng hàng U bằng 1 và các ca khoảng cách hoặc số mũ khó.
 
@@ -96,7 +104,15 @@ Mốc tập đề xuất: **8 phút báo cáo + 5–6 phút demo**. Các đoạn
 
 **Nếu được hỏi vì sao không đọc thẳng cột “chưa giám sát” của FCM để kết luận:** FCM không dùng chỉ dẫn nên dashboard có thể chấm cột đó trên cả 178 điểm. Bảng 6 mới đặt FCM và các phương pháp bán giám sát trên cùng 151 điểm bị che cho mỗi lần so Wine.
 
-### 4:45–6:00 · Dữ liệu tự nhập: gõ điểm và chạy ngay
+### 4:45–5:30 · Đổi số cụm: vì sao Jaccard vẫn tính được?
+
+**Ngay sau benchmark Wine**, nếu còn thời gian, đổi **C từ 3 lên 4**, giữ lại cùng bộ chỉ dẫn nếu chạy đối chiếu, rồi chạy lại. Chỉ cột Jaccard. Đọc ví dụ dưới đây kể cả khi bạn giữ nguyên C để tiết kiệm thời gian.
+
+> Wine có 3 lớp gốc, nhưng app vẫn tính Jaccard khi em chọn 4 cụm. Chỉ số hỏi từng cặp điểm có nằm chung nhóm hay không, nên hai cách chia chỉ cần xét cùng các điểm. Ví dụ, nhãn gốc chia AB và CD, còn dự đoán chia A, B và CD. Có hai cặp được ít nhất một cách xếp chung là AB và CD, nhưng chỉ CD được cả hai cách xếp chung. Jaccard bằng một phần hai.
+>
+> Với Wine, nếu cụm thứ tư chia một lớp gốc thành hai nhóm con, các cặp cùng lớp bị tách sẽ làm giảm mức khớp. Nếu cụm thứ tư trống và phân hoạch giữ nguyên thì Jaccard giữ nguyên. Khi so hai lần chạy, em nhìn cùng tập 151 điểm bị che. Giá trị Jaccard nói về độ khớp với ba lớp gốc; nếu muốn bàn về nhóm con, em xem thêm hình học của các cụm.
+
+### 5:30–7:00 · Dữ liệu tự nhập: gõ điểm và chạy ngay
 
 **Chọn Nhập / chỉnh bảng dữ liệu trực tiếp. Chọn chạy riêng FCM và C = 2. Bỏ tích Dùng cột "label" làm nhãn tham chiếu. Giữ 8 dòng mẫu, thêm dòng cuối với x = 4,2, y = 3,8, để trống label. Nhấn Enter sau mỗi ô rồi bấm Chạy thuật toán. App tự dùng x và y làm đặc trưng.**
 
