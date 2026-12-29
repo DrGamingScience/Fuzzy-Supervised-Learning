@@ -2,6 +2,8 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- DOC-014 (aecdf05) đã xác minh. Kịch bản bảo vệ 13 phút gồm báo cáo, code và dashboard. Mốc giờ liên tục đến 13:00, đối chiếu bảng, XeLaTeX xuất 5 trang, kiểm tra pdftotext và ảnh cả 5 trang bằng pdftoppm, git diff --check đạt.
+
 - APP-010 (8e23721) đã xác minh. Giữ tỷ lệ tiết lộ đã áp dụng khi đổi C. python -B -m pytest -p no:cacheprovider -o addopts= -q đạt 159, git diff --check đạt.
 
 - APP-009 (9b4f9be) đã xác minh. Bảng cho biết số điểm có chỉ dẫn và cập nhật ngay khi đổi thiết lập tự động. 157 kiểm thử đạt.
@@ -48,6 +50,8 @@
 ## Nhật ký Phiên
 
 ### Phiên 053 · DOC-014
+
+- COMMIT aecdf052618960d7233e010fddb50a3e160ec4fe. Mốc giờ liên tục đến 13:00, đối chiếu bảng, XeLaTeX xuất 5 trang, kiểm tra pdftotext và ảnh cả 5 trang bằng pdftoppm, git diff --check đạt. Sạch trong phạm vi, giữ hai thư mục chưa theo dõi có sẵn. Dừng tại phạm vi được giao.
 
 - INIT main 1c88d2d, Python 3.11.9, XeTeX 4.16, pdfinfo bản cũ 10 trang. Giữ scripts/ và src/fuzzy_supervised_learning.egg-info/ có sẵn. Chỉ viết lại KICH_BAN_BAO_VE.md và PDF cho tổng 10–15 phút có report, code, dashboard. Kiểm tra mốc giờ, số liệu, pdftotext, ảnh trang và git diff --check.
 

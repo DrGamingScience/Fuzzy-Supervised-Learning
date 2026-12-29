@@ -1189,6 +1189,29 @@
       "completion_commit": "8e23721805b5546f4d9769a857a506c87c4a1893",
       "completed_at": "2026-12-29T14:26:54+07:00",
       "sequence": 44
+    },
+    {
+      "id": "DOC-014",
+      "phase": "Project 1",
+      "title": "Kịch bản bảo vệ 13 phút gồm báo cáo, code và dashboard",
+      "status": "verified",
+      "passes": true,
+      "depends_on": [
+        "APP-010"
+      ],
+      "files": [
+        "KICH_BAN_BAO_VE.md",
+        "KICH_BAN_BAO_VE.pdf"
+      ],
+      "acceptance_criteria": [
+        "Một lịch 10–15 phút có lời thoại, thao tác và chuyển màn hình, trình bày _ssmc_row() và Bảng 6."
+      ],
+      "evidence": [
+        "Mốc giờ liên tục đến 13:00, đối chiếu bảng, XeLaTeX xuất 5 trang, kiểm tra pdftotext và ảnh cả 5 trang bằng pdftoppm, git diff --check đạt."
+      ],
+      "completion_commit": "aecdf052618960d7233e010fddb50a3e160ec4fe",
+      "completed_at": "2026-12-29T14:29:59+07:00",
+      "sequence": 45
     }
   ],
   "phases": [
@@ -1231,7 +1254,7 @@
     "blocked": "Có trở ngại cụ thể",
     "deferred": "Để phase sau theo phạm vi đã chốt"
   },
-  "workflow_state": "verified_through_APP-010",
+  "workflow_state": "verified_through_DOC-014",
   "workflow": {
     "wid_limit": 1,
     "stages": [
@@ -1270,6 +1293,6 @@
     },
     "detailed_policy": "docs/WORKFLOW.md",
     "next_unassigned_task": null,
-    "authorized_scope": "Giữ tỷ lệ tiết lộ đã áp dụng khi đổi C"
+    "authorized_scope": "Kịch bản bảo vệ 13 phút gồm báo cáo, code và dashboard"
   }
 }
