@@ -1,207 +1,149 @@
-# Kịch bản bảo vệ đồ án phân cụm mờ bán giám sát
+# Phân cụm mờ bán giám sát
 
-Mốc tập đề xuất: **8 phút báo cáo**. Phần demo có bản **6–7 phút** và bản đầy đủ **10–12 phút**. Các đoạn trích là lời nói. Dòng in đậm là thao tác hoặc nội dung cần chỉ trên màn hình.
+**Kịch bản bảo vệ · 13 phút cho cả báo cáo, mã nguồn và dashboard.** Các dòng mở đầu bằng chữ đậm là chỉ dẫn, phần trích dẫn là lời nói. Chừa 2 phút cho câu hỏi hoặc thao tác chậm.
 
-## Phần 1 · Trình bày báo cáo
+**Trước giờ báo cáo** Mở PDF ở hình 20 điểm, đánh dấu Thủ tục 1 và Bảng 6. Trong VS Code mở src/algorithms.py tại _ssmc_row(), ghim tests/test_numerics.py. Chạy python -m streamlit run app.py trong môi trường .venv và mở tab Hướng dẫn. Dùng Alt + Tab để chuyển cửa sổ.
 
-### 0:00–0:50 · Mở đầu
+## 0:00–0:40 · Hai điểm ở ranh giới
 
-**Mở bìa, rồi chỉ hình bộ 20 điểm.**
+**Báo cáo · Chỉ ID 9 và 10 trên hình bộ 20 điểm.**
 
-> Em xin trình bày đồ án phân cụm mờ bán giám sát. Câu hỏi của đồ án là: nếu biết trước nhóm của một vài điểm, thông tin đó sẽ thay đổi kết quả phân cụm như thế nào?
+> Kính thưa thầy, em xin bắt đầu từ hai điểm này. Nếu chỉ dựa vào khoảng cách, FCM xếp cả hai vào cụm 2. Theo nhãn tham chiếu của đồ án, cả hai thuộc nhóm 1. Nếu mình biết trước thông tin đó, mình có thể đưa nó vào quá trình phân cụm bằng cách nào? Và những điểm còn lại có được phân cụm tốt hơn không?
+
+## 0:40–1:35 · Đọc một hàng của U
+
+**Chỉ công thức cập nhật độ thuộc U, rồi đến tâm V.**
+
+> Em dùng FCM làm mốc so sánh. Trong ma trận U, mỗi hàng ứng với một điểm, mỗi cột ứng với một cụm. Chẳng hạn, một hàng có hai giá trị 0,2 và 0,8 cho biết điểm này nghiêng về cụm 2. Tổng mỗi hàng bằng 1.
 >
-> Với phân cụm mờ, mỗi điểm có một mức độ thuộc vào từng cụm. Ví dụ, một điểm có độ thuộc 0,7 vào cụm 1 và 0,3 vào cụm 2. Khi cần gán nhãn để đánh giá, em chọn cụm có độ thuộc lớn nhất. Đồ án tái hiện năm phương pháp, minh họa trên bộ 20 điểm và khảo sát thêm trên Iris và Wine.
+> Từ các tâm ban đầu, em tính độ thuộc theo khoảng cách. Sau đó em lấy trung bình có trọng số để cập nhật từng tâm. Với m bằng 2, trọng số là bình phương độ thuộc. Em lặp lại hai bước đến khi độ dịch chuyển lớn nhất của các tâm đủ nhỏ hoặc đạt giới hạn số vòng. Lát nữa trên dashboard em sẽ dừng ở vòng 0 và vòng 1 để minh họa đúng hai bước này.
 
-### 0:50–2:00 · FCM và vòng lặp
+## 1:35–2:35 · Ba cách phân bổ phần còn lại
 
-**Chỉ công thức độ thuộc và công thức tâm mới trong mục 2.**
+**Báo cáo · Chỉ B trong nhóm phương pháp năm 2009.**
 
-> FCM là phương pháp đối chứng không giám sát. App chọn tâm ban đầu rồi dùng khoảng cách để tính độ thuộc U. Với m bằng 2, nếu khoảng cách đến hai tâm là 1 và 2, em lấy nghịch đảo bình phương khoảng cách rồi chuẩn hóa, ra 0,8 và 0,2.
+> Giả sử em yêu cầu độ thuộc của điểm 9 vào cụm 1 ít nhất bằng 0,6. Khi đó còn 0,4 để phân bổ. Với sSFCM khi m lớn hơn 1, phần còn lại chia theo tỷ lệ như FCM. Khi m bằng 1, nếu có một tâm gần nhất thì tâm đó nhận toàn bộ phần còn lại.
 >
-> Sau đó mỗi tâm được cập nhật bằng trung bình có trọng số, trong FCM trọng số là u mũ m. Tâm thay đổi thì khoảng cách thay đổi, nên em tính lại U và tiếp tục lặp. Demo dừng khi tâm dịch chuyển nhiều nhất không quá 10 mũ âm 7, hoặc đạt 500 vòng.
+> Với eSFCM, thành phần entropy làm thay đổi cách chia phần này. Lambda điều chỉnh độ tập trung. Còn khi tính tâm, eSFCM dùng toàn bộ độ thuộc U, trong khi hai biến thể sSFCM dùng phần vượt cận dưới. Vậy nếu em chỉ biết cụm đích mà chưa muốn ấn định mức tối thiểu thì sao?
 
-### 2:00–3:30 · Bài năm 2009 và cận dưới B
+---
 
-> Ba biến thể trong bài năm 2009 dùng B làm cận dưới cho độ thuộc. Nếu đặt B bằng 0,6 cho cụm 1 thì cụm 1 giữ ít nhất 0,6, và còn 0,4 để phân bổ.
+# Từ phương trình đến mã nguồn
+
+## 2:35–3:30 · Vì sao cần tìm nghiệm?
+
+**Báo cáo · Mở Thủ tục 1. Chỉ ô của điểm 9 tại cụm 1.**
+
+> Với sSMC-FCM trong bài năm 2021, em thay số mũ M ở ô được chỉ dẫn bằng M phẩy. Chẳng hạn, ô này dùng số mũ 8, các ô khác dùng 2. Cụm đích vẫn có thể thua vì độ thuộc còn phụ thuộc khoảng cách.
 >
-> sSFCM với m lớn hơn 1 chia phần dư theo tỷ lệ FCM. Với m bằng 1, chi phí theo phần dư là tuyến tính, nên cụm gần nhất nhận hết phần dư. Cả hai cách đều dùng phần vượt cận dưới U trừ B để tính trọng số kéo tâm.
+> Khi cố định các tâm, em gọi độ thuộc vào cụm đích là q. Những cụm khác dùng cùng số mũ nên chia phần 1 trừ q theo tỷ lệ của FCM. Như vậy dù có nhiều cụm, em chỉ còn phải tìm một ẩn q. Em xin mở đoạn code thực hiện bước này.
+
+## 3:30–5:00 · Lướt code trong 90 giây
+
+**3:30 · VS Code. Mở cây src rồi chuyển thẳng đến _ssmc_row() trong algorithms.py.**
+
+> Phần tính toán nằm trong algorithms.py. Em tách phần chạy thí nghiệm và phần tính chỉ số ra experiments.py và metrics.py. Dashboard gọi lại cùng phần tính toán mà em dùng trong kiểm thử.
+
+**3:50 · Chỉ lần lượt zero, logsumexp, brentq và expit.**
+
+> Trước tiên, nếu điểm trùng tâm thì em chia đều độ thuộc giữa các tâm trùng điểm. Với khoảng cách dương, em đổi biến sang logit của q và dùng logsumexp để tính tổng trọng số trong miền log. Cách này giúp xử lý những khoảng cách chênh lệch lớn.
 >
-> eSFCM thêm entropy để phần dư thay đổi từ từ theo khoảng cách. Khi hai tâm cách điểm gần bằng nhau, phần dư được chia gần đều. Lambda điều chỉnh mức độ tập trung, còn bước cập nhật tâm dùng toàn bộ U.
+> Ở dòng brentq, em truyền vào hàm cần tìm nghiệm và hai đầu khoảng trái dấu. Hàm tăng đơn điệu nên có một nghiệm duy nhất. Sau khi kiểm tra phần dư, em dùng expit để đổi nghiệm về q và chia phần còn lại cho các cụm khác.
 
-### 3:30–5:10 · Bài năm 2021 và cách giải phương trình trong code
+**4:40 · Mở tests/test_numerics.py, chỉ một kiểm thử.**
 
-> sSMC-FCM thay đổi số mũ tại đúng cặp điểm và cụm được chỉ dẫn. Nếu điểm 9 hướng về cụm 1, ô U của điểm 9 vào cụm 1 dùng M phẩy. Các ô khác vẫn dùng M. Độ thuộc cuối còn tùy khoảng cách, nên cụm đích vẫn có thể thua.
+> Em kiểm tra tổng mỗi hàng U, điều kiện tối ưu và các trường hợp biên. Em cũng đối chiếu với bảng bài báo trong test_paper.py. Bây giờ em xin quay lại báo cáo để giải thích cách đánh giá kết quả.
+
+## 5:00–5:50 · Hai câu hỏi khi đọc kết quả
+
+**Báo cáo · Chỉ cột Silhouette và ARI của bộ 20 điểm.**
+
+> Em dùng Silhouette để xem các cụm có gọn và tách nhau tốt không. Với ARI và Jaccard theo cặp, em xem cách chia nhóm có khớp nhãn tham chiếu không. Các chỉ số này được tính sau khi chọn cụm có độ thuộc cao nhất cho từng điểm. Em sẽ thử xem hai cách đánh giá có cùng tăng khi em thêm chỉ dẫn hay không.
+
+---
+
+# Kiểm chứng trên 20 điểm
+
+## 5:50–7:00 · Cho thầy xem một vòng lặp
+
+**Dashboard · Hướng dẫn → Chạy demo 20 điểm → Kết quả. Kiểm tra sSFCM (m > 1), B = 0,6 và Tâm demo cố định. Kéo Vòng lặp về 0.**
+
+> Đây là hai tâm ban đầu do đồ án chọn để có thể lặp lại thí nghiệm. Ở vòng 0 đã có độ thuộc tương ứng với hai tâm này. Em sẽ chuyển sang vòng 1, thầy có thể quan sát cả vị trí tâm và hàng của điểm 9.
+
+**Kéo sang vòng 1, dừng vài giây rồi chuyển đến vòng cuối.**
+
+> Ứng dụng dùng U của vòng trước để cập nhật tâm rồi tính lại U theo tâm mới. Đến vòng cuối, độ thuộc vào cụm 1 của cả điểm 9 và 10 xấp xỉ 0,694. Với hai cụm, giá trị này lớn hơn 0,5 nên cả hai được xếp vào cụm 1.
+
+## 7:00–8:05 · Dự đoán trước khi bấm chạy
+
+**Giám sát → Chỉnh chỉ dẫn → Bảng danh sách gọn. Nhấp đúp ô B của ID 9, gõ 0.75 và nhấn Enter. Giữ ID 10 ở 0,6.**
+
+> Em chỉ thay đổi một ô. Kết quả cũ là khoảng 0,694. Nếu công thức cận dưới được cài đặt đúng thì sau khi chạy lại, U1 của điểm 9 phải đạt ít nhất 0,75. Thầy có thể kiểm tra cùng em ngay trên bảng.
+
+**Chạy thuật toán → Kết quả → vòng cuối. Đọc đúng số trên màn hình ở hàng 9, cột U1.**
+
+> Đây là giá trị U1 em vừa tính được. Mức 0,75 là phần phải dành cho cụm 1. Cụm này vẫn có thể nhận thêm một phần trong 0,25 còn lại.
+
+## 8:05–8:35 · Khôi phục điều kiện so sánh
+
+**Giám sát → Chỉnh chỉ dẫn → Khôi phục preset. Xác nhận ID 9 và 10 đều hướng về cụm 1 với B = 0,6. Chọn So sánh cả năm, tọa độ gốc, Tâm demo cố định, m / M = 2, M′ = 8 và lambda = 1. Chạy thuật toán → So sánh.**
+
+> Em đưa điểm 9 về cấu hình ban đầu để so sánh cả năm phương pháp trên cùng dữ liệu và cùng tâm xuất phát. Nhóm dùng B nhận cận dưới 0,6. Riêng sSMC-FCM dùng cụm đích và số mũ 8.
+
+---
+
+# Đọc kết quả và chuyển sang Wine
+
+## 8:35–9:50 · ARI tăng, Silhouette giảm
+
+**So sánh · Chỉ hai hàng FCM và sSFCM (m > 1). Đọc cột ARI tất cả và Silhouette.**
+
+> Khi thêm chỉ dẫn, ARI toàn bộ tăng từ 0,6208 lên 1, trong khi Silhouette giảm từ 0,4605 xuống 0,4135. Nghĩa là phân hoạch mới khớp hoàn toàn với nhãn tham chiếu, nhưng theo Silhouette thì các cụm tách nhau kém hơn.
 >
-**Mở Thủ tục 1 ở mục 2.2 hoặc `_ssmc_row()` trong `src/algorithms.py`. Chỉ ba đoạn: `logsumexp`, `brentq`, `expit`.**
-
-> Ở nhóm phương pháp 2009, khi biết tâm và cận dưới B, em có quy tắc trực tiếp để chia phần dư. Còn trong sSMC-FCM 2021, riêng ô cụm đích có số mũ M phẩy khác M. Vì các độ thuộc phải cộng lại bằng 1, các lũy thừa với số mũ khác nhau bị ghép trong cùng một phương trình. Công thức chuẩn hóa độ thuộc của FCM không còn áp dụng cho cả hàng đó.
-
-> Em giữ các tâm cố định và xử lý từng điểm. Nếu điểm chưa được chỉ dẫn, hoặc M phẩy bằng M, em dùng công thức FCM. Với điểm được chỉ dẫn, gọi q là độ thuộc vào cụm đích. Các cụm còn lại cùng số mũ M nên chia phần 1 trừ q theo tỷ lệ khoảng cách kiểu FCM. Vậy phần cần tìm bằng phương pháp số chỉ còn một ẩn q, dù có bao nhiêu cụm.
-
-> Ví dụ với hai cụm, M bằng 2 và M phẩy bằng 8, phương trình là 8 nhân bình phương khoảng cách đến cụm đích nhân q mũ 7, bằng 2 nhân bình phương khoảng cách đến cụm kia nhân 1 trừ q. Với khoảng cách dương, vế trái tăng từ 0, vế phải giảm về 0, nên có đúng một điểm cân bằng. Code tìm điểm cân bằng này.
-
-**Giải thích Brent trong 30–45 giây.** Chỉ lần lượt `logsumexp` → `brentq` → `expit`.
-
-> Trong code, em đổi từ q sang z bằng log của q chia 1 trừ q. Cách này cho phép tính trong miền log để ổn định hơn khi số mũ lớn hoặc khoảng cách chênh lệch nhiều. Em dùng logsumexp để tính tổng các trọng số phụ của những cụm còn lại trong miền log. Phương trình sau khi đổi biến vẫn tăng đơn điệu.
+> Quay lại điểm 9, U1 ở FCM chỉ khoảng 0,189. Với sSFCM giá trị này lên khoảng 0,694, còn sSMC-FCM là khoảng 0,605. Hai cách đưa chỉ dẫn cho cùng quyết định gán cụm dù độ thuộc khác nhau.
 >
-> Em chọn hai đầu sao cho hàm có dấu âm ở một đầu và dương ở đầu kia. Brent giữ nghiệm trong khoảng đó. Nó thử bước nội suy để tiến nhanh và dùng chia đôi khi bước nội suy không phù hợp. Code kiểm tra phần dư sau khi tìm nghiệm, đổi z về q bằng expit, chia phần còn lại cho các cụm khác rồi chuẩn hóa hàng U.
+> Tuy nhiên, chính hai điểm được sửa cũng là hai điểm em đã chỉ dẫn. ARI bằng 1 ở đây chưa trả lời được câu hỏi thứ hai. Em xin chuyển sang Wine để xem xét riêng những điểm chưa được tiết lộ nhãn.
 
-> Trường hợp điểm trùng tâm được xử lý trước: em chia đều độ thuộc giữa các tâm trùng điểm. Bước cập nhật tâm sau đó vẫn là trung bình có trọng số.
+**Nếu cần chỉ trực tiếp U1, mở Kết quả, chọn từng thuật toán và xem hàng 9 ở vòng cuối. Khi thiếu giờ, bỏ đoạn đọc ba giá trị U1.**
 
-**Công thức dự phòng nếu được hỏi về khoảng tìm nghiệm.** Hàm theo logit f(z) có đạo hàm ít nhất bằng s = min(M − 1, M′ − 1) > 0. Code dùng hai đầu ±[|f(0)|/s + 2], nên chúng bao nghiệm với hai dấu trái nhau. Dung sai tuyệt đối mặc định của Brent trong code là 10⁻¹².
+## 9:50–11:35 · Giữ lại nhãn của 151 điểm
 
-**Nếu thầy hỏi kiểm chứng thế nào:** Chỉ kiểm thử `tests/test_paper.py` và `tests/test_numerics.py`. Nói rằng project kiểm tra bảng tham chiếu, điều kiện tối ưu của hàng giám sát, tổng hàng U bằng 1 và các ca khoảng cách hoặc số mũ khó.
+**Chọn Wine, Z-score, C = 3, So sánh cả năm. Đặt m / M = 2, M′ = 8, lambda = 0.2, Lấy mẫu theo seed, seed = 0. Mở Dữ liệu.**
 
-### 5:10–6:20 · Chỉ số đánh giá
+> Wine có 178 mẫu với 13 đặc trưng. Em chuẩn hóa vì các cột có thang đo khác nhau. Hình trên màn hình là phép chiếu PCA xuống hai chiều. Thuật toán vẫn tính khoảng cách trên đủ 13 chiều đã chuẩn hóa.
 
-> Nhóm nội tại chấm hình học. Silhouette đo mức độ một điểm gần cụm của mình. CH so độ phân tán giữa cụm và trong cụm. DB thấp khi cụm gọn so với khoảng cách giữa các tâm. Dunn đo khe nhỏ nhất so với cụm rộng nhất. PBM kết hợp độ gọn và độ tách của tâm.
+**Giám sát → Tạo từ nhãn thật. Chọn Phân tầng đều theo lớp, 15%, B = 0,6. Bấm Áp dụng che nhãn kể cả khi các ô đã đúng. Mở Chỉnh chỉ dẫn, chỉ số 27/178 rồi chạy.**
+
+> Em tiết lộ 27 nhãn, lấy theo từng lớp. Cả 178 điểm vẫn tham gia phân cụm. Với 151 điểm còn lại, em giữ nhãn để chấm sau khi chạy. Như vậy em có thể kiểm tra chất lượng trên những điểm chưa được chỉ dẫn.
+
+**So sánh · Chỉ một chỉ số hình học của lần chạy.**
+
+> Đây là một lần chạy. Trên giao diện, FCM bỏ qua chỉ dẫn nên cột chưa giám sát của FCM tính trên cả 178 điểm. Để so sánh công bằng trên cùng 151 điểm, em xin trở lại Bảng 6 trong báo cáo.
+
+---
+
+# Trở lại câu hỏi ban đầu
+
+## 11:35–12:35 · So sánh trên cùng tập bị che
+
+**Báo cáo · Bảng 6. Chỉ hai phần A và B rồi đọc cột ARI chưa giám sát.**
+
+> Em chạy 30 seed, từ 0 đến 29. Trong mỗi lần so sánh, năm thuật toán dùng chung tâm khởi tạo và được chấm trên cùng tập bị che. Ở phần A, em lấy mẫu tâm theo seed. Ở phần B, em lấy trung bình các điểm đã tiết lộ trong từng lớp làm tâm đầu.
 >
-> Nhóm ngoại tại cần nhãn tham chiếu. Jaccard đếm tỷ lệ cặp được cả hai cách chia gom chung trong số các cặp được ít nhất một cách chia gom chung. ARI xét mức độ khớp sau khi hiệu chỉnh mức khớp kỳ vọng ngẫu nhiên. Để so lợi ích của chỉ dẫn, em chấm các thuật toán trên cùng tập điểm bị che nhãn.
+> Trên Iris ở phần B, eSFCM đạt ARI trung bình 0,7397 so với 0,7285 của FCM. Khi ghép theo seed, eSFCM cao hơn FCM ở 18 trong 30 lần. Trên Wine đã chuẩn hóa, FCM có ARI trung bình cao nhất ở cả hai cách khởi tạo, cùng đạt 0,8953.
 
-### 6:20–8:00 · Kết quả và kết luận
+## 12:35–13:00 · Kết luận
 
-**Chỉ bảng 20 điểm rồi chuyển sang Bảng 6.**
+**Giữ Bảng 6 trên màn hình, quay về phía thầy.**
 
-> Trong bộ 20 điểm, theo nhãn tham chiếu của đồ án, ID 9 và 10 thuộc nhóm 1. FCM xếp cả hai vào cụm 2. Khi thêm chỉ dẫn đủ mạnh, ARI toàn bộ tăng từ khoảng 0,62 lên 1, còn Silhouette giảm từ khoảng 0,46 xuống 0,41. Kết quả khớp nhãn hơn, nhưng mức tách cụm theo Silhouette giảm.
->
-> Vì hai điểm đó được chỉ dẫn trực tiếp, em dùng Bảng 6 để bàn về các điểm chưa được chỉ dẫn. Bảng này so sánh cùng tập bị che qua 30 seed. Trên Iris với tâm căn chỉnh, eSFCM đạt ARI tập bị che trung bình khoảng 0,740 so với 0,729 của FCM. Trên Wine đã chuẩn hóa, FCM dẫn về ARI tập bị che trong cả hai kịch bản đã thử. Như vậy kết quả phụ thuộc vào dữ liệu, tâm khởi tạo và cách đưa chỉ dẫn. Sau đây em minh họa bằng dashboard.
+> Trở lại hai câu hỏi ban đầu, em có thể đưa tri thức vào quá trình phân cụm bằng cận dưới hoặc bằng cách thay đổi số mũ. Còn trên các điểm chưa được chỉ dẫn, lợi ích thay đổi theo dữ liệu và cách khởi tạo. Vì vậy em đánh giá riêng các điểm này và đối chiếu thêm chất lượng hình học. Em xin cảm ơn thầy.
 
-## Phần 2 · Demo dashboard bản ngắn
+## Khi thầy hỏi hoặc còn thời gian
 
-**Chuẩn bị:** Chạy `python -m streamlit run app.py` từ thư mục repo và mở `http://127.0.0.1:8501`. Mở sẵn báo cáo ở bảng 20 điểm và Bảng 6 để có hình dự phòng.
+**Nếu cần kết thúc trong 10 phút** Giữ phần code và thử B = 0,75. Rút 45 giây ở phần phân bổ độ thuộc, 30 giây ở phần chỉ số, 45 giây ở thao tác xem vòng, 30 giây ở đoạn đọc U1 và 30 giây ở phần PCA. Vẫn chốt bằng Bảng 6.
 
-### 0:00–1:15 · Tâm và độ thuộc qua các vòng
+**Nếu còn 1 phút · Đổi C** Quay lại Wine, giữ seed và cấu hình che nhãn, đổi C từ 3 lên 4. Kiểm tra vẫn có 27/178 điểm được chỉ dẫn, chạy lại và mở Jaccard của sSFCM trên tập chưa giám sát.
 
-**Hướng dẫn → Chạy demo 20 điểm → Kết quả. Kéo Vòng lặp từ 0 sang 1 rồi tới vòng cuối.**
+> Khi số cụm khác số lớp, em vẫn so sánh từng cặp. Nếu nhãn gốc ghép AB và CD, còn dự đoán tách A, B và giữ CD thì chỉ một trong hai cặp khớp. Jaccard bằng 0,5.
 
-> Hai dấu tâm ở vòng 0 là tọa độ bắt đầu do đồ án chọn. Ở vòng 1, app đã dùng độ thuộc vòng 0 để cập nhật tâm rồi tính lại U. Cuối cùng, U1 của ID 9 và 10 khoảng 0,694, nên cả hai được gán vào cụm 1.
-
-### 1:15–2:35 · Chỉ dẫn và bảng so sánh
-
-**Chọn So sánh cả năm, giữ tọa độ gốc và Tâm demo cố định. Đặt B = 0,6, M′ = 8. Mở Giám sát → Chỉnh chỉ dẫn, chỉ ID 9–10, rồi bấm Chạy thuật toán và mở So sánh.**
-
-> Hai dòng này hướng ID 9 và 10 về cụm 1. Trong nhóm dùng B, 0,6 là mức tối thiểu. Với sSMC-FCM, cụm đích xác định ô dùng M phẩy.
->
-> Với điểm 9, FCM cho U1 khoảng 0,189, sSFCM khoảng 0,694 và sSMC-FCM khoảng 0,605. ARI toàn bộ tăng từ 0,6208 lên 1, còn Silhouette giảm từ 0,4605 xuống 0,4135. Chuyện này xảy ra vì một chỉ số đo độ khớp nhãn, chỉ số kia đo hình học.
-
-**Nếu được hỏi điểm nào sai:** Chọn kết quả FCM, tới vòng cuối và bật **Mở nhãn thật để đối chiếu (hậu kiểm)**. Chỉ ID 9 và 10.
-
-### 2:35–3:50 · Dữ liệu có nhãn: chạy Wine và chỉ khả năng che nhãn
-
-**Chọn Wine, chuẩn hóa Z-score và giữ C = 3. Mở Giám sát → Tạo từ nhãn thật. Đặt 15%, Ngẫu nhiên, B = 0,60. Nếu chưa tạo chỉ dẫn, bấm Áp dụng che nhãn. Mở Chỉnh chỉ dẫn rồi bấm Chạy thuật toán.**
-
-> Dashboard có bộ 20 điểm, Iris, Wine và bộ sinh tổng hợp. Wine có 178 mẫu, 13 đặc trưng và 3 lớp tham chiếu. Em chuẩn hóa vì các cột có thang đo khác nhau. Tab Dữ liệu dùng PCA để vẽ hai chiều, còn thuật toán vẫn chạy trên đủ 13 đặc trưng đã chuẩn hóa.
->
-> Lúc mới chọn Wine, bảng có 0 chỉ dẫn. Chọn ngẫu nhiên 15% sẽ tiết lộ 27 điểm và giữ nhãn của 151 điểm còn lại để chấm. Tab Chỉnh chỉ dẫn đồng bộ ngay. Nếu em chọn thêm ID trong bộ lọc, dòng đó chỉ hiện để nhập. Điền B hoặc cụm đích mới tạo chỉ dẫn.
-
-### 3:50–4:45 · Đọc benchmark ngay trên màn hình
-
-**Mở So sánh của Wine. Chỉ một cột nội tại và một cột ngoại tại, rồi mở Bảng 6 trong PDF.**
-
-> Đây là một lần chạy với cấu hình đang hiển thị. Em đọc Silhouette càng cao hoặc DB càng thấp để nói về hình học. Em đọc ARI và Jaccard càng cao để nói về mức khớp nhãn. Em kiểm tra xem cột đang chấm toàn bộ hay điểm bị che trước khi đọc số.
->
-> Khi kết luận benchmark, em dùng Bảng 6 vì cả năm thuật toán được chấm trên cùng phần bị che qua 30 seed. Bảng có hai cách khởi tạo: tâm ngẫu nhiên cùng seed và tâm căn chỉnh theo trung bình các điểm đã tiết lộ. Với Iris ở kịch bản căn chỉnh, ARI tập bị che của eSFCM là 0,7397 so với 0,7285 của FCM. Với Wine chuẩn hóa, FCM đạt 0,8953 và dẫn về ARI tập bị che trong cả hai kịch bản. Kết luận của em là lợi ích của chỉ dẫn thay đổi theo bộ dữ liệu và cách khởi tạo.
-
-**Nếu được hỏi vì sao không đọc thẳng cột “chưa giám sát” của FCM để kết luận:** FCM không dùng chỉ dẫn nên dashboard có thể chấm cột đó trên cả 178 điểm. Bảng 6 mới đặt FCM và các phương pháp bán giám sát trên cùng 151 điểm bị che cho mỗi lần so Wine.
-
-### 4:45–5:30 · Đổi số cụm: vì sao Jaccard vẫn tính được?
-
-**Ngay sau benchmark Wine**, nếu còn thời gian, đổi **C từ 3 lên 4**, giữ lại cùng bộ chỉ dẫn nếu chạy đối chiếu, rồi chạy lại. Chỉ cột Jaccard. Đọc ví dụ dưới đây kể cả khi bạn giữ nguyên C để tiết kiệm thời gian.
-
-> Wine có 3 lớp gốc, nhưng app vẫn tính Jaccard khi em chọn 4 cụm. Chỉ số hỏi từng cặp điểm có nằm chung nhóm hay không, nên hai cách chia chỉ cần xét cùng các điểm. Ví dụ, nhãn gốc chia AB và CD, còn dự đoán chia A, B và CD. Có hai cặp được ít nhất một cách xếp chung là AB và CD, nhưng chỉ CD được cả hai cách xếp chung. Jaccard bằng một phần hai.
->
-> Với Wine, nếu cụm thứ tư chia một lớp gốc thành hai nhóm con, các cặp cùng lớp bị tách sẽ làm giảm mức khớp. Nếu cụm thứ tư trống và phân hoạch giữ nguyên thì Jaccard giữ nguyên. Khi so hai lần chạy, em nhìn cùng tập 151 điểm bị che. Giá trị Jaccard nói về độ khớp với ba lớp gốc; nếu muốn bàn về nhóm con, em xem thêm hình học của các cụm.
-
-### 5:30–7:00 · Dữ liệu tự nhập: gõ điểm và chạy ngay
-
-**Chọn Nhập / chỉnh bảng dữ liệu trực tiếp. Chọn chạy riêng FCM và C = 2. Bỏ tích Dùng cột "label" làm nhãn tham chiếu. Giữ 8 dòng mẫu, thêm dòng cuối với x = 4,2, y = 3,8, để trống label. Nhấn Enter sau mỗi ô rồi bấm Chạy thuật toán. App tự dùng x và y làm đặc trưng.**
-
-> Em nhập thêm một điểm ở khoảng giữa hai nhóm ngay trên dashboard. App dùng hai cột x, y làm đặc trưng. Em chọn không dùng cột nhãn, nên lần chạy này vẫn cho em tâm, bảng U, biểu đồ và các chỉ số hình học. Trong bảng U, em tìm ID 9 để thấy nó được phân bổ độ thuộc thế nào. Với dữ liệu chưa có nhãn tham chiếu, em chưa tính được ARI hay Jaccard.
-
-**Nếu còn thời gian:** Chuyển sang sSFCM (m > 1), vào **Giám sát → Chỉnh chỉ dẫn**, thêm ID 9 → cụm 1 với B = 0,60 rồi chạy lại và kiểm tra U1 ≥ 0,60. Sau đó chỉ nút tải ZIP trong **Kết quả** để lưu dữ liệu, cấu hình và snapshot.
-
-### Phương án thay thế · Chạy Iris hoặc tải file
-
-- **Iris:** Chọn Iris, C = 3, giữ tọa độ gốc, tiết lộ phân tầng 15% với B = 0,60. Dashboard chọn 24/150 điểm và che 126 điểm. Nói rằng Iris có 4 chiều và dùng PCA để vẽ. Dùng kết quả Bảng 6 để đối chiếu với Wine.
-- **File có sẵn:** Chọn **Tải file dữ liệu**, tải mẫu CSV Iris trên app rồi nạp lại. Chỉ bốn cột số vào X, chọn cột nhãn riêng và chạy. Nói rằng app nhận CSV, Excel, TSV và JSON, cùng quy trình giám sát và đánh giá như dữ liệu tích hợp.
-
-## Phần 3 · Demo đầy đủ 10–12 phút
-
-Dùng phần này thay cho bản demo ngắn. Chuẩn bị sẵn cửa sổ dashboard, PDF ở Bảng 6 và file mẫu CSV Iris nếu muốn minh họa tải file. Mỗi màn hình chỉ vào đúng cột hoặc nút cần nói.
-
-### Demo 1 · Dữ liệu đầu vào và một vòng lặp (1 phút 30 giây)
-
-**Bấm theo thứ tự:** Hướng dẫn → Chạy demo 20 điểm → Dữ liệu → Kết quả → Vòng lặp 0, 1, vòng cuối.
-
-> Em bắt đầu với bộ 20 điểm. Mỗi hàng có một ID, hai tọa độ x và y, và nhãn tham chiếu lưu riêng. Các tọa độ đi vào thuật toán. Nhãn tham chiếu dùng để đối chiếu, hoặc để tạo chỉ dẫn nếu em chọn tiết lộ.
->
-> Sang Kết quả, em kéo về vòng 0. Hai dấu tâm ở đây là hai vị trí khởi tạo do đồ án chọn. Bảng U bên dưới là độ thuộc tính từ hai tâm đó. Em kéo sang vòng 1. App đã lấy trọng số từ bảng U vòng 0 để tính hai tâm mới, rồi dùng tâm mới tính lại U. Thanh trượt cho em xem lại các trạng thái mà không cần chạy lại thuật toán.
->
-> Sang vòng cuối, em tìm ID 9 và 10. U1 của cả hai xấp xỉ 0,694. Vì U1 lớn hơn U2, app gán hai điểm vào cụm 1.
-
-### Demo 2 · Nhập chỉ dẫn và kiểm chứng ngay (1 phút 30 giây)
-
-**Chọn chạy riêng sSFCM (m > 1). Giữ Tâm demo cố định. Mở Giám sát → Chỉnh chỉ dẫn → Bảng danh sách gọn. Sửa B của ID 9, cụm đích 1, thành 0,75. Nhấn Enter, chạy lại và mở vòng cuối.**
-
-> Em sửa chỉ một ô B. Giá trị 0,75 có nghĩa là độ thuộc vào cụm 1 phải ít nhất bằng 0,75. Trước khi chạy, em dự đoán U1 của điểm 9 sẽ lớn hơn hoặc bằng 0,75. Bây giờ em chạy lại và kiểm tra đúng cột U1. Giá trị có thể cao hơn vì thuật toán còn phân bổ phần dư.
->
-> Nếu em chuyển sang sSMC-FCM thì chỉ dẫn là cụm đích. Em chọn M phẩy trong Thiết lập nâng cao. Khi đó, chỉ ô cụm đích dùng số mũ riêng. Đây là chỗ nối với phần code Brent em vừa trình bày.
-
-**Chốt thao tác:** Trước khi sang màn hình sau, đặt lại B = 0,6 cho **cả ID 9 và 10**. Nếu đổi preset không làm mất giá trị vừa nhập tay, bấm **Khôi phục preset**, rồi kiểm tra lại hai dòng.
-
-### Demo 3 · Chạy cả năm và đọc bảng (2 phút)
-
-**Chọn So sánh cả năm, giữ tọa độ gốc và Tâm demo cố định, chọn M′ = 8. Chạy, mở So sánh.**
-
-> Bây giờ em giữ nguyên dữ liệu và tâm khởi tạo để đối chiếu các cách đưa chỉ dẫn. Hàng FCM là mốc không giám sát. Hàng sSFCM với m bằng 2 dùng B bằng 0,6. Hàng sSMC-FCM dùng M phẩy bằng 8 cho cặp được hướng dẫn.
->
-> Đầu tiên em nhìn hai điểm biên. U1 của điểm 9 khoảng 0,189 ở FCM, 0,694 ở sSFCM và 0,605 ở sSMC-FCM. Cùng một điểm, hai cách đưa chỉ dẫn đều làm nó chuyển sang cụm 1 ở cấu hình này.
->
-> Sau đó em đọc hai nhóm điểm số. Ở ngoại tại, ARI toàn bộ tăng từ 0,6208 lên 1 và Jaccard tăng từ 0,6727 lên 1. Ở nội tại, Silhouette giảm từ 0,4605 xuống 0,4135, còn DB tăng từ 0,7466 lên 0,8953. DB càng thấp càng tốt, nên hai chỉ số hình học này cùng cho thấy sự đánh đổi. Dunn lại tăng từ 0,1741 lên 0,2051 vì nó chỉ xét khe nhỏ nhất và đường kính lớn nhất. Mỗi chỉ số đang nhìn một khía cạnh của kết quả.
->
-> ARI toàn bộ đạt 1 ở đây chủ yếu minh họa rằng chỉ dẫn đưa hai điểm đã biết về đúng nhóm. Để xem tác dụng trên những điểm chưa được tiết lộ, em chuyển sang Wine.
-
-**Nếu muốn chỉ lỗi trực tiếp:** Ở kết quả FCM, mở **Mở nhãn thật để đối chiếu (hậu kiểm)** rồi chỉ ID 9 và 10.
-
-### Demo 4 · Wine: che nhãn, đồng bộ bảng và đọc benchmark (2 phút 30 giây)
-
-**Chọn Wine, Z-score, 3 cụm và So sánh cả năm. Mở Giám sát → Tạo từ nhãn thật. Chọn Ngẫu nhiên, 15% và B = 0,60. Mở Chỉnh chỉ dẫn rồi chạy.**
-
-> Wine có 178 điểm và 13 đặc trưng. Em chuẩn hóa vì các đặc trưng có thang đo khác nhau. Trên biểu đồ, app chiếu 13 chiều xuống hai chiều PCA để dễ nhìn, còn thuật toán dùng đủ 13 đặc trưng đã chuẩn hóa.
->
-> Vừa mở Wine thì bảng có 0 chỉ dẫn. Khi em chọn ngẫu nhiên 15%, dashboard tạo 27 chỉ dẫn từ nhãn được tiết lộ. Còn 151 điểm vẫn có tọa độ và vẫn được phân cụm. Nhãn của chúng được giữ lại để chấm. Em chuyển sang Chỉnh chỉ dẫn để thấy 27 dòng. Trong chế độ ma trận, chọn thêm một ID chỉ hiện dòng để nhập, và các ô B bằng 0 vẫn chưa tạo cận dưới dương.
->
-> Sau khi chạy, em đọc cột nội tại để xem cụm có gọn và tách nhau không, rồi đọc ARI hoặc Jaccard để xem mức khớp với nhãn gốc. Nếu dashboard đang hiện độ chính xác toàn bộ và độ chính xác bị che, mẫu số lần lượt là 178 và 151. Em đọc số của lần chạy đang hiển thị thay vì lấy số trong báo cáo gán cho lần chạy này.
-
-**Chuyển sang Bảng 6 trong báo cáo.**
-
-> Bảng 6 tổng hợp 30 seed. Trong mỗi lần đối chiếu, cả năm phương pháp được chấm trên cùng các điểm bị che. Trên Iris với tâm căn chỉnh, ARI của eSFCM là 0,7397 so với 0,7285 của FCM; eSFCM thắng FCM ở 18 trên 30 seed trong kịch bản này. Trên Wine chuẩn hóa, FCM đạt 0,8953 và dẫn về ARI trung bình trên phần bị che trong cả hai kịch bản. Kết luận em rút ra là chỉ dẫn có ích ở một số cấu hình, nên cần đánh giá trên cùng tập bị che và qua nhiều seed.
-
-### Demo 5 · Đổi số cụm và giải thích Jaccard (1 phút)
-
-**Trở lại Wine. Chỉ chỗ đổi C từ 3 lên 4. Nếu chạy lại, kiểm tra tập điểm được chỉ dẫn giữ nguyên trước khi so hai lần.**
-
-> Wine có ba lớp tham chiếu. Nếu em yêu cầu bốn cụm, Jaccard vẫn tính được vì nó xét từng cặp. Ví dụ, nhãn gốc chia AB, CD; kết quả chia A, B, CD. Hai cặp được ít nhất một bên xếp chung là AB và CD, mà chỉ CD được cả hai bên xếp chung, nên Jaccard bằng 0,5.
->
-> Nếu cụm mới tách một lớp tham chiếu ra làm hai, các cặp bị tách sẽ làm giảm mức khớp. Nếu một cụm trống và các điểm vẫn được chia như trước, Jaccard giữ nguyên. Khi mục tiêu là tìm nhóm con, em xem thêm Silhouette hoặc DB để mô tả hình học.
-
-### Demo 6 · Dữ liệu tự nhập, tải file và xuất kết quả (1 phút 30 giây)
-
-**Chọn Nhập / chỉnh bảng dữ liệu trực tiếp. Chọn chạy riêng FCM, C = 2, bỏ tích Dùng cột “label” làm nhãn tham chiếu. Giữ 8 dòng mẫu, thêm dòng thứ 9 với x = 4,2, y = 3,8, để nhãn trống. Nhấn Enter rồi chạy.**
-
-> Phần này minh họa dữ liệu do người dùng nhập. Em thêm một điểm ở giữa hai đám. Khi chạy, app hiện tâm, bảng U và nhóm dự đoán. Em tìm ID 9 để xem nó nghiêng về cụm nào. Bộ này không có nhãn tham chiếu được dùng, nên em đọc chỉ số hình học và quan sát bảng U.
->
-> Ngoài nhập tay, app có thể sinh dữ liệu tổng hợp hoặc nạp CSV, Excel, TSV và JSON. Khi nạp file có nhãn, em chọn riêng cột nhãn tham chiếu và các cột số làm đặc trưng. Cuối cùng, trong Kết quả, em có thể tải ZIP để lưu cấu hình, dữ liệu, chỉ số và các snapshot vòng lặp.
-
-**Nếu còn thêm một phút:** Chọn **Tải file dữ liệu**, nạp file CSV Iris đã tải mẫu, chỉ bốn cột số và cột nhãn riêng rồi chạy. Nếu cần rút ngắn, giữ demo nhập tay và chỉ nói một câu về chức năng tải file.
-
-## Câu hỏi dự phòng
-
-- **Vì sao “tâm cố định” vẫn di chuyển?** Cố định là tọa độ khởi tạo. Thuật toán cập nhật tâm từ vòng 1.
-- **Vì sao B bằng 0,6 đảm bảo nhãn đích trong demo?** Cụm đích giữ ít nhất 0,6, còn tổng của các cụm kia tối đa 0,4. M′ trong sSMC-FCM thay đổi hàm mục tiêu và cụm đích vẫn có thể thua.
-- **Nếu dữ liệu không có nhãn gốc?** Có thể nhập chỉ dẫn tay và đánh giá hình học. ARI và Jaccard cần nhãn tham chiếu.
-- **Có tái hiện hoàn toàn eSFCM không?** Với lambda bằng 1 trên tọa độ gốc, kết quả tính theo công thức công bố khác giá trị trong bảng của bài năm 2009. Báo cáo ghi phần đối chiếu và nguyên nhân chưa xác định.
-- **Thầy mở code thì chỉ đâu?** `fit()` là vòng lặp, `update_membership()` tính U, `_center_weights()` tính trọng số kéo tâm và `_ssmc_row()` giải độ thuộc cho một điểm có cụm đích.
-- **Nếu demo lỗi:** Mở bảng 20 điểm và ảnh giao diện trong PDF. Giải thích theo thứ tự chọn dữ liệu → nhập chỉ dẫn → chạy → xem vòng lặp → so sánh.
-
-[Báo cáo PDF](reports/Bao_cao_Phan_cum_mo_ban_giam_sat.pdf) · [Slide](reports/Slides_Phan_cum_mo_ban_giam_sat.pptx) · [Hướng dẫn dashboard](docs/HUONG_DAN_SU_DUNG_VA_DEMO.md)
+**Nếu thầy hỏi khả năng dùng dữ liệu riêng** Chỉ mục nhập bảng, tải CSV hoặc Excel và nút tải ZIP trong Kết quả. Nếu ứng dụng chậm, dùng hình giao diện và bảng kết quả trong báo cáo. Dừng trước phút 15.
