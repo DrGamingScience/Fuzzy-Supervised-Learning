@@ -38,6 +38,29 @@ def test_iris_label_masking_blur_and_compare_all_five():
         assert exp.reports[algo]['unsupervised']['jaccard'].value is not None
 
 
+@pytest.mark.parametrize('strategy, pct, count', [('stratified', 15, 27), ('random', 20, 36)])
+def test_wine_cluster_change_reapplies_only_active_mask(strategy, pct, count):
+    app = AppTest.from_file(APP, default_timeout=20).run()
+    app.selectbox(key='data_source').select('wine').run()
+    app.radio(key='mode').set_value('So sánh cả năm').run()
+    app.selectbox(key='mask_strategy').select(strategy)
+    app.number_input(key='mask_reveal_pct').set_value(pct)
+    app.button(key='apply_label_mask').click().run()
+    targets = app.session_state['supervision_matrix_targets'].copy()
+    assert (targets >= 0).sum() == count
+    B = app.session_state['supervision_matrix_B'].copy()
+    for c in (4, 3):
+        app.number_input(key='n_clusters').set_value(c).run()
+        assert not app.error and not app.exception
+        assert app.number_input(key='mask_reveal_pct').value == pct
+        np.testing.assert_array_equal(app.session_state['supervision_matrix_targets'], targets)
+        np.testing.assert_array_equal(app.session_state['supervision_matrix_B'],
+                                      np.pad(B, ((0, 0), (0, c - 3))))
+    app.button(key='reset_supervision').click().run()
+    app.number_input(key='n_clusters').set_value(4).run()
+    assert (app.session_state['supervision_matrix_targets'] == -1).all()
+
+
 def test_wine_zscore_and_pca_visualization():
     app = AppTest.from_file(APP).run(timeout=20)
     app.selectbox(key='data_source').select('wine').run(timeout=20)

@@ -249,6 +249,7 @@ default_c = bundle.n_reference_classes if bundle.n_reference_classes and bundle.
 # Tự cập nhật số cụm mặc định khi đổi bộ dữ liệu
 dataset_identity = (data_source, bundle.name, n_samples, n_features, default_c)
 if st.session_state.get('active_dataset_identity') != dataset_identity:
+    st.session_state['auto_mask_active'] = False
     st.session_state['active_dataset_identity'] = dataset_identity
     st.session_state['n_clusters'] = int(min(default_c, n_samples))
     if data_source == 'paper_20':
@@ -321,6 +322,9 @@ if (
     'supervision_matrix_B' not in st.session_state
     or st.session_state['supervision_matrix_B'].shape != (n_samples, n_clusters)
 ):
+    # Chỉ tạo lại chỉ dẫn nếu người dùng đã áp dụng tỷ lệ trên bộ này.
+    if st.session_state.get('auto_mask_active'):
+        st.session_state['label_mask_requested'] = True
     _sync_supervision_state(
         np.zeros((n_samples, n_clusters), dtype=float),
         np.full(n_samples, -1, dtype=int),
@@ -478,6 +482,7 @@ with auto_tab:
                     strategy=mask_strategy,
                 )
                 _sync_supervision_state(B_masked, t_masked)
+                st.session_state['auto_mask_active'] = True
                 st.success(
                     f'Đã tiết lộ {int(rev_mask.sum())}/{n_samples} điểm ({int(rev_mask.sum()) / n_samples * 100:.1f}%); '
                     f'che nhãn {n_samples - int(rev_mask.sum())} điểm để thuật toán tự đoán.'
@@ -506,6 +511,7 @@ with edit_tab:
         )
         reset = ctrl2.button('Khôi phục preset', key='reset_supervision', width='stretch')
         if reset:
+            st.session_state['auto_mask_active'] = False
             if data_source == 'paper_20':
                 B_rst = np.zeros((n_samples, n_clusters), dtype=float)
                 B_rst[8:10, 0] = level

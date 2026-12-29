@@ -45,6 +45,10 @@
 
 ## Nhật ký Phiên
 
+### Phiên 052 · APP-010
+
+- INIT main dc9149d, Python 3.11.9, Streamlit 1.51.0. pytest tests/test_interactive_app.py -k wine đạt 1. Có sẵn scripts/ và src/fuzzy_supervised_learning.egg-info/ chưa theo dõi. Chỉ sửa app.py và tests/test_interactive_app.py để giữ tỷ lệ đã áp dụng và đúng ID khi đổi C hợp lệ cùng seed, không tự tạo sau reset. Nghiệm thu bằng pytest toàn bộ và git diff --check.
+
 ### Phiên 051
 
 - APP-009, WIP = 1. INIT main 8fbcab4, cây làm việc sạch, Python 3.13.9 và Streamlit 1.51.0. Baseline `python -m pytest -p no:cacheprovider -o addopts= -q tests/test_interactive_app.py` đạt 5.
