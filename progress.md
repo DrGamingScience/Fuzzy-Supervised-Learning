@@ -2,6 +2,8 @@
 
 ## Trạng thái Đã xác minh Hiện tại
 
+- APP-010 (8e23721) đã xác minh. Giữ tỷ lệ tiết lộ đã áp dụng khi đổi C. python -B -m pytest -p no:cacheprovider -o addopts= -q đạt 159, git diff --check đạt.
+
 - APP-009 (9b4f9be) đã xác minh. Bảng cho biết số điểm có chỉ dẫn và cập nhật ngay khi đổi thiết lập tự động. 157 kiểm thử đạt.
 
 - DOC-013 (aff5afb) đã xác minh. Hạ chữ đầu trang 2,5 pt, PDF 18 trang.
@@ -46,6 +48,8 @@
 ## Nhật ký Phiên
 
 ### Phiên 052 · APP-010
+
+- COMMIT 8e23721805b5546f4d9769a857a506c87c4a1893. python -B -m pytest -p no:cacheprovider -o addopts= -q đạt 159, git diff --check đạt. Sạch trong phạm vi, giữ hai thư mục chưa theo dõi có sẵn. Tiếp theo DOC-014.
 
 - INIT main dc9149d, Python 3.11.9, Streamlit 1.51.0. pytest tests/test_interactive_app.py -k wine đạt 1. Có sẵn scripts/ và src/fuzzy_supervised_learning.egg-info/ chưa theo dõi. Chỉ sửa app.py và tests/test_interactive_app.py để giữ tỷ lệ đã áp dụng và đúng ID khi đổi C hợp lệ cùng seed, không tự tạo sau reset. Nghiệm thu bằng pytest toàn bộ và git diff --check.
 
